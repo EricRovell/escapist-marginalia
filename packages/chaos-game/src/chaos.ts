@@ -1,5 +1,4 @@
 import { range } from "utils/math";
-import { randItem } from "utils/random";
 import { isNonNegativeInteger } from "utils/validators";
 
 import { getSetIntersection, getValidVertices, jump, move  } from "./utils";
@@ -36,10 +35,13 @@ export class Chaos {
 	}
 
 	get randVerticeCoords(): Coords {
-		const [ coords, index ] = randItem(this.polygon.vertices);
+		const index = Math.floor(this.random() * this.polygon.vertices.length);
+		const coords = this.polygon.vertices[index];
 		this.updateHistory(index);
 		return coords;
 	}
+
+	private readonly random: () => number;
 
 	constructor(polygon: Polygon, options: Partial<ChaosOptions> = defaults) {
 		this.counter = 0;
@@ -47,6 +49,7 @@ export class Chaos {
 		this.history = [ 0 ];
 		this.polygon = polygon;
 		this.position = { x: 0, y: 0 };
+		this.random = options.random ?? Math.random;
 		this.step = options.step ?? defaults.step;
 
 		this.initDistances(options.distances ?? []);
@@ -68,7 +71,8 @@ export class Chaos {
 			}
 		}
 
-		const [ index ] = randItem(Array.from(getSetIntersection(allowed)));
+		const vertices = Array.from(getSetIntersection(allowed));
+		const index = vertices[Math.floor(this.random() * vertices.length)];
 
 		if (index !== 0 && !index) {
 			//console.warn("Could not generate random vertice due the restriction rules.");
@@ -116,7 +120,8 @@ export class Chaos {
 	}
 
 	moves(value = 1): Move[] {
-		const positions = [];
+		const positions: Move[] = [];
+
 		for (let i = 0; i < value; i++) {
 			positions.push(
 				this.move()

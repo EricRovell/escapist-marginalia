@@ -1,121 +1,193 @@
-import { isNullable } from "utils/validators";
+import type { CanvasRender, RenderArguments, SetupRenderer, SketchDefinition } from "./canvas.types";
 
-import type { CanvasRender, Renderer, Sketch } from "./canvas.types";
+const STEP_DURATION = 1000 / 60;
+const MAX_DELTA = 100;
 
-export function createRenderService() {
+export function createRenderService(onError: (error: Error) => void = console.error) {
 	let frameId: null | number = null;
-	let params: CanvasRender = {} as CanvasRender;
-	let draw: null | Renderer = null;
-	let setup: null | Renderer = null;
-	let shouldRedraw: boolean;
-	let shouldResize: boolean;
-	let shouldSetup: boolean;
-	let shouldClear = true;
-
-	function start() {
-		frameId = requestAnimationFrame(() => {
-			render(params);
-		});
-	}
+	let params: Partial<CanvasRender> = { autoclear: false, loop: false, pixelRatio: 1 };
+	let renderers: SketchDefinition = {};
+	let setupCleanup: ReturnType<SetupRenderer>;
+	let needsSetup = false;
+	let needsResize = false;
+	let needsDraw = false;
+	let initialized = false;
+	let failed = false;
+	let pendingSteps = 0;
+	let lastTimestamp: null | number = null;
+	let elapsedTime = 0;
+	let frame = 0;
 
 	function stop() {
-		if (frameId) {
+		if (frameId !== null) {
 			cancelAnimationFrame(frameId);
 			frameId = null;
 		}
 	}
 
-	function clear({ context, height, pixelRatio, width }: Omit<CanvasRender, "autoclear" | "frameRate" | "loop" | "updateParams">) {
-		context.save();
-		context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-		context.clearRect(0, 0, width, height);
-		context.restore();
-	}
-
-	function register(renderers: Sketch = {}) {
-		if (renderers.setup) {
-			setup = renderers.setup;
-			shouldSetup = true;
-		}
-
-		if (renderers.draw) {
-			draw = renderers.draw;
-		}
-
-		shouldRedraw = true;
-		shouldClear = true;
-
+	function reportError(error: unknown) {
+		failed = true;
 		stop();
-		start();
+		onError(error instanceof Error ? error : new Error(String(error)));
 	}
 
-	function render({ autoclear, context, height, loop, pixelRatio, width }: CanvasRender) {
-		if (shouldClear) {
-			clear({ context, height, pixelRatio, width });
-			shouldClear = false;
+	function cleanSetup() {
+		const cleanup = setupCleanup;
+		setupCleanup = undefined;
+
+		if (typeof cleanup === "function") {
+			cleanup();
+		}
+	}
+
+	function release() {
+		const dispose = renderers.dispose;
+		renderers = {};
+
+		try {
+			cleanSetup();
+		} catch (error) {
+			reportError(error);
 		}
 
-		if (shouldResize) {
-			context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-			shouldResize = false;
+		try {
+			dispose?.();
+		} catch (error) {
+			reportError(error);
 		}
+	}
 
-		if (shouldRedraw && autoclear) {
-			clear({ context, height, pixelRatio, width });
-		}
-
-		if (shouldSetup && setup) {
-			setup({ context, height, width });
-			shouldSetup = false;
-		}
-
-		if (shouldRedraw && draw) {
-			draw({ context, height, width });
-			shouldRedraw = params.loop;
-		}
-
-		// is static canvas?
-		if (isNullable(draw)) {
+	function schedule() {
+		if (frameId !== null || failed || !params.context || !params.width || !params.height) {
 			return;
 		}
 
-		if (loop) {
-			start();
+		if (!needsDraw && !pendingSteps && !(params.loop && renderers.draw)) {
+			return;
+		}
+
+		frameId = requestAnimationFrame(timestamp => {
+			frameId = null;
+			render(timestamp);
+		});
+	}
+
+	function render(timestamp: number) {
+		const { autoclear, context, height, loop, pixelRatio = 1, width } = params;
+
+		if (!context || !width || !height || failed) {
+			return;
+		}
+
+		try {
+			const stepping = !loop && pendingSteps > 0;
+			const deltaTime = stepping ? STEP_DURATION : loop && lastTimestamp !== null ? Math.min(Math.max(timestamp - lastTimestamp, 0), MAX_DELTA) : 0;
+			lastTimestamp = loop ? timestamp : null;
+			elapsedTime += deltaTime;
+			const args: RenderArguments = { context, deltaTime, elapsedTime, frame, height, width };
+
+			if (needsSetup || needsResize) {
+				context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+				context.clearRect(0, 0, width, height);
+
+				if (needsSetup || !renderers.resize) {
+					cleanSetup();
+					setupCleanup = renderers.setup?.(args);
+				} else {
+					renderers.resize(args);
+				}
+
+				needsSetup = false;
+				needsResize = false;
+				initialized = true;
+			} else if (autoclear && renderers.draw) {
+				context.save();
+				context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+				context.clearRect(0, 0, width, height);
+				context.restore();
+			}
+
+			if (stepping) {
+				pendingSteps--;
+			}
+
+			needsDraw = false;
+
+			if (renderers.draw) {
+				renderers.draw(args);
+				frame++;
+			}
+
+			schedule();
+		} catch (error) {
+			release();
+			reportError(error);
 		}
 	}
 
+	function register(nextRenderers: SketchDefinition = {}) {
+		stop();
+		release();
+		renderers = nextRenderers;
+		failed = false;
+		initialized = false;
+		needsSetup = true;
+		needsResize = false;
+		needsDraw = true;
+		pendingSteps = 0;
+		lastTimestamp = null;
+		elapsedTime = 0;
+		frame = 0;
+		schedule();
+	}
+
 	function updateParams(nextParams: Partial<CanvasRender>) {
+		const resized = ([ "context", "height", "pixelRatio", "width" ] as const).some(key =>
+			nextParams[key] !== undefined && nextParams[key] !== params[key]
+		);
+
+		const changed = Object.entries(nextParams).some(([ key, value ]) => value !== params[key as keyof CanvasRender]);
+
 		params = { ...params, ...nextParams };
-		shouldRedraw = true;
-		shouldResize = true;
 
-		stop();
-		start();
+		if (resized && initialized) {
+			needsResize = true;
+		}
+
+		if (changed) {
+			needsDraw = true;
+		}
+
+		schedule();
 	}
 
-	function unregister(): void {
-		setup = null;
-		draw = null;
-		shouldRedraw = true;
-		shouldSetup = true;
-
+	function unregister() {
 		stop();
+		release();
+		needsDraw = false;
+		pendingSteps = 0;
 	}
 
-	function setLoop(state: boolean) {
-		params.loop = state;
-		shouldRedraw = true;
+	function setLoop(playing: boolean) {
+		if (params.loop === playing) {
+			return;
+		}
+
+		params.loop = playing;
+		lastTimestamp = null;
 
 		stop();
-		start();
+		schedule();
 	}
 
-	return {
-		clear,
-		register,
-		render,
-		setLoop,
-		unregister,
-		updateParams
-	};
+	function step() {
+		if (params.loop || failed || !renderers.draw) {
+			return;
+		}
+
+		pendingSteps++;
+		schedule();
+	}
+
+	return { register, setLoop, step, unregister, updateParams };
 }

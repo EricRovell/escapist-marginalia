@@ -1,0 +1,44 @@
+.panel {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.6rem;
+	max-width: 110rem;
+	margin-inline: auto;
+}
+
+.hint {
+	color: var(--color-text-secondary);
+}
+
+.stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.8rem 2rem;
+	padding: 1.2rem 1.6rem;
+	border: 1px solid var(--color-accent);
+	border-radius: 0.5rem;
+	background-color: var(--color-surface-2);
+	font-variant-numeric: tabular-nums;
+}
+
+.toolbar {
+	display: flex;
+	align-items: end;
+	flex-wrap: wrap;
+	gap: 1.2rem;
+}
+
+.field {
+	display: grid;
+	gap: 0.4rem;
+	width: min(100%, 24rem);
+}
+
+.surface {
+	height: 400px;
+	min-width: 0;
+	overflow: hidden;
+	outline: 1px solid var(--color-accent);
+	border-radius: 0.5rem;
+	background: #0F172A;
+}

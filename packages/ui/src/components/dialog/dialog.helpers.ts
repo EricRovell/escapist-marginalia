@@ -1,40 +1,52 @@
-import { isNullable } from "utils/validators";
+let locks = 0;
+let previousStyle: null | string = null;
+let previouslyLocked = false;
+let scrollY = 0;
 
-/**
- * Prevents the page scroll depending on condition.
- */
-export function preventPageScroll(condition = false) {
-	if (isNullable(globalThis.window)) {
-		return;
+export function lockPageScroll(): VoidFunction {
+	if (typeof window === "undefined") {
+		return () => undefined;
 	}
 
-	const element = document.body;
-	const isLocked = element.hasAttribute("data-locked");
+	const body = document.body;
 
-	if (isLocked && condition) {
-		return;
+	if (locks++ === 0) {
+		previousStyle = body.getAttribute("style");
+		previouslyLocked = body.hasAttribute("data-locked");
+		scrollY = window.scrollY;
+		body.setAttribute("data-locked", "");
+		body.style.top = `-${scrollY}px`;
+		body.style.position = "fixed";
+		body.style.overflowY = "scroll";
+		body.style.overscrollBehavior = "none";
 	}
 
-	if (!isLocked && condition) {
-		element.setAttribute("data-locked", "");
+	let released = false;
 
-		// prevent page scroll, mostly for safari hack
-		element.style.cssText = `
-			top: -${window.scrollY}px;
-			position: fixed;
-			overflow-y: scroll;
-			overscroll-behavior: none;
-		`;
+	return () => {
+		if (released) {
+			return;
+		}
 
-		return;
-	}
+		released = true;
 
-	const offset = -1 * parseInt(element.style.top || "0");
-	element.style.cssText = "";
-	element.removeAttribute("data-locked");
+		if (--locks > 0) {
+			return;
+		}
 
-	window.scrollTo({
-		behavior: "instant",
-		top: offset
-	});
+		if (previousStyle === null) {
+			body.removeAttribute("style");
+		} else {
+			body.setAttribute("style", previousStyle);
+		}
+
+		if (!previouslyLocked) {
+			body.removeAttribute("data-locked");
+		}
+
+		window.scrollTo({
+			behavior: "instant",
+			top: scrollY
+		});
+	};
 }

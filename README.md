@@ -10,6 +10,10 @@
 
 This is my personal blog repository. It will be mostly about programming and photography.
 
+## Component playground
+
+Run `pnpm storybook` to explore and test the workspace components. Use `pnpm storybook:build` for a static build.
+
 ## License
 
 ### Blogposts

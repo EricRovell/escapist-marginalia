@@ -1,41 +1,74 @@
-import { createContext, type ParentProps, useContext } from "solid-js";
+import { createContext, onCleanup, onMount, type ParentProps, untrack, useContext } from "solid-js";
 import { createStore } from "solid-js/store";
-import { isNullable } from "utils/validators";
 
 interface State {
+	error: Error | null;
 	fullscreen: boolean;
 	loop: boolean;
 	refCanvas: HTMLCanvasElement | null;
+	step: number;
 	stopped: boolean;
 }
 
 function createState() {
-	const [ state, setState ] = createStore<State>({
-		fullscreen: false,
-		loop: false,
-		refCanvas: null,
-		stopped: false
+	let wantsToPlay = true;
+	let visible = true;
+	let documentVisible = typeof document === "undefined" || document.visibilityState !== "hidden";
+
+	const [ state, setState ] = createStore<State>({ error: null, fullscreen: false, loop: false, refCanvas: null, step: 0, stopped: false });
+
+	const refreshPlayback = () => untrack(() => {
+		setState("loop", wantsToPlay && documentVisible && (visible || state.fullscreen) && !state.stopped && !state.error);
 	});
 
-	const setCanvasRef = (ref: HTMLCanvasElement) => setState("refCanvas", ref);
+	const setCanvasRef = (ref: HTMLCanvasElement | null) => setState("refCanvas", ref);
 
-	const handleTogglePlay = () => {
-		setState("loop", value => !value);
+	const handlePlayState = (playing: boolean) => {
+		wantsToPlay = playing;
+
+		if (playing) {
+			setState("stopped", false);
+		}
+
+		refreshPlayback();
 	};
 
-	const handlePlayState = (state: boolean) => setState("loop", state);
-
+	const handleTogglePlay = () => handlePlayState(!wantsToPlay);
 	const isPaused = () => !state.loop;
 
-	const handleFullscreen = () => {
-		setState("fullscreen", value => !value);
+	const setFullscreen = (fullscreen: boolean) => {
+		setState("fullscreen", fullscreen);
+		refreshPlayback();
 	};
 
+	const handleFullscreen = () => setFullscreen(!state.fullscreen);
+
 	const handleIntersect = (entry: IntersectionObserverEntry) => {
-		if (!state.stopped) {
-			setState({ loop: entry.isIntersecting });
+		visible = entry.isIntersecting;
+		refreshPlayback();
+	};
+
+	const handleStep = () => {
+		if (!state.loop && !state.error) {
+			setState({ step: state.step + 1, stopped: false });
 		}
 	};
+
+	const handleError = (error: Error) => {
+		setState("error", error);
+		handlePlayState(false);
+	};
+
+	onMount(() => {
+		const onVisibility = () => {
+			documentVisible = document.visibilityState !== "hidden";
+			refreshPlayback();
+		};
+
+		document.addEventListener("visibilitychange", onVisibility);
+		onCleanup(() => document.removeEventListener("visibilitychange", onVisibility));
+		onVisibility();
+	});
 
 	function handleDownload() {
 		if (!state.refCanvas) {
@@ -43,41 +76,29 @@ function createState() {
 		}
 
 		const link = document.createElement("a");
+
 		link.download = "canvas.png";
 		link.href = state.refCanvas.toDataURL();
 		link.click();
 	}
 
 	return {
-		handleDownload,
-		handleFullscreen,
-		handleIntersect,
-		handlePlayState,
-		handleTogglePlay,
-		isPaused,
-		setCanvasRef,
-		setState,
-		state
+		handleDownload, handleError, handleFullscreen, handleIntersect, handlePlayState, handleStep,
+		handleTogglePlay, isPaused, setCanvasRef, setFullscreen, setState, state
 	};
 }
 
-const SketchContext = createContext<ReturnType<typeof createState>>();
+export const SketchContext = createContext<ReturnType<typeof createState>>();
 
 export function SketchProvider(props: ParentProps) {
-	const state = createState();
-
-	return (
-		<SketchContext.Provider value={state}>
-			{props.children}
-		</SketchContext.Provider>
-	);
+	return <SketchContext.Provider value={createState()}>{props.children}</SketchContext.Provider>;
 }
 
 export function useSketch() {
 	const value = useContext(SketchContext);
 
-	if (isNullable(value)) {
-		throw new Error("useSketch must be used within a SketchContext.Provider");
+	if (!value) {
+		throw new Error("useSketch must be used within a SketchProvider");
 	}
 
 	return value;

@@ -1,0 +1,15 @@
+:root {
+	color-scheme: dark;
+}
+
+body {
+	font-family: system-ui, sans-serif;
+}
+
+.sb-show-main {
+	min-width: 280px;
+}
+
+.sbdocs-wrapper {
+	font-size: 16px;
+}

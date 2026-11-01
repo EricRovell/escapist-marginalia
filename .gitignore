@@ -2,8 +2,13 @@
 .vercel
 
 coverage
+storybook-static
+playwright-report
+test-results
+debug-storybook.log
 build
 node_modules
+.pnpm-store
 vite.config.js.timestamp*
 
 /deprecated

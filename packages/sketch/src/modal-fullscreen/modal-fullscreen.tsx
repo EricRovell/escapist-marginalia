@@ -13,9 +13,11 @@ export function ModalFullscreen(allprops: DialogProps) {
 				{props.children}
 				<Button
 					appearance="fill"
+					aria-label="Close fullscreen"
 					class={styles.close}
 					icon
 					onClick={rest.onClose}
+					title="Close fullscreen"
 					variant="neutral"
 				>
 					<IconCancel />

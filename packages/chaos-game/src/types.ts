@@ -46,6 +46,10 @@ export interface VerticeRestrictionRule {
 
 export interface ChaosOptions {
 	distances: VerticeRestrictionRule[];
+	/**
+	 * Random source returning a number in [0, 1); defaults to Math.random.
+	 */
+	random?: () => number;
 	step: {
 		factor: boolean;
 		value: number;

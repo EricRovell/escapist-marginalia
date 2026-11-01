@@ -1,11 +1,7 @@
-import type { Renderer } from "../canvas";
+export type { Renderer, SketchDefinition } from "../canvas/canvas.types";
 
-export type { Renderer } from "../canvas";
+import type { SketchDefinition } from "../canvas/canvas.types";
 
-interface Sketch {
-	draw: Renderer;
-	setup: Renderer;
-}
-
-export type CreateSketch = () => Sketch;
+export type CreateSketch = () => SketchDefinition;
+/** Compatibility helper for existing forms using createRenderSignal. */
 export type SketchConstructor = () => CreateSketch;

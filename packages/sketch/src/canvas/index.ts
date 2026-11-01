@@ -1,2 +1,2 @@
 export { Canvas, type CanvasProps } from "./canvas";
-export type { RenderArguments, Renderer } from "./canvas.types";
+export type { FrameInfo, RenderArguments, Renderer, SetupRenderer, SketchDefinition } from "./canvas.types";

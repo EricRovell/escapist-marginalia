@@ -5,46 +5,41 @@ import type { Accessor } from "solid-js";
 type ResizeHandler = ({ height, width }: { height: number; width: number, }) => void;
 
 export function useResizeObserver(ref: Accessor<HTMLElement | undefined>, handler: ResizeHandler) {
-	let observer: ResizeObserver | undefined = undefined;
-
 	createEffect(() => {
-		const canvas = ref();
+		const element = ref();
 
-		if (!canvas) {
+		if (!element) {
 			return;
 		}
 
-		observer = new ResizeObserver(entries => {
+		const observer = new ResizeObserver(entries => {
 			for (const entry of entries) {
-				handler({
-					height: entry.borderBoxSize[0].blockSize,
-					width: entry.borderBoxSize[0].inlineSize
-				});
+				handler({ height: entry.contentRect.height, width: entry.contentRect.width });
 			}
 		});
 
-		observer.observe(canvas);
-	});
+		observer.observe(element);
 
-	onCleanup(() => observer?.disconnect());
+		onCleanup(() => observer.disconnect());
+	});
 }
 
 export function useIntersectionObserver(ref: Accessor<HTMLElement | undefined>, handler: (entry: IntersectionObserverEntry) => void, options: IntersectionObserverInit = {}) {
-	let observer: IntersectionObserver | undefined = undefined;
-
 	createEffect(() => {
-		observer = new IntersectionObserver(entries => {
+		const element = ref();
+
+		if (!element) {
+			return;
+		}
+
+		const observer = new IntersectionObserver(entries => {
 			for (const entry of entries) {
 				handler(entry);
 			}
 		}, options);
 
-		const canvas = ref();
+		observer.observe(element);
 
-		if (canvas) {
-			observer.observe(canvas);
-		}
+		onCleanup(() => observer.disconnect());
 	});
-
-	onCleanup(() => observer?.disconnect());
 }

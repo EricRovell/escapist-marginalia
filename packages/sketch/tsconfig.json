@@ -11,6 +11,7 @@
 		"jsx": "preserve",
 		"jsxImportSource": "solid-js",
 		"strictNullChecks": true,
+		"skipLibCheck": true,
 		"types": []
 	},
 	"include": [
