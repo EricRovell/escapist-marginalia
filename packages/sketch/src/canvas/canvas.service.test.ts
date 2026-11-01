@@ -193,4 +193,134 @@ describe("canvas render service", () => {
 		expect(draw).toHaveBeenCalledOnce();
 		service.unregister();
 	});
+	it.each([
+		[ 12, 60 ],
+		[ 24, 60 ],
+		[ 30, 60 ],
+		[ 45, 60 ],
+		[ 30, 144 ],
+		[ 59.94, 120 ],
+		[ 120, 60 ]
+	])("targets %s FPS on a %s Hz display without drifting", (fps, refreshRate) => {
+		const { service } = createFixture(true);
+		const draw = vi.fn<Renderer>();
+		service.updateParams({ fps });
+		service.register({ draw });
+		flushFrame(0);
+		for (let frame = 1; frame <= refreshRate * 2; frame++) {
+			flushFrame(frame * 1000 / refreshRate);
+		}
+		const expected = Math.min(fps, refreshRate) * 2;
+		expect(Math.abs(draw.mock.calls.length - 1 - expected)).toBeLessThanOrEqual(1);
+		expect(draw.mock.calls.at(-1)?.[0].frame).toBe(draw.mock.calls.length - 1);
+		expect(frames.size).toBe(1);
+	});
+
+	it("skips clearing and drawing between capped frames while preserving actual timing", () => {
+		const { context, service } = createFixture(true);
+		const draw = vi.fn<Renderer>();
+		service.updateParams({ fps: 20 });
+		service.register({ draw });
+		flushFrame(0);
+		flushFrame(16);
+		flushFrame(32);
+		expect(draw).toHaveBeenCalledOnce();
+		expect(context.clearRect).toHaveBeenCalledOnce();
+		flushFrame(50);
+		expect(draw).toHaveBeenCalledTimes(2);
+		expect(draw.mock.calls[1][0]).toMatchObject({ deltaTime: 50, elapsedTime: 50, frame: 1 });
+		expect(context.clearRect).toHaveBeenCalledTimes(2);
+	});
+
+	it("drops missed frames after a stall without drawing a catch-up burst", () => {
+		const { service } = createFixture(true);
+		const draw = vi.fn<Renderer>();
+		service.updateParams({ fps: 20 });
+		service.register({ draw });
+		flushFrame(0);
+		flushFrame(1000);
+		expect(draw).toHaveBeenCalledTimes(2);
+		expect(draw.mock.calls[1][0].deltaTime).toBe(100);
+		flushFrame(1001);
+		flushFrame(1040);
+		expect(draw).toHaveBeenCalledTimes(2);
+		flushFrame(1050);
+		expect(draw).toHaveBeenCalledTimes(3);
+		expect(draw.mock.calls[2][0].deltaTime).toBe(50);
+	});
+
+	it.each([ 0, -10, NaN, Infinity ])("ignores an invalid FPS value of %s", fps => {
+		const { service } = createFixture(true);
+		const draw = vi.fn();
+		service.updateParams({ fps });
+		service.register({ draw });
+		flushFrame(0);
+		flushFrame(16);
+		flushFrame(32);
+		expect(draw).toHaveBeenCalledTimes(3);
+	});
+
+	it("changes and removes the cap without resetting the renderer or its clock", () => {
+		const { service } = createFixture(true);
+		const draw = vi.fn<Renderer>();
+		const setup = vi.fn();
+		service.updateParams({ fps: 10 });
+		service.register({ draw, setup });
+		flushFrame(0);
+		flushFrame(50);
+		expect(draw).toHaveBeenCalledOnce();
+		service.updateParams({ fps: 20 });
+		flushFrame(60);
+		expect(draw.mock.calls[1][0]).toMatchObject({ deltaTime: 60, elapsedTime: 60, frame: 1 });
+		flushFrame(100);
+		expect(draw).toHaveBeenCalledTimes(2);
+		flushFrame(110);
+		expect(draw).toHaveBeenCalledTimes(3);
+		service.updateParams({ fps: undefined });
+		flushFrame(120);
+		flushFrame(130);
+		expect(draw).toHaveBeenCalledTimes(5);
+		expect(setup).toHaveBeenCalledOnce();
+	});
+
+	it("paints a resize immediately even when the next capped frame is not due", () => {
+		const { service } = createFixture(true);
+		const draw = vi.fn();
+		const resize = vi.fn();
+		service.updateParams({ fps: 1 });
+		service.register({ draw, resize });
+		flushFrame(0);
+		service.updateParams({ width: 600 });
+		flushFrame(16);
+		expect(resize).toHaveBeenCalledOnce();
+		expect(draw).toHaveBeenCalledTimes(2);
+	});
+
+	it("keeps manual stepping independent of the cap and does not repaint a paused FPS change", () => {
+		const { service } = createFixture();
+		const draw = vi.fn<Renderer>();
+		service.register({ draw });
+		flushFrame(0);
+		service.updateParams({ fps: 1 });
+		expect(frames.size).toBe(0);
+		service.step();
+		flushFrame(16);
+		expect(draw).toHaveBeenCalledTimes(2);
+		expect(draw.mock.calls[1][0].deltaTime).toBeCloseTo(1000 / 60);
+		expect(frames.size).toBe(0);
+	});
+
+	it("resumes capped playback immediately with no paused time in the clock", () => {
+		const { service } = createFixture(true);
+		const draw = vi.fn<Renderer>();
+		service.updateParams({ fps: 1 });
+		service.register({ draw });
+		flushFrame(0);
+		service.setLoop(false);
+		service.setLoop(true);
+		flushFrame(16);
+		expect(draw).toHaveBeenCalledTimes(2);
+		expect(draw.mock.calls[1][0]).toMatchObject({ deltaTime: 0, elapsedTime: 0, frame: 1 });
+	});
+
 });

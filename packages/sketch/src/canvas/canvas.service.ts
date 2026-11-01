@@ -2,6 +2,12 @@ import type { CanvasRender, RenderArguments, SetupRenderer, SketchDefinition } f
 
 const STEP_DURATION = 1000 / 60;
 const MAX_DELTA = 100;
+const FRAME_TOLERANCE = 0.1;
+
+function getFrameInterval(fps?: number) {
+	const interval = fps !== undefined && Number.isFinite(fps) && fps > 0 ? 1000 / fps : 0;
+	return Number.isFinite(interval) ? interval : 0;
+}
 
 export function createRenderService(onError: (error: Error) => void = console.error) {
 	let frameId: null | number = null;
@@ -15,6 +21,7 @@ export function createRenderService(onError: (error: Error) => void = console.er
 	let failed = false;
 	let pendingSteps = 0;
 	let lastTimestamp: null | number = null;
+	let nextFrameTime: null | number = null;
 	let elapsedTime = 0;
 	let frame = 0;
 
@@ -81,6 +88,22 @@ export function createRenderService(onError: (error: Error) => void = console.er
 
 		try {
 			const stepping = !loop && pendingSteps > 0;
+			const interval = getFrameInterval(params.fps);
+
+			if (loop && interval > 0 && !needsDraw && nextFrameTime !== null && timestamp + FRAME_TOLERANCE < nextFrameTime) {
+				schedule();
+				return;
+			}
+
+			if (loop && interval > 0) {
+				// Keep the cadence after late frames, without drawing catch-up bursts.
+				nextFrameTime = nextFrameTime === null || needsDraw
+					? timestamp + interval
+					: timestamp + interval - (timestamp - nextFrameTime) % interval;
+			} else {
+				nextFrameTime = null;
+			}
+
 			const deltaTime = stepping ? STEP_DURATION : loop && lastTimestamp !== null ? Math.min(Math.max(timestamp - lastTimestamp, 0), MAX_DELTA) : 0;
 			lastTimestamp = loop ? timestamp : null;
 			elapsedTime += deltaTime;
@@ -136,6 +159,7 @@ export function createRenderService(onError: (error: Error) => void = console.er
 		needsDraw = true;
 		pendingSteps = 0;
 		lastTimestamp = null;
+		nextFrameTime = null;
 		elapsedTime = 0;
 		frame = 0;
 		schedule();
@@ -146,9 +170,14 @@ export function createRenderService(onError: (error: Error) => void = console.er
 			nextParams[key] !== undefined && nextParams[key] !== params[key]
 		);
 
-		const changed = Object.entries(nextParams).some(([ key, value ]) => value !== params[key as keyof CanvasRender]);
+		const changed = Object.entries(nextParams).some(([ key, value ]) => key !== "fps" && value !== params[key as keyof CanvasRender]);
+		const previousInterval = getFrameInterval(params.fps);
 
 		params = { ...params, ...nextParams };
+
+		if (getFrameInterval(params.fps) !== previousInterval) {
+			nextFrameTime = null;
+		}
 
 		if (resized && initialized) {
 			needsResize = true;
@@ -175,6 +204,7 @@ export function createRenderService(onError: (error: Error) => void = console.er
 
 		params.loop = playing;
 		lastTimestamp = null;
+		nextFrameTime = null;
 
 		stop();
 		schedule();

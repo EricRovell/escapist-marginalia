@@ -297,3 +297,37 @@ for (const deviceScaleFactor of [ 1, 2 ]) {
 		});
 	});
 }
+
+test("the fps prop targets 20 FPS without adding a UI control or resetting playback", async ({ page }) => {
+	const canvas = await openStory(page, "sketch-playground--frame-rate-limit");
+	const frame = page.getByLabel("Frame", { exact: true });
+	await expect.poll(async () => Number(await frame.textContent())).toBeGreaterThan(1);
+	const measuredFps = await frame.evaluate(async element => {
+		const start = performance.now();
+		const initial = Number(element.textContent);
+		await new Promise<void>(resolve => {
+			function next(timestamp: number) {
+				if (timestamp - start >= 1250) {
+					resolve();
+				} else {
+					requestAnimationFrame(next);
+				}
+			}
+			requestAnimationFrame(next);
+		});
+		return (Number(element.textContent) - initial) * 1000 / (performance.now() - start);
+	});
+	expect(measuredFps).toBeGreaterThan(14);
+	expect(measuredFps).toBeLessThan(25);
+	await expect(canvas).not.toHaveAttribute("fps");
+	await expect(page.getByLabel("Setup runs")).toHaveText("1");
+	await page.getByRole("button", { exact: true, name: "Pause" }).click();
+	const pausedFrame = Number(await frame.textContent());
+	await page.getByRole("button", { name: "Step one frame" }).click();
+	await expect(frame).toHaveText(String(pausedFrame + 1));
+	await page.getByRole("button", { exact: true, name: "Fullscreen" }).click();
+	await expect(page.getByRole("dialog")).toBeVisible();
+	await expect(page.getByRole("button", { exact: true, name: "Play" })).toBeVisible();
+	await page.getByRole("button", { name: "Close fullscreen" }).click();
+	await expect(page.getByLabel("Setup runs")).toHaveText("1");
+});

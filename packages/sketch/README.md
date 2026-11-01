@@ -47,6 +47,18 @@ The toolbar provides reset, play/pause, **step one frame**, stop, PNG download, 
 - Leaving the viewport or hiding the document suspends playback without losing the user's play/pause intent. Resuming does not include the hidden interval in simulation time.
 - Reset recreates the renderer and preserves playback. Stop resets and pauses. Renderer reset and model reset are separate actions.
 
+## Frame rate
+
+Pass the optional `fps` prop to `Sketch` or `Canvas` to target an approximate playback draw rate:
+
+```tsx
+<Sketch createSketch={createSketch} fps={12} />
+```
+
+The scheduler follows browser animation frames and skips draws to stay near the requested rate. The display refresh rate and rendering workload limit the achievable FPS. Late frames are skipped without drawing catch-up bursts. Without a finite positive value, playback follows the display refresh rate.
+
+Changing `fps` updates pacing without recreating the renderer. Setup and resize paints happen immediately. Manual stepping still draws once and advances time by `1000 / 60` ms. The prop adds no toolbar or form control. Digital Rain uses `fps={12}` in place of its old every-fifth-frame workaround, keeping its pace consistent across display refresh rates.
+
 ## Fullscreen
 
 Fullscreen moves the existing canvas and its controls into a modal. It preserves canvas identity, renderer state, accumulated pixels, playback, and export. Escape, the close button, or the fullscreen toggle returns it to its original position.
@@ -114,7 +126,7 @@ pnpm storybook
 
 Open the URL printed by Storybook (port 6006 by default). If occupied, use `pnpm storybook --port 6007`. The project uses the community SolidJS/Vite adapter, reuses the blog theme, and discovers `packages/**/*.stories.tsx` and `.storybook/stories/**/*.stories.tsx`. Workspace aliases point to live source files, including with pnpm's injected workspace dependencies.
 
-The fourteen Sketch and Canvas stories cover animation, accumulating trails, initial pause, hidden controls, playback interactions, lifecycle/stepping, reduced motion, error recovery, model controls, responsive sizing, high DPI, frozen dimensions, setup-only rendering, and fullscreen sharpness. There are also seven Boid stories for movement, perception, individual steering behaviors, and flocking, five Quadtree stories for spatial queries and insertion limits, and thirteen Chaos Game stories following the article: step-by-step rules, plain and colored patterns, polygon density maps, restriction subsets, earlier-choice rules, and step-size experiments.
+The fifteen Sketch and Canvas stories cover animation, accumulating trails, initial pause, hidden controls, playback interactions, lifecycle/stepping, reduced motion, error recovery, model controls, responsive sizing, high DPI, frozen dimensions, setup-only rendering, fullscreen sharpness, and frame-rate limiting. There are also seven Boid stories for movement, perception, individual steering behaviors, and flocking, five Quadtree stories for spatial queries and insertion limits, and thirteen Chaos Game stories following the article: step-by-step rules, plain and colored patterns, polygon density maps, restriction subsets, earlier-choice rules, and step-size experiments.
 
 ```sh
 pnpm storybook:build     # static output in storybook-static/

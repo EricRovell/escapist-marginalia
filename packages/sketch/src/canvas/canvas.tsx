@@ -11,6 +11,8 @@ import styles from "./canvas.module.css";
 
 export interface CanvasProps extends Omit<JSX.CanvasHTMLAttributes<HTMLCanvasElement>, "onError">, SketchDefinition {
 	autoclear?: boolean;
+	/** Target playback frames per second; omit to follow the display refresh rate. */
+	fps?: number;
 	height?: number;
 	loop?: boolean;
 	onError?: (error: Error) => void;
@@ -29,7 +31,7 @@ export function Canvas(allProps: CanvasProps) {
 	const mergedProps = mergeProps({ pixelRatio: globalThis.devicePixelRatio || 1, resizeToContainer: true }, allProps);
 
 	const [ props, rest ] = splitProps(mergedProps, [
-		"autoclear", "draw", "setup", "resize", "dispose", "class", "children", "loop", "onResize",
+		"autoclear", "fps", "draw", "setup", "resize", "dispose", "class", "children", "loop", "onResize",
 		"onIntersect", "onError", "height", "width", "pixelRatio", "ref", "style", "resizeToContainer", "step"
 	]);
 
@@ -56,7 +58,7 @@ export function Canvas(allProps: CanvasProps) {
 	createEffect(() => service.setLoop(Boolean(props.loop)));
 
 
-	createEffect(() => service.updateParams({ height: size.height, pixelRatio: pixelRatio(), width: size.width }));
+	createEffect(() => service.updateParams({ fps: props.fps, height: size.height, pixelRatio: pixelRatio(), width: size.width }));
 	createEffect(() => {
 		if (size.height > 0 && size.width > 0) {
 			props.onResize?.({ height: size.height, width: size.width });

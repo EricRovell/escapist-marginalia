@@ -10,7 +10,7 @@ export default function View() {
 	return (
 		<ModelProvider>
 			<SketchProvider>
-				<Sketch createSketch={getSketch()} />
+				<Sketch createSketch={getSketch()} fps={12} />
 				<SketchForm onReset={resetSketch} />
 			</SketchProvider>
 		</ModelProvider>

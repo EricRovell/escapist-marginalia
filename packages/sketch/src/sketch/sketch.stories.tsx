@@ -127,7 +127,7 @@ export const PlaybackChecks: Story = {
 	}
 };
 
-function LifecycleView(props: { loop?: boolean }) {
+function LifecycleView(props: { fps?: number; loop?: boolean }) {
 	const [ mounted, setMounted ] = createSignal(true);
 	const [ factories, setFactories ] = createSignal(0);
 	const [ setups, setSetups ] = createSignal(0);
@@ -165,7 +165,7 @@ function LifecycleView(props: { loop?: boolean }) {
 				Elapsed: <output aria-label="Elapsed time">{elapsed().toFixed(3)}</output> ms
 			</p>
 			<button onClick={() => setMounted(value => !value)} type="button">{mounted() ? "Unmount sketch" : "Mount sketch"}</button>
-			<Show when={mounted()}><Sketch autoclear createSketch={createSketch} loop={props.loop} /></Show>
+			<Show when={mounted()}><Sketch autoclear createSketch={createSketch} fps={props.fps} loop={props.loop} /></Show>
 		</section>
 	);
 }
@@ -263,4 +263,12 @@ export const FullscreenResolution: Story = {
 		docs: { description: { story: "A setup-only drawing prepared for fullscreen resolution from its first paint. Enlargement preserves the same bitmap and setup runs only once, including on high-DPI screens." } }
 	},
 	render: () => <FullscreenResolutionView />
+};
+
+export const FrameRateLimit: Story = {
+	parameters: {
+		controls: { disable: true },
+		docs: { description: { story: "Playback targets 20 FPS through the fps prop. The toolbar has no frame-rate control. Pausing, stepping, reset, and fullscreen keep their usual behavior." } }
+	},
+	render: () => <LifecycleView fps={20} />
 };

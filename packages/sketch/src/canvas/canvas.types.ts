@@ -15,6 +15,7 @@ export interface RenderArguments extends FrameInfo {
 
 export interface CanvasRender extends Omit<RenderArguments, keyof FrameInfo> {
 	autoclear: boolean;
+	fps?: number;
 	loop: boolean;
 	pixelRatio: number;
 }

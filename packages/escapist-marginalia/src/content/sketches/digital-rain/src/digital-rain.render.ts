@@ -9,7 +9,6 @@ export const sketch: SketchConstructor = () => () => {
 
 	let columns: number;
 	let data: number[];
-	let frame = 0;
 	let rows: number;
 
 	const setup: Renderer = ({ height, width }) => {
@@ -19,12 +18,6 @@ export const sketch: SketchConstructor = () => () => {
 	};
 
 	const draw: Renderer = ({ context, height, width }) => {
-		frame++;
-
-		if (frame % 5 !== 0) {
-			return;
-		}
-
 		context.fillStyle = model.background;
 		context.fillRect(0, 0, width, height);
 		context.fillStyle = model.color;
@@ -48,7 +41,6 @@ export const sketch: SketchConstructor = () => () => {
 			}
 		}
 
-		frame = 0;
 	};
 
 	return {
