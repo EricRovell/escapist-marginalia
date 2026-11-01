@@ -1,4 +1,5 @@
 import { mergeProps, splitProps } from "solid-js";
+import { Dynamic } from "solid-js/web";
 
 import type { JSX } from "solid-js";
 
@@ -8,17 +9,21 @@ import type { Appearance, Variant } from "../../types";
 
 import styles from "./button.module.css";
 
-export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
-	appearance?: Exclude<Appearance, "text">;
+interface ButtonSharedProps {
+	appearance?: Appearance;
 	icon?: boolean;
 	pending?: boolean;
 	variant?: Variant;
 	wide?: boolean;
 }
 
-const DEFAULT_PROPS: ButtonProps = {
+export type ButtonProps = (
+	| ({ as: "a" } & JSX.AnchorHTMLAttributes<HTMLAnchorElement>)
+	| ({ as?: "button" } & JSX.ButtonHTMLAttributes<HTMLButtonElement>)
+) & ButtonSharedProps;
+
+const DEFAULT_PROPS: ButtonSharedProps = {
 	appearance: "fill",
-	type: "button",
 	variant: "accent"
 };
 
@@ -26,6 +31,7 @@ export function Button(allProps: ButtonProps) {
 	const mergedProps = mergeProps(DEFAULT_PROPS, allProps);
 	const [ props, rest ] = splitProps(mergedProps, [
 		"appearance",
+		"as",
 		"children",
 		"class",
 		"icon",
@@ -35,16 +41,19 @@ export function Button(allProps: ButtonProps) {
 	]);
 
 	return (
-		<button
+		<Dynamic
+			aria-busy={props.pending}
 			class={classnames(styles.button, props.class)}
+			component={props.as ?? "button"}
 			data-appearance={props.appearance}
 			data-icon={setAttr(props.icon)}
 			data-pending={setAttr(props.pending)}
 			data-variant={props.variant}
 			data-wide={setAttr(props.wide)}
+			type={props.as === "a" ? undefined : "button"}
 			{...rest}
 		>
 			{props.children}
-		</button>
+		</Dynamic>
 	);
 }

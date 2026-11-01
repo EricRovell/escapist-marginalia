@@ -12,7 +12,7 @@ const preview: Preview = {
 		controls: { expanded: true },
 		docs: { theme: { ...themes.dark, appPreviewBg: themes.dark.appBg } },
 		layout: "padded",
-		options: { storySort: { order: [ "Sketch", "Canvas", "Simulations", [ "Boid", "Quadtree", "Chaos Game" ] ] } }
+		options: { storySort: { order: [ "Shared UI", [ "Button", "Link", "Input", "Input Range", "Input Toggle", "Input Color", "Dialog", "Icons", "Loader Binary" ], "Sketch", "Canvas", "Simulations", [ "Boid", "Quadtree", "Chaos Game" ] ] } }
 	}
 };
 

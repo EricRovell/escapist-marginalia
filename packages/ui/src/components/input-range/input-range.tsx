@@ -26,10 +26,11 @@ export function InputRange(allProps: InputRangeProps) {
 				{props.value}
 			</output>
 			<input
+				aria-label={props.label}
 				class={classnames(styles.input, props.classes?.input)}
 				type="range"
-				value={props.value}
 				{...rest}
+				value={props.value}
 			/>
 		</label>
 	);

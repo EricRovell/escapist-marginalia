@@ -7,6 +7,9 @@
 	padding: var(--button-padding, 0.5em 1.5em);
 	font-family: inherit;
 	font-size: var(--button-font-size, inherit);
+	line-height: var(--button-line-height, 1.25);
+	text-align: center;
+	vertical-align: middle;
 	border-radius: var(--radius, 0.5em);
 	background-color: var(--button-bg, transparent);
 	color: var(--button-color);
@@ -54,6 +57,26 @@
 	}
 }
 
+.button:where(a) {
+	min-width: 0;
+
+	&[data-disabled] {
+		pointer-events: none;
+		opacity: 0.5;
+	}
+
+	&[data-appearance="text"] {
+		&:active,
+		&:hover:active {
+			transform: none;
+		}
+	}
+
+	&[data-appearance="text"][data-disabled] {
+		text-decoration: line-through;
+	}
+}
+
 .button[data-wide] {
 	width: 100%;
 }
@@ -65,29 +88,36 @@
 }
 
 .button[data-pending] {
-	color: transparent !important;
 	cursor: progress;
+	isolation: isolate;
 
 	&::after {
-		--coef: calc(var(--button-pending-size, 1em) * 0.16);
-
 		position: absolute;
+		inset: 0;
+		z-index: -1;
 		content: "";
-		width: var(--button-pending-size, 1em);
-		height: var(--button-pending-size, 1em);
-		aspect-ratio: 1;
-		border-radius: 50%;
-		animation: button-pending-indicator 1s infinite linear;
-		background:
-			radial-gradient(farthest-side,var(--button-pending-color, var(--button-color)) 94%,#0000) top / var(--coef) var(--coef) no-repeat,
-			conic-gradient(#0000 30%,var(--button-pending-color, var(--button-color)));
-		mask: radial-gradient(farthest-side,#0000 calc(100% - var(--coef)),#000 0);
+		border-radius: inherit;
+		pointer-events: none;
+		background-image: linear-gradient(110deg, transparent 35%, var(--button-pending-color, rgb(255 255 255 / 18%)) 50%, transparent 65%);
+		background-size: 250% 100%;
+		background-position: 50% 0;
+		background-repeat: no-repeat;
 	}
 }
 
-@keyframes button-pending-indicator {
-	100% {
-		transform: rotate(1turn)
+@media (prefers-reduced-motion: no-preference) {
+	.button[data-pending]::after {
+		animation: button-pending-shimmer 1.8s ease-in-out infinite;
+	}
+}
+
+@keyframes button-pending-shimmer {
+	from {
+		background-position: 150% 0;
+	}
+
+	to {
+		background-position: -50% 0;
 	}
 }
 
@@ -261,7 +291,7 @@
 		text-decoration: underline;
 	}
 
-	&:disabled {
+	&:disabled:where(:not([data-pending])) {
 		text-decoration: line-through;
 	}
 
