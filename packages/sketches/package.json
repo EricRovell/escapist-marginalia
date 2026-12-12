@@ -23,6 +23,9 @@
 		},
 		"./flocking": {
 			"import": "./flocking/index.ts"
+		},
+		"./geometric-hive": {
+			"import": "./geometric-hive/index.ts"
 		}
 	},
 	"name": "sketches",

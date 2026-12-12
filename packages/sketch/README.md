@@ -130,7 +130,7 @@ Open the URL printed by Storybook (port 6006 by default). If occupied, use `pnpm
 
 The Sketch and Canvas stories cover animation, accumulating trails, initial pause, hidden controls, playback interactions, lifecycle and stepping, reduced motion, error recovery, model controls, responsive sizing, high DPI, frozen dimensions, setup-only rendering, fullscreen sharpness, and frame-rate limiting.
 
-Explore [Flocking](../sketches/flocking/ui/flocking.stories.tsx), [Chaos Game](../sketches/chaos-game/ui/chaos-game.stories.tsx) and [Digital Rain](../sketches/digital-rain/ui/digital-rain.stories.tsx) with English and Russian controls. The [Boid](../sketches/flocking/boid.stories.tsx), [Quadtree](../quadtree/src/quadtree.stories.tsx) and [Chaos Game generator](../chaos-game/src/chaos-game.stories.tsx) stories demonstrate individual behaviors and algorithms.
+Explore [Flocking](../sketches/flocking/ui/flocking.stories.tsx), [Chaos Game](../sketches/chaos-game/ui/chaos-game.stories.tsx), [Digital Rain](../sketches/digital-rain/ui/digital-rain.stories.tsx) and [Geometric Hive](../sketches/geometric-hive/ui/geometric-hive.stories.tsx) with English and Russian controls. The [Boid](../sketches/flocking/boid.stories.tsx), [Quadtree](../quadtree/src/quadtree.stories.tsx) and [Chaos Game generator](../chaos-game/src/chaos-game.stories.tsx) stories demonstrate individual behaviors and algorithms.
 
 ```sh
 pnpm storybook:build     # static output in storybook-static/

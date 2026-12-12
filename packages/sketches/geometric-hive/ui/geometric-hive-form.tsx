@@ -1,74 +1,68 @@
+import { Fieldset, Form } from "sketch";
 import { InputColor, InputRange } from "ui";
 
-import { LANG } from "~/consts";
-import { Fieldset, Form } from "~/layouts/sketch";
+import { MODEL_RESTRICTIONS, translations } from "../consts";
+import { useModel } from "../lib";
 
-import { t } from "../translations";
-import { MODEL_RESTRICTIONS, useModel } from "./geometric-hive.model";
+import type { FormProps } from "../types";
 
-interface Props {
-	/**
-	 * Reset renderer.
-	 */
-	onReset?: VoidFunction;
-}
-
-export function SketchForm(props: Props) {
+export function SketchForm(props: FormProps) {
 	const { model, resetModel, setModel } = useModel();
+	const t = () => translations[props.lang ?? "en"];
 
 	const handleReset = () => {
 		resetModel();
-		props.onReset?.();
+		props.onReset();
 	};
 
 	return (
-		<Form onReset={handleReset}>
-			<Fieldset legend={t.FIELD}>
+		<Form aria-label={t().PARAMETERS} onReset={handleReset} resetLabel={t().RESET}>
+			<Fieldset legend={t().FIELD}>
 				<InputColor
-					label={t.BACKGROUND}
-					lang={LANG}
+					label={t().BACKGROUND}
+					lang={props.lang}
 					onChange={({ valueAsString }) => setModel("background", valueAsString)}
 					value={model.background}
 				/>
 			</Fieldset>
-			<Fieldset legend={t.PARTICLES}>
+			<Fieldset legend={t().PARTICLES}>
 				<InputRange
-					label={t.PARTICLE_GAP}
+					label={t().PARTICLE_GAP}
 					onChange={event => {
 						setModel("particle_gap", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.particle_gap}
 					{...MODEL_RESTRICTIONS.particle_gap}
 				/>
 				<InputRange
-					label={t.PARTICLE_SIZE}
+					label={t().PARTICLE_SIZE}
 					onChange={event => {
 						setModel("particle_size", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.particle_size}
 					{...MODEL_RESTRICTIONS.particle_size}
 				/>
 				<InputRange
-					label={t.PARTICLE_SPEED_BASE}
+					label={t().PARTICLE_SPEED_BASE}
 					onChange={event => {
 						setModel("particle_speed_base", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.particle_speed_base}
 					{...MODEL_RESTRICTIONS.particle_speed_base}
 				/>
 			</Fieldset>
-			<Fieldset legend={t.GAPS}>
+			<Fieldset legend={t().GAPS}>
 				<InputRange
-					label={t.GAP_FREQUENCY}
+					label={t().GAP_FREQUENCY}
 					onChange={event => {
 						setModel("gap_frequency", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.gap_frequency}

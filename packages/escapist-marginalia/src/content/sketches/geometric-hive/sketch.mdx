@@ -2,8 +2,9 @@
 slug: geometric-hive
 ---
 
-import Sketch from "./src";
+import { GeometricHive } from "sketches/geometric-hive";
+import { LANG } from "~/consts";
 
 <article style={{ width: "100%", display: "contents" }}>
-	<Sketch client:load />
+	<GeometricHive lang={LANG} client:load />
 </article>
