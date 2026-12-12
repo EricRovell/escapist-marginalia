@@ -1,6 +1,6 @@
 # Sketches
 
-Interactive SolidJS sketches shared by the site and Storybook. Each sketch lives in `packages/sketches/{name}` and has an explicit package export. The package exports TypeScript source, like the other private workspace packages.
+Interactive SolidJS sketches shared by the site and Storybook. Each sketch lives in `packages/sketches/src/{name}` and has an explicit package export at `sketches/{name}`. The package exports TypeScript source, like the other private workspace packages.
 
 ```tsx
 import { ChaosGame } from "sketches/chaos-game";
@@ -18,16 +18,16 @@ import { TheAttractor } from "sketches/the-attractor";
 
 All sketches default to English and accept `lang="ru"`. Run `pnpm storybook` from the repository root to explore them.
 
-- [Chaos Game](./chaos-game/ui/chaos-game.stories.tsx) combines the [point generator](../chaos-game) with a canvas and a vertex rule editor. The [generator stories](../chaos-game/src/chaos-game.stories.tsx) demonstrate individual patterns.
-- [Digital Rain](./digital-rain/ui/digital-rain.stories.tsx) draws falling characters at 12 FPS. Combine digits, katakana, math symbols and uppercase letters, then adjust the colors and trail depth.
-- [Flocking](./flocking/ui/flocking.stories.tsx) simulates a flock with adjustable steering and spatial queries. The [Boid playground](./flocking/boid.stories.tsx) demonstrates the individual behaviors.
-- [Geometric Hive](./geometric-hive/ui/geometric-hive.stories.tsx) moves colored squares into neighboring empty cells. Adjust the spacing, size, speed, and background as the grid evolves.
-- [The Attractor](./the-attractor/ui/the-attractor.stories.tsx) traces particles as they move through a field of attractors. Adjust the number of attractors, particle count, and lifetime.
+- [Chaos Game](./src/chaos-game/ui/chaos-game.stories.tsx) combines the [point generator](../chaos-game) with a canvas and a vertex rule editor. The [generator stories](../chaos-game/src/chaos-game.stories.tsx) demonstrate individual patterns.
+- [Digital Rain](./src/digital-rain/ui/digital-rain.stories.tsx) draws falling characters at 12 FPS. Combine digits, katakana, math symbols and uppercase letters, then adjust the colors and trail depth.
+- [Flocking](./src/flocking/ui/flocking.stories.tsx) simulates a flock with adjustable steering and spatial queries. The [Boid playground](./src/flocking/boid.stories.tsx) demonstrates the individual behaviors.
+- [Geometric Hive](./src/geometric-hive/ui/geometric-hive.stories.tsx) moves colored squares into neighboring empty cells. Adjust the spacing, size, speed, and background as the grid evolves.
+- [The Attractor](./src/the-attractor/ui/the-attractor.stories.tsx) traces particles as they move through a field of attractors. Adjust the number of attractors, particle count, and lifetime.
 
 Each sketch groups its code into four layers. A small layer can be a single file such as `types.ts` or `consts.ts`. Split it into a directory when it grows.
 
 ```text
-flocking/
+src/flocking/
   index.ts     # Public entry point for sketches/flocking
   lib/         # Boid simulation, model provider, and hooks
   consts/      # Default model, input limits, and translations

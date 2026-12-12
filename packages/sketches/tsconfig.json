@@ -7,8 +7,8 @@
 		"skipLibCheck": true
 	},
 	"include": [
-		"**/*.ts",
-		"**/*.tsx",
+		"src/**/*.ts",
+		"src/**/*.tsx",
 		"../../global.d.ts"
 	]
 }

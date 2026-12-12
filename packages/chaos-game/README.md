@@ -39,4 +39,4 @@ The scenarios follow the article linked from the [Chaos Game page](../escapist-m
 
 Controls adjust geometry, movement, colors, point size, seed, batch size, and point limit. The editable restriction array supports multiple earlier choices, allowed or forbidden offset sets, and deeper history. Playback pauses at the limit. Reset repeats the same seeded choices at the current canvas size, and changing pattern controls starts a fresh drawing. The shared Sketch toolbar also supports fullscreen and PNG export.
 
-See [the generator stories](./src/chaos-game.stories.tsx). Open **Simulations / Chaos Game Sketch** for the [complete sketch](../sketches/chaos-game/ui/chaos-game.stories.tsx) with its English and Russian controls.
+See [the generator stories](./src/chaos-game.stories.tsx). Open **Simulations / Chaos Game Sketch** for the [complete sketch](../sketches/src/chaos-game/ui/chaos-game.stories.tsx) with its English and Russian controls.

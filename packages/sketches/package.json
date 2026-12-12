@@ -16,19 +16,19 @@
 	},
 	"exports": {
 		"./chaos-game": {
-			"import": "./chaos-game/index.ts"
+			"import": "./src/chaos-game/index.ts"
 		},
 		"./digital-rain": {
-			"import": "./digital-rain/index.ts"
+			"import": "./src/digital-rain/index.ts"
 		},
 		"./flocking": {
-			"import": "./flocking/index.ts"
+			"import": "./src/flocking/index.ts"
 		},
 		"./geometric-hive": {
-			"import": "./geometric-hive/index.ts"
+			"import": "./src/geometric-hive/index.ts"
 		},
 		"./the-attractor": {
-			"import": "./the-attractor/index.ts"
+			"import": "./src/the-attractor/index.ts"
 		}
 	},
 	"name": "sketches",
