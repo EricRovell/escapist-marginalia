@@ -7,11 +7,13 @@ import { ChaosGame } from "sketches/chaos-game";
 import { DigitalRain } from "sketches/digital-rain";
 import { Flocking } from "sketches/flocking";
 import { GeometricHive } from "sketches/geometric-hive";
+import { TheAttractor } from "sketches/the-attractor";
 
 <ChaosGame lang="ru" />;
 <DigitalRain />;
 <Flocking lang="en" />;
 <GeometricHive />;
+<TheAttractor />;
 ```
 
 All sketches default to English and accept `lang="ru"`. Run `pnpm storybook` from the repository root to explore them.
@@ -20,6 +22,7 @@ All sketches default to English and accept `lang="ru"`. Run `pnpm storybook` fro
 - [Digital Rain](./digital-rain/ui/digital-rain.stories.tsx) draws falling characters at 12 FPS. Combine digits, katakana, math symbols and uppercase letters, then adjust the colors and trail depth.
 - [Flocking](./flocking/ui/flocking.stories.tsx) simulates a flock with adjustable steering and spatial queries. The [Boid playground](./flocking/boid.stories.tsx) demonstrates the individual behaviors.
 - [Geometric Hive](./geometric-hive/ui/geometric-hive.stories.tsx) moves colored squares into neighboring empty cells. Adjust the spacing, size, speed, and background as the grid evolves.
+- [The Attractor](./the-attractor/ui/the-attractor.stories.tsx) traces particles as they move through a field of attractors. Adjust the number of attractors, particle count, and lifetime.
 
 Each sketch groups its code into four layers. A small layer can be a single file such as `types.ts` or `consts.ts`. Split it into a directory when it grows.
 

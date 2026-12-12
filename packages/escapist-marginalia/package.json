@@ -19,7 +19,6 @@
 		"solid-js": "catalog:default",
 		"ui": "workspace:*",
 		"utils": "workspace:*",
-		"sketch": "workspace:*",
 		"sketches": "workspace:*"
 	},
 	"devDependencies": {

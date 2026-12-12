@@ -26,6 +26,9 @@
 		},
 		"./geometric-hive": {
 			"import": "./geometric-hive/index.ts"
+		},
+		"./the-attractor": {
+			"import": "./the-attractor/index.ts"
 		}
 	},
 	"name": "sketches",

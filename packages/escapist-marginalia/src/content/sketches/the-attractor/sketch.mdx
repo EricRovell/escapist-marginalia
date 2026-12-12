@@ -2,8 +2,9 @@
 slug: the-attractor
 ---
 
-import Sketch from "./src";
+import { TheAttractor } from "sketches/the-attractor";
+import { LANG } from "~/consts";
 
 <article style={{ width: "100%", display: "contents" }}>
-	<Sketch client:load />
+	<TheAttractor lang={LANG} client:load />
 </article>

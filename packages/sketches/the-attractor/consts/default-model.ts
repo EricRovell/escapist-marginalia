@@ -1,18 +1,10 @@
-import { createModelContext } from "sketch";
-
-export interface Model {
-	attractors: number;
-	lifetime: number;
-	particles: number;
-}
+import type { Model } from "../types";
 
 export const DEFAULT_MODEL: Model = {
 	attractors: 5,
 	lifetime: 1200,
 	particles: 1500
 };
-
-export const { ModelProvider, useModel } = createModelContext(DEFAULT_MODEL);
 
 export const MODEL_RESTRICTIONS = {
 	attractors: {
