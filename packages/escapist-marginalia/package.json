@@ -16,7 +16,6 @@
 		"@astrojs/solid-js": "^5.0.0",
 		"@ericrovell/radix": "^1.1.0",
 		"astro": "^5.0.3",
-		"chaos-game": "workspace:*",
 		"solid-js": "catalog:default",
 		"ui": "workspace:*",
 		"utils": "workspace:*",

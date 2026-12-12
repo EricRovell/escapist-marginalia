@@ -13,6 +13,7 @@ const meta = {
 	argTypes: {
 		disabled: { control: "boolean" },
 		label: { control: "text" },
+		lang: { control: "select", options: [ "en", "ru" ] },
 		opaque: { control: "boolean" },
 		value: { control: "text", description: "HSL string, for example hsl(237deg 50% 60% / 100%). The component also accepts an HSL model object." }
 	},

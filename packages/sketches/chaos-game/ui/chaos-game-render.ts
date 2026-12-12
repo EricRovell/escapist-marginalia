@@ -1,38 +1,33 @@
-import { Chaos, createPolygon, type Polygon } from "chaos-game";
+import { Chaos, createPolygon } from "chaos-game";
 import { type Renderer, type SketchConstructor, useSketch } from "sketch";
 
-import { useModel } from "./chaos-game.model";
+import { getRestrictions, useModel } from "../lib";
 
 export const sketch: SketchConstructor = () => () => {
 	const { model } = useModel();
 	const { handlePlayState } = useSketch();
 
-	let polygon: Polygon;
 	let chaos: Chaos;
-	let counter = 0;
-	const colorWheel: string[] = [];
+	let colorWheel: string[];
 
 	const setup: Renderer = ({ context, height, width }) => {
 		context.translate(width / 2, height / 2);
-		counter = 0;
 
-		polygon = createPolygon(
+		const polygon = createPolygon(
 			model.polygon_sides,
 			model.polygon_scale * Math.min(height, width),
 			{ angle: model.polygon_origin_theta / 180 * Math.PI }
 		);
 
 		chaos = new Chaos(polygon, {
-			distances: model.restrictions,
+			distances: getRestrictions(model.restrictions, polygon.sides),
 			step: {
 				factor: model.step_factor,
 				value: model.step_factor ? model.step_coef : model.step_distance
 			}
 		});
 
-		for (const { phi } of polygon.verticesPolar) {
-			colorWheel.push(`hsl(${Math.round(phi * 180 / Math.PI)} 75% 50%)`);
-		}
+		colorWheel = polygon.verticesPolar.map(({ phi }) => `hsl(${Math.round(phi * 180 / Math.PI)} 75% 50%)`);
 
 		if (model.polygon_visible) {
 			context.strokeStyle = model.polygon_color;
@@ -50,12 +45,9 @@ export const sketch: SketchConstructor = () => () => {
 	};
 
 	const draw: Renderer = ({ context }) => {
-		if (counter >= model.points_limit) {
-			handlePlayState(false);
-			return;
-		}
+		const count = Math.min(model.speed, model.points_limit - chaos.counter);
 
-		for (const { position, verticeIndex } of chaos.moves(model.speed)) {
+		for (const { position, verticeIndex } of chaos.moves(count)) {
 			context.fillStyle = model.points_color_wheel
 				? colorWheel[verticeIndex]
 				: model.points_color;
@@ -66,7 +58,9 @@ export const sketch: SketchConstructor = () => () => {
 			context.fill();
 		}
 
-		counter += model.speed;
+		if (chaos.counter >= model.points_limit) {
+			handlePlayState(false);
+		}
 	};
 
 	return {

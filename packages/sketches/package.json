@@ -3,6 +3,7 @@
 	"description": "Interactive SolidJS sketches",
 	"dependencies": {
 		"@ericrovell/vector": "^0.15.0",
+		"chaos-game": "workspace:*",
 		"quadtree": "workspace:*",
 		"sketch": "workspace:*",
 		"ui": "workspace:*",
@@ -14,6 +15,9 @@
 		"typescript": "catalog:default"
 	},
 	"exports": {
+		"./chaos-game": {
+			"import": "./chaos-game/index.ts"
+		},
 		"./flocking": {
 			"import": "./flocking/index.ts"
 		}

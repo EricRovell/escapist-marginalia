@@ -14,7 +14,8 @@
 		".": {
 			"import": "./src/index.ts"
 		},
-		"./exploration.module.css": "./src/exploration.module.css"
+		"./exploration.module.css": "./src/exploration.module.css",
+		"./sketch.module.css": "./src/sketch.module.css"
 	},
 	"name": "@escapist/storybook",
 	"private": true,

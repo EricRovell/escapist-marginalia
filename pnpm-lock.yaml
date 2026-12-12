@@ -134,9 +134,6 @@ importers:
       astro:
         specifier: ^5.0.3
         version: 5.0.3(@types/node@22.10.5)(less@4.2.0)(rollup@4.28.1)(sass@1.71.1)(stylus@0.62.0)(typescript@5.7.3)(yaml@2.5.1)
-      chaos-game:
-        specifier: workspace:*
-        version: link:../chaos-game
       sketch:
         specifier: workspace:*
         version: link:../sketch
@@ -218,6 +215,9 @@ importers:
       '@ericrovell/vector':
         specifier: ^0.15.0
         version: 0.15.0
+      chaos-game:
+        specifier: workspace:*
+        version: link:../chaos-game
       quadtree:
         specifier: workspace:*
         version: link:../quadtree

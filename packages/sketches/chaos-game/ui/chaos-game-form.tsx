@@ -1,62 +1,57 @@
+import { Fieldset, Form } from "sketch";
 import { InputColor, InputRange, InputToggle } from "ui";
 
-import { Fieldset, Form } from "~/layouts/sketch";
-
-import { t } from "../translations";
+import { MODEL_RESTRICTIONS, translations } from "../consts";
+import { useModel } from "../lib";
 import { InputChaosRestrictions } from "./chaos-game-restrictions-input";
-import { MODEL_RESTRICTIONS, useModel } from "./chaos-game.model";
 
-interface Props {
-	/**
-	 * Reset renderer.
-	 */
-	onReset?: VoidFunction;
-}
+import type { FormProps } from "../types";
 
-export function SketchForm(props: Props) {
+export function SketchForm(props: FormProps) {
 	const { model, resetModel, setModel } = useModel();
+	const t = () => translations[props.lang ?? "en"];
 
 	const handleReset = () => {
 		resetModel();
-		props.onReset?.();
+		props.onReset();
 	};
 
 	return (
-		<Form onReset={handleReset}>
-			<Fieldset legend={t.POLYGON}>
+		<Form aria-label={t().PARAMETERS} onReset={handleReset} resetLabel={t().RESET}>
+			<Fieldset legend={t().POLYGON}>
 				<InputToggle
 					checked={model.polygon_visible}
-					label={t.POLYGON_VISIBLE}
+					label={t().POLYGON_VISIBLE}
 					onChange={event => {
 						setModel("polygon_visible", event.target.checked);
-						props.onReset?.();
+						props.onReset();
 					}}
 				/>
 				<InputRange
-					label={t.POLYGON_SIDES}
+					label={t().POLYGON_SIDES}
 					onChange={event => {
 						setModel("polygon_sides", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.polygon_sides}
 					{...MODEL_RESTRICTIONS.polygon_sides}
 				/>
 				<InputRange
-					label={t.POLYGON_SCALE}
+					label={t().POLYGON_SCALE}
 					onChange={event => {
 						setModel("polygon_scale", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.polygon_scale}
 					{...MODEL_RESTRICTIONS.polygon_scale}
 				/>
 				<InputRange
-					label={t.POLYGON_ORIGIN_THETA}
+					label={t().POLYGON_ORIGIN_THETA}
 					onChange={event => {
 						setModel("polygon_origin_theta", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.polygon_origin_theta}
@@ -64,45 +59,46 @@ export function SketchForm(props: Props) {
 				/>
 				<InputRange
 					disabled={!model.polygon_visible}
-					label={t.POLYGON_LINE_WIDTH}
+					label={t().POLYGON_LINE_WIDTH}
 					onChange={event => {
 						setModel("polygon_line_width", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.polygon_line_width}
 					{...MODEL_RESTRICTIONS.polygon_line_width}
 				/>
 				<InputColor
-					disabled={model.polygon_visible}
-					label={t.POLYGON_COLOR}
+					disabled={!model.polygon_visible}
+					label={t().POLYGON_COLOR}
+					lang={props.lang}
 					onChange={({ valueAsString }) => {
 						setModel("polygon_color", valueAsString);
-						props.onReset?.();
+						props.onReset();
 					}}
 					value={model.polygon_color}
 				/>
 			</Fieldset>
-			<Fieldset legend={t.POINTS}>
+			<Fieldset legend={t().POINTS}>
 				<InputRange
-					label={t.POINTS_LIMIT}
+					label={t().POINTS_LIMIT}
 					onChange={event => {
 						setModel("points_limit", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.points_limit}
 					{...MODEL_RESTRICTIONS.points_limit}
 				/>
 				<InputRange
-					label={t.POINT_SCALE}
+					label={t().POINT_SCALE}
 					onChange={event => setModel("point_scale", event.target.valueAsNumber)}
 					output
 					value={model.point_scale}
-					{...MODEL_RESTRICTIONS.polygon_scale}
+					{...MODEL_RESTRICTIONS.point_scale}
 				/>
 				<InputRange
-					label={t.SPEED}
+					label={t().SPEED}
 					onChange={event => setModel("speed", event.target.valueAsNumber)}
 					output
 					value={model.speed}
@@ -110,52 +106,53 @@ export function SketchForm(props: Props) {
 				/>
 				<InputToggle
 					checked={model.points_color_wheel}
-					label={t.POINTS_COLOR_WHEEL}
+					label={t().POINTS_COLOR_WHEEL}
 					onChange={event => {
 						setModel("points_color_wheel", event.target.checked);
-						props.onReset?.();
+						props.onReset();
 					}}
 				/>
 				<InputColor
 					disabled={model.points_color_wheel}
-					label={t.POINTS_COLOR}
+					label={t().POINTS_COLOR}
+					lang={props.lang}
 					onChange={({ valueAsString }) => setModel("points_color", valueAsString)}
 					value={model.points_color}
 				/>
 			</Fieldset>
-			<Fieldset legend={t.STEP}>
+			<Fieldset legend={t().STEP}>
 				<InputToggle
 					checked={model.step_factor}
-					label={t.STEP_FACTOR}
+					label={t().STEP_FACTOR}
 					onChange={event => {
 						setModel("step_factor", event.target.checked);
-						props.onReset?.();
+						props.onReset();
 					}}
 				/>
 				<InputRange
 					disabled={!model.step_factor}
-					label={t.STEP_COEF}
+					label={t().STEP_COEF}
 					onChange={event => {
 						setModel("step_coef", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.step_coef}
 					{...MODEL_RESTRICTIONS.step_coef}
 				/>
 				<InputRange
-					disabled={!model.step_factor}
-					label={t.STEP_DISTANCE}
+					disabled={model.step_factor}
+					label={t().STEP_DISTANCE}
 					onChange={event => {
 						setModel("step_distance", event.target.valueAsNumber);
-						props.onReset?.();
+						props.onReset();
 					}}
 					output
 					value={model.step_distance}
 					{...MODEL_RESTRICTIONS.step_distance}
 				/>
 			</Fieldset>
-			<InputChaosRestrictions onReset={props.onReset} />
+			<InputChaosRestrictions {...props} />
 		</Form>
 	);
 }

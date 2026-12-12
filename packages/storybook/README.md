@@ -21,3 +21,5 @@ import styles from "@escapist/storybook/exploration.module.css";
 ```
 
 Calling `createRandom(seed)` with the same seed produces the same sequence on each reset. See the [Boid stories](../sketches/flocking/boid.stories.tsx) for an example.
+
+Full sketches use the `layout` class from `@escapist/storybook/sketch.module.css` to place the canvas and parameter form side by side on desktop and stack them on smaller screens.

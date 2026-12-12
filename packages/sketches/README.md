@@ -3,12 +3,17 @@
 Interactive SolidJS sketches shared by the site and Storybook. Each sketch lives in `packages/sketches/{name}` and has an explicit package export. The package exports TypeScript source, like the other private workspace packages.
 
 ```tsx
+import { ChaosGame } from "sketches/chaos-game";
 import { Flocking } from "sketches/flocking";
 
+<ChaosGame lang="ru" />;
 <Flocking lang="en" />;
 ```
 
-Flocking defaults to English and also accepts `lang="ru"`. Run `pnpm storybook` from the repository root to explore the [Boid playground](./flocking/boid.stories.tsx) or the [complete sketch](./flocking/ui/flocking.stories.tsx).
+Both sketches default to English and accept `lang="ru"`. Run `pnpm storybook` from the repository root to explore them.
+
+- [Chaos Game](./chaos-game/ui/chaos-game.stories.tsx) combines the [point generator](../chaos-game) with a canvas and a vertex rule editor. The [generator stories](../chaos-game/src/chaos-game.stories.tsx) demonstrate individual patterns.
+- [Flocking](./flocking/ui/flocking.stories.tsx) simulates a flock with adjustable steering and spatial queries. The [Boid playground](./flocking/boid.stories.tsx) demonstrates the individual behaviors.
 
 Each sketch groups its code into four layers. A small layer can be a single file such as `types.ts` or `consts.ts`. Split it into a directory when it grows.
 

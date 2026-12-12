@@ -2,7 +2,7 @@ import { Flocking } from "sketches/flocking";
 
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import styles from "./flocking-stories.module.css";
+import styles from "@escapist/storybook/sketch.module.css";
 
 const meta = {
 	argTypes: {

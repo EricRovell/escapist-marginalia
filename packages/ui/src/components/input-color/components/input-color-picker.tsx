@@ -5,7 +5,7 @@ import { classnames } from "utils";
 import { Button } from "../../button/button";
 import { InputRange } from "../../input-range";
 import { getContrast, toColorString } from "../input-color.helpers";
-import { t } from "../input-color.translation";
+import { translations } from "../input-color.translation";
 
 import type { ColorModelHSL } from "../../../types";
 import type { InputChangeHandlerValue } from "../input-color";
@@ -14,12 +14,14 @@ import styles from "../input-color.module.css";
 
 interface Props extends JSX.HTMLAttributes<HTMLFieldSetElement> {
 	initialModel: ColorModelHSL;
+	lang?: keyof typeof translations;
 	onColorChange?: (value: InputChangeHandlerValue) => void;
 	opaque?: boolean;
 	pickerID: string;
 }
 
 export function InputColorPicker(props: Props) {
+	const t = () => translations[props.lang ?? "en"];
 	const [ getRef, setRef ] = createSignal<HTMLFieldSetElement>();
 	const [ color, setColor ] = createStore<ColorModelHSL>({ ...unwrap(props.initialModel) });
 
@@ -54,7 +56,7 @@ export function InputColorPicker(props: Props) {
 			ref={setRef}
 		>
 			<header class={styles["picker-header"]}>
-				{t.HEADER}:
+				{t().HEADER}
 				<output
 					class={styles["picker-swatch"]}
 					style={{
@@ -64,7 +66,7 @@ export function InputColorPicker(props: Props) {
 				/>
 			</header>
 			<InputRange
-				label={t.HUE}
+				label={t().HUE}
 				max={360}
 				min={0}
 				onInput={event => setColor("h", event.target.valueAsNumber)}
@@ -73,7 +75,7 @@ export function InputColorPicker(props: Props) {
 				value={color.h}
 			/>
 			<InputRange
-				label={t.SATURATION}
+				label={t().SATURATION}
 				max={100}
 				min={0}
 				onInput={event => setColor("s", event.target.valueAsNumber)}
@@ -82,7 +84,7 @@ export function InputColorPicker(props: Props) {
 				value={color.s}
 			/>
 			<InputRange
-				label={t.LIGHTNESS}
+				label={t().LIGHTNESS}
 				max={100}
 				min={0}
 				onInput={event => setColor("l", event.target.valueAsNumber)}
@@ -91,7 +93,7 @@ export function InputColorPicker(props: Props) {
 			/>
 			<Show when={!props.opaque}>
 				<InputRange
-					label={t.OPACITY}
+					label={t().OPACITY}
 					max={100}
 					min={0}
 					onInput={event => setColor("o", event.target.valueAsNumber)}
@@ -102,7 +104,7 @@ export function InputColorPicker(props: Props) {
 			</Show>
 			<footer class={styles["picker-footer"]}>
 				<Button onClick={handleSubmit} wide>
-					{t.SELECT}
+					{t().SELECT}
 				</Button>
 				<Button
 					appearance="outline"
@@ -110,7 +112,7 @@ export function InputColorPicker(props: Props) {
 					variant="danger"
 					wide
 				>
-					{t.CANCEL}
+					{t().CANCEL}
 				</Button>
 			</footer>
 		</fieldset>

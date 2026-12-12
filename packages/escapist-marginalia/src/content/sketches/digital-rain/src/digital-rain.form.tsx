@@ -1,5 +1,6 @@
 import { InputColor, InputRange, InputToggle } from "ui";
 
+import { LANG } from "~/consts";
 import { Fieldset, Form } from "~/layouts/sketch";
 
 import { t } from "../translations";
@@ -56,12 +57,14 @@ export function SketchForm(props: Props) {
 				<InputColor
 					disabled={model.random_colors}
 					label={t.COLOR}
+					lang={LANG}
 					onChange={({ valueAsString }) => setModel("color", valueAsString)}
 					opaque
 					value={model.color}
 				/>
 				<InputColor
 					label={t.BACKGROUND}
+					lang={LANG}
 					onChange={({ valueAsString }) => {
 						setModel("background", valueAsString);
 						props.onReset?.();

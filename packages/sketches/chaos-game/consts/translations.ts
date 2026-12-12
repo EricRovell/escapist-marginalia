@@ -1,67 +1,67 @@
-import { LANG } from "~/consts";
-
-export const tEn = {
+const tEn = {
 	ADD_RULE: "Add rule",
 	DELETE: "Delete",
 	DISTANCES: "Distances",
 	FORBIDDEN: "Forbidden",
-	MESSAGE_RESTRICTIONS_1: "Restrict what distance allowed (restricted) the next randomly chosen vertice may have relative to previous ones.",
-	MESSAGE_RESTRICTIONS_2: "Provide the relative index: -1 - means the last, -2 - the penultimate, etc; and the list of distances separated by comma.",
-	PLACEHOLDER_DISTANCES: "Distances separated by comma",
+	MESSAGE_RESTRICTIONS_1: "Choose which distances from a previous vertex to allow or forbid when selecting the next vertex.",
+	MESSAGE_RESTRICTIONS_2: "Use -1 for the last vertex, -2 for the one before it, and so on. Separate distances with commas.",
+	PARAMETERS: "Chaos Game parameters",
+	PLACEHOLDER_DISTANCES: "Comma-separated distances",
 	POINT_SCALE: "Size",
 	POINTS: "Points",
 	POINTS_COLOR: "Color",
-	POINTS_COLOR_OPACITY: "Opacity",
 	POINTS_COLOR_WHEEL: "Color Wheel",
 	POINTS_LIMIT: "Limit",
 	POLYGON: "Polygon",
 	POLYGON_COLOR: "Color",
-	POLYGON_COLOR_OPACITY: "Color opacity",
 	POLYGON_LINE_WIDTH: "Line width",
 	POLYGON_ORIGIN_THETA: "Rotate",
 	POLYGON_SCALE: "Size",
 	POLYGON_SIDES: "Number of sides",
 	POLYGON_VISIBLE: "Visibility",
-	RESET: "Reset rules",
-	RESTRICTIONS: "Vertice randomness restrictions",
+	RESET: "Reset",
+	RESET_RULES: "Reset rules",
+	RESTRICTIONS: "Vertex selection rules",
 	SPEED: "Painting speed",
 	STEP: "Step",
 	STEP_COEF: "Step coefficient",
 	STEP_DISTANCE: "Absolute distance step",
 	STEP_FACTOR: "Factored steps",
-	VERTICE: "Relative vertice"
+	TITLE: "Chaos Game",
+	VERTEX: "Previous vertex"
 } as const;
 
-export const tRu = {
+const tRu = {
 	ADD_RULE: "Добавить правило",
 	DELETE: "Удалить",
 	DISTANCES: "Расстояния",
 	FORBIDDEN: "Запрет",
-	MESSAGE_RESTRICTIONS_1: "Позволяет контролировать возможное (запрещённое) расстояние от новой выбранной вершины относительно предыдущих выбранных вершин.",
-	MESSAGE_RESTRICTIONS_2: "Необходимо указать относительный индекс: -1 - означает относительно последней вершины, -2 - относительно позапрошлой, и так далее. Расстояния указываются через запятую.",
+	MESSAGE_RESTRICTIONS_1: "Выберите, какие расстояния от предыдущей вершины разрешить или запретить при выборе следующей вершины.",
+	MESSAGE_RESTRICTIONS_2: "Укажите -1 для последней вершины, -2 для предпоследней и так далее. Перечислите расстояния через запятую.",
+	PARAMETERS: "Параметры игры хаоса",
 	PLACEHOLDER_DISTANCES: "Расстояния через запятую",
 	POINT_SCALE: "Размер",
 	POINTS: "Отметки",
 	POINTS_COLOR: "Цвет",
-	POINTS_COLOR_OPACITY: "Прозрачность",
 	POINTS_COLOR_WHEEL: "Цветовой круг",
 	POINTS_LIMIT: "Количество",
 	POLYGON: "Многоугольник",
 	POLYGON_COLOR: "Цвет",
-	POLYGON_COLOR_OPACITY: "Прозрачность цвета",
 	POLYGON_LINE_WIDTH: "Толщина сторон",
 	POLYGON_ORIGIN_THETA: "Поворот вокруг оси",
 	POLYGON_SCALE: "Размер",
 	POLYGON_SIDES: "Количество сторон",
 	POLYGON_VISIBLE: "Видимость",
-	RESET: "Сбросить правила",
+	RESET: "Сбросить",
+	RESET_RULES: "Сбросить правила",
 	RESTRICTIONS: "Ограничения выбора вершин",
 	SPEED: "Скорость игры",
 	STEP: "Шаги",
 	STEP_COEF: "Коэффициент относительного шага",
 	STEP_DISTANCE: "Абсолютная величина шага",
 	STEP_FACTOR: "Относительный шаг",
-	VERTICE: "Предыдущая вершина"
+	TITLE: "Игра хаоса",
+	VERTEX: "Предыдущая вершина"
 } as const satisfies Record<keyof typeof tEn, string>;
 
-export const t = LANG === "en" ? tEn : tRu;
+export const translations = { en: tEn, ru: tRu };

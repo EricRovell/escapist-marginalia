@@ -1,5 +1,6 @@
 import { InputColor, InputRange } from "ui";
 
+import { LANG } from "~/consts";
 import { Fieldset, Form } from "~/layouts/sketch";
 
 import { t } from "../translations";
@@ -25,6 +26,7 @@ export function SketchForm(props: Props) {
 			<Fieldset legend={t.FIELD}>
 				<InputColor
 					label={t.BACKGROUND}
+					lang={LANG}
 					onChange={({ valueAsString }) => setModel("background", valueAsString)}
 					value={model.background}
 				/>

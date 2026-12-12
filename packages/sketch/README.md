@@ -128,7 +128,9 @@ pnpm storybook
 
 Open the URL printed by Storybook (port 6006 by default). If occupied, use `pnpm storybook --port 6007`. Storybook discovers `*.stories.ts` and `*.stories.tsx` alongside the code in each package. The [Storybook package](../storybook) provides shared styles and a seeded random number generator for the simulation stories.
 
-The fifteen Sketch and Canvas stories cover animation, accumulating trails, initial pause, hidden controls, playback interactions, lifecycle/stepping, reduced motion, error recovery, model controls, responsive sizing, high DPI, frozen dimensions, setup-only rendering, fullscreen sharpness, and frame-rate limiting. There are also seven Boid stories for movement, perception, individual steering behaviors, and flocking, two complete Flocking stories for English and Russian parameter forms, five Quadtree stories for spatial queries and insertion limits, and thirteen Chaos Game stories following the article: step-by-step rules, plain and colored patterns, polygon density maps, restriction subsets, earlier-choice rules, and step-size experiments. Flocking and Boid stories live with their implementation in `packages/sketches/flocking`.
+The Sketch and Canvas stories cover animation, accumulating trails, initial pause, hidden controls, playback interactions, lifecycle and stepping, reduced motion, error recovery, model controls, responsive sizing, high DPI, frozen dimensions, setup-only rendering, fullscreen sharpness, and frame-rate limiting.
+
+Explore [Flocking](../sketches/flocking/ui/flocking.stories.tsx) and [Chaos Game](../sketches/chaos-game/ui/chaos-game.stories.tsx) with English and Russian controls. The [Boid](../sketches/flocking/boid.stories.tsx), [Quadtree](../quadtree/src/quadtree.stories.tsx) and [Chaos Game generator](../chaos-game/src/chaos-game.stories.tsx) stories demonstrate individual behaviors and algorithms.
 
 ```sh
 pnpm storybook:build     # static output in storybook-static/
