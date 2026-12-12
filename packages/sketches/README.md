@@ -4,15 +4,18 @@ Interactive SolidJS sketches shared by the site and Storybook. Each sketch lives
 
 ```tsx
 import { ChaosGame } from "sketches/chaos-game";
+import { DigitalRain } from "sketches/digital-rain";
 import { Flocking } from "sketches/flocking";
 
 <ChaosGame lang="ru" />;
+<DigitalRain />;
 <Flocking lang="en" />;
 ```
 
-Both sketches default to English and accept `lang="ru"`. Run `pnpm storybook` from the repository root to explore them.
+All sketches default to English and accept `lang="ru"`. Run `pnpm storybook` from the repository root to explore them.
 
 - [Chaos Game](./chaos-game/ui/chaos-game.stories.tsx) combines the [point generator](../chaos-game) with a canvas and a vertex rule editor. The [generator stories](../chaos-game/src/chaos-game.stories.tsx) demonstrate individual patterns.
+- [Digital Rain](./digital-rain/ui/digital-rain.stories.tsx) draws falling characters at 12 FPS. Combine digits, katakana, math symbols and uppercase letters, then adjust the colors and trail depth.
 - [Flocking](./flocking/ui/flocking.stories.tsx) simulates a flock with adjustable steering and spatial queries. The [Boid playground](./flocking/boid.stories.tsx) demonstrates the individual behaviors.
 
 Each sketch groups its code into four layers. A small layer can be a single file such as `types.ts` or `consts.ts`. Split it into a directory when it grows.

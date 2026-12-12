@@ -1,39 +1,39 @@
-import { LANG } from "~/consts";
-
-export const tEn = {
+const tEn = {
 	BACKGROUND: "Background",
 	BEHAVIOR: "Behavior",
 	COLOR: "Color",
 	DEPTH: "Depth",
 	DIGITS: "Digits",
 	DISTRIBUTED: "Distributed",
-	FADE: "fade",
-	FONT_SIZE: "Font size",
 	GENERAL: "General",
 	KATAKANA: "Katakana",
 	MATH: "Math symbols",
+	PARAMETERS: "Digital Rain parameters",
 	RANDOM_COLORS: "Random Colors",
+	RESET: "Reset",
 	SCALE: "Scale",
 	SYMBOLS: "Symbols",
+	TITLE: "Digital Rain",
 	UPPERCASE: "Uppercase Letters"
 } as const;
 
-export const tRu = {
+const tRu = {
 	BACKGROUND: "Фон",
 	BEHAVIOR: "Поведение",
 	COLOR: "Цвет",
 	DEPTH: "Глубина",
 	DIGITS: "Цифры",
 	DISTRIBUTED: "Распределённость",
-	FADE: "Степень исчезновения",
-	FONT_SIZE: "Масштаб",
 	GENERAL: "Общее",
 	KATAKANA: "Катакана",
 	MATH: "Математические обозначения",
+	PARAMETERS: "Параметры цифрового дождя",
 	RANDOM_COLORS: "Случайные цвета",
+	RESET: "Сбросить",
 	SCALE: "Масштаб",
 	SYMBOLS: "Символы",
+	TITLE: "Цифровой дождь",
 	UPPERCASE: "Заглавные буквы"
 } as const satisfies Record<keyof typeof tEn, string>;
 
-export const t = LANG === "en" ? tEn : tRu;
+export const translations = { en: tEn, ru: tRu };

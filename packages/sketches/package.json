@@ -18,6 +18,9 @@
 		"./chaos-game": {
 			"import": "./chaos-game/index.ts"
 		},
+		"./digital-rain": {
+			"import": "./digital-rain/index.ts"
+		},
 		"./flocking": {
 			"import": "./flocking/index.ts"
 		}

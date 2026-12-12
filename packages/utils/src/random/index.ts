@@ -36,11 +36,9 @@ export function randItem<T>(items: T[]): [T, number] {
 /**
  * Returns a random number from specified ranges.
  */
-export const randomNumberFromRanges = (...items: number[][]) => {
-	const magnitude = Array.from(items)
-		.reduce((acc, [ min, max ]) => acc + max - min + 1, 0);
-	// generate random int in [ 0, total ]
-	let randomInt = randInt(0, magnitude);
+export const randomNumberFromRanges = (...items: (readonly number[])[]) => {
+	const magnitude = items.reduce((acc, [ min, max ]) => acc + max - min + 1, 0);
+	let randomInt = randInt(0, magnitude - 1);
 
 	// find the range this random int is located
 	for (const [ min, max ] of items) {

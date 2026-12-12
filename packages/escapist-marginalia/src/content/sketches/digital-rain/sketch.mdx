@@ -2,8 +2,9 @@
 slug: digital-rain
 ---
 
-import Sketch from "./src";
+import { DigitalRain } from "sketches/digital-rain";
+import { LANG } from "~/consts";
 
 <article style={{ width: "100%", display: "contents" }}>
-	<Sketch client:load />
+	<DigitalRain lang={LANG} client:load />
 </article>
