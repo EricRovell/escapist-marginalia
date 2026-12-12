@@ -12,7 +12,7 @@ This is my personal blog repository. It will be mostly about programming and pho
 
 ## Component playground
 
-Run `pnpm storybook` to explore and test the workspace components. Use `pnpm storybook:build` for a static build.
+Run `pnpm storybook` to explore the workspace components and sketches. Use `pnpm storybook:build` for a static build. The [Storybook package](./packages/storybook) contains the configuration and shared story helpers.
 
 ## License
 

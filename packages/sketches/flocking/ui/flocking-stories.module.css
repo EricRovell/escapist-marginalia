@@ -1,0 +1,13 @@
+.layout {
+	display: grid;
+	grid-template: auto / minmax(0, 1fr) 30ch;
+	grid-template-areas: "sketch controls";
+	gap: 1.6rem;
+
+	@media screen and (width <= 1024px) {
+		grid-template: auto auto / minmax(0, 1fr);
+		grid-template-areas:
+			"sketch"
+			"controls";
+	}
+}

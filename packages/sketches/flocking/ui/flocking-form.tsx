@@ -1,11 +1,12 @@
+import { Fieldset, Form } from "sketch";
 import { InputRange, InputToggle } from "ui";
 
-import { Fieldset, Form } from "~/layouts/sketch";
+import { MODEL_RESTRICTIONS, translations } from "../consts";
+import { useModel } from "../lib";
 
-import { t } from "../translations";
-import { MODEL_RESTRICTIONS, useModel } from "./flocking.model";
+import type { FlockingProps } from "../types";
 
-interface Props {
+interface Props extends FlockingProps {
 	/**
 	 * Reset renderer.
 	 */
@@ -14,6 +15,7 @@ interface Props {
 
 export function SketchForm(props: Props) {
 	const { model, resetModel, setModel } = useModel();
+	const t = () => translations[props.lang ?? "en"];
 
 	const handleReset = () => {
 		resetModel();
@@ -21,10 +23,10 @@ export function SketchForm(props: Props) {
 	};
 
 	return (
-		<Form onReset={handleReset}>
-			<Fieldset legend={t.BEHAVIOR}>
+		<Form aria-label={t().PARAMETERS} onReset={handleReset} resetLabel={t().RESET}>
+			<Fieldset legend={t().BEHAVIOR}>
 				<InputRange
-					label={t.BOIDS}
+					label={t().BOIDS}
 					onChange={event => {
 						setModel("boids", event.target.valueAsNumber);
 						props.onReset?.();
@@ -35,34 +37,34 @@ export function SketchForm(props: Props) {
 				/>
 				<InputToggle
 					checked={model.bound}
-					label={t.BOUND}
+					label={t().BOUND}
 					onChange={event => setModel("bound", event.target.checked)}
 				/>
 				<InputRange
-					label={t.ALIGNMENT}
+					label={t().ALIGNMENT}
 					onChange={event => setModel("align", event.target.valueAsNumber)}
 					output
 					value={model.align}
 					{...MODEL_RESTRICTIONS.align}
 				/>
 				<InputRange
-					label={t.COHESION}
+					label={t().COHESION}
 					onChange={event => setModel("cohesion", event.target.valueAsNumber)}
 					output
 					value={model.cohesion}
 					{...MODEL_RESTRICTIONS.cohesion}
 				/>
 				<InputRange
-					label={t.SEPARATION}
+					label={t().SEPARATION}
 					onChange={event => setModel("separate", event.target.valueAsNumber)}
 					output
 					value={model.separate}
 					{...MODEL_RESTRICTIONS.separate}
 				/>
 			</Fieldset>
-			<Fieldset legend={t.APPEARANCE}>
+			<Fieldset legend={t().APPEARANCE}>
 				<InputRange
-					label={t.SCALE}
+					label={t().SCALE}
 					onChange={event => {
 						setModel("scale", event.target.valueAsNumber);
 						props.onReset?.();
@@ -72,30 +74,30 @@ export function SketchForm(props: Props) {
 					{...MODEL_RESTRICTIONS.scale}
 				/>
 			</Fieldset>
-			<Fieldset legend={t.QTREE}>
+			<Fieldset legend={t().QTREE}>
 				<InputToggle
 					checked={model.qtree}
-					label={t.QTREE_OPTIMIZATION}
+					label={t().QTREE_OPTIMIZATION}
 					onChange={event => setModel("qtree", event.target.checked)}
 				/>
 				<InputToggle
 					checked={model.show_qtree}
 					disabled={!model.qtree}
-					label={t.QTREE_APPEARANCE}
+					label={t().QTREE_APPEARANCE}
 					onChange={event => setModel("show_qtree", event.target.checked)}
 				/>
 				<InputToggle
 					checked={model.show_perception}
 					disabled={!model.qtree}
-					label={t.PERCEPTION_APPEARANCE}
+					label={t().PERCEPTION_APPEARANCE}
 					onChange={event => setModel("show_perception", event.target.checked)}
 				/>
 				<InputRange
-					label={t.PERCEPTION}
+					label={t().PERCEPTION}
 					onChange={event => setModel("perception", event.target.valueAsNumber)}
 					output
 					value={model.perception}
-					{...MODEL_RESTRICTIONS.separate}
+					{...MODEL_RESTRICTIONS.perception}
 				/>
 			</Fieldset>
 		</Form>

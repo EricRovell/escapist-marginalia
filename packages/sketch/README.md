@@ -107,6 +107,8 @@ Wrap a sketch and custom controls in an explicit `SketchProvider` when they need
 
 `createRenderSignal(constructor)` remains available for existing forms and exposes `getSketch` and `resetSketch`. The blog sketches continue using this API. New sketches can use a single `CreateSketch` factory directly. Read context inside the factory under its provider rather than before mounting the provider.
 
+`Fieldset` and `Form` forward native attributes such as `disabled` and `aria-label` and merge custom classes with the shared styles. The reset button calls `Form`'s `onReset` callback and displays `resetLabel` (default `"Reset"`). The host layout supplies a `controls` grid area alongside the canvas's `sketch` area.
+
 ## Canvas without controls
 
 `Canvas` works without a provider for static drawings or custom rendering interfaces. It accepts the same optional `setup`, `draw`, `resize`, and `dispose` callbacks. It draws once unless `loop` is true.
@@ -124,16 +126,14 @@ pnpm install
 pnpm storybook
 ```
 
-Open the URL printed by Storybook (port 6006 by default). If occupied, use `pnpm storybook --port 6007`. The project uses the community SolidJS/Vite adapter, reuses the blog theme, and discovers `packages/**/*.stories.tsx` and `.storybook/stories/**/*.stories.tsx`. Workspace aliases point to live source files, including with pnpm's injected workspace dependencies.
+Open the URL printed by Storybook (port 6006 by default). If occupied, use `pnpm storybook --port 6007`. Storybook discovers `*.stories.ts` and `*.stories.tsx` alongside the code in each package. The [Storybook package](../storybook) provides shared styles and a seeded random number generator for the simulation stories.
 
-The fifteen Sketch and Canvas stories cover animation, accumulating trails, initial pause, hidden controls, playback interactions, lifecycle/stepping, reduced motion, error recovery, model controls, responsive sizing, high DPI, frozen dimensions, setup-only rendering, fullscreen sharpness, and frame-rate limiting. There are also seven Boid stories for movement, perception, individual steering behaviors, and flocking, five Quadtree stories for spatial queries and insertion limits, and thirteen Chaos Game stories following the article: step-by-step rules, plain and colored patterns, polygon density maps, restriction subsets, earlier-choice rules, and step-size experiments.
+The fifteen Sketch and Canvas stories cover animation, accumulating trails, initial pause, hidden controls, playback interactions, lifecycle/stepping, reduced motion, error recovery, model controls, responsive sizing, high DPI, frozen dimensions, setup-only rendering, fullscreen sharpness, and frame-rate limiting. There are also seven Boid stories for movement, perception, individual steering behaviors, and flocking, two complete Flocking stories for English and Russian parameter forms, five Quadtree stories for spatial queries and insertion limits, and thirteen Chaos Game stories following the article: step-by-step rules, plain and colored patterns, polygon density maps, restriction subsets, earlier-choice rules, and step-size experiments. Flocking and Boid stories live with their implementation in `packages/sketches/flocking`.
 
 ```sh
 pnpm storybook:build     # static output in storybook-static/
-pnpm storybook:browsers  # install Chromium once
-pnpm storybook:test      # build, serve on port 6008, and run browser tests
 pnpm test:unit           # scheduler, timing, and lifecycle tests
-pnpm lint:types          # all packages plus Storybook configuration and tests
+pnpm lint:types          # all packages plus Storybook configuration and stories
 ```
 
-The browser suite checks actual pixels, fullscreen canvas and bitmap preservation, playback, stepping, cleanup, error recovery, motion preferences, model reset, resizing, and PNG export. Storybook examples use the existing blog CSS tokens; an application extracting Sketch should provide those theme variables or its own component styles.
+The Sketch playground includes interaction checks in its stories. Storybook uses the blog's CSS tokens. Applications using Sketch should provide those theme variables or their own component styles.

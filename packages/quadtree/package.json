@@ -4,6 +4,14 @@
 	"dependencies": {
 		"utils": "workspace:*"
 	},
+	"devDependencies": {
+		"@escapist/storybook": "workspace:*",
+		"sketch": "workspace:*",
+		"solid-js": "catalog:default",
+		"storybook-solidjs-vite": "catalog:default",
+		"typescript": "catalog:default",
+		"ui": "workspace:*"
+	},
 	"exports": {
 		".": {
 			"import": "./src/index.ts"

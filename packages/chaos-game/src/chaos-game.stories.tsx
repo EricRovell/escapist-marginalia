@@ -1,15 +1,15 @@
+import { createRandom } from "@escapist/storybook";
+import { Canvas, Sketch, SketchProvider, useSketch } from "sketch";
 import { createMemo, createSignal, For } from "solid-js";
 
+import type { CreateSketch, Renderer } from "sketch";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Chaos, createPolygon, subsets } from "../../packages/chaos-game/src";
-import { Canvas, Sketch, SketchProvider, useSketch } from "../../packages/sketch/src";
-import { createRandom } from "./random";
+import { Chaos, createPolygon, subsets } from "./index";
 
-import type { VerticeRestrictionRule } from "../../packages/chaos-game/src";
-import type { CreateSketch, Renderer } from "../../packages/sketch/src";
+import type { VerticeRestrictionRule } from "./index";
 
-import styles from "./exploration.module.css";
+import styles from "@escapist/storybook/exploration.module.css";
 
 interface ChaosGameProps {
 	coefficient: number;

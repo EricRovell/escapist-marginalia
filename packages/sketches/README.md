@@ -1,0 +1,30 @@
+# Sketches
+
+Interactive SolidJS sketches shared by the site and Storybook. Each sketch lives in `packages/sketches/{name}` and has an explicit package export. The package exports TypeScript source, like the other private workspace packages.
+
+```tsx
+import { Flocking } from "sketches/flocking";
+
+<Flocking lang="en" />;
+```
+
+Flocking defaults to English and also accepts `lang="ru"`. Run `pnpm storybook` from the repository root to explore the [Boid playground](./flocking/boid.stories.tsx) or the [complete sketch](./flocking/ui/flocking.stories.tsx).
+
+Each sketch groups its code into four layers. A small layer can be a single file such as `types.ts` or `consts.ts`. Split it into a directory when it grows.
+
+```text
+flocking/
+  index.ts     # Public entry point for sketches/flocking
+  lib/         # Boid simulation, model provider, and hooks
+  consts/      # Default model, input limits, and translations
+  types.ts     # Shared model and component types
+  ui/          # Component, parameter form, and canvas renderer
+```
+
+The canvas renderer lives in `ui` because it connects the simulation to the sketch runtime and model context. Each layer directory exposes named exports through `index.ts`. Import other layers through these entry points and sibling files directly. The sketch's public `index.ts` exports the component and its props by name. Keep stories out of the public API.
+
+The site owns article MDX, covers, routes, SEO, and the hydration directive. Its `sketch.mdx` imports the component and passes the site's selected language. Sketch implementations must not import app modules or use the app's `~` alias.
+
+The host supplies the existing UI theme variables and a CSS grid with `sketch` and `controls` areas. The canvas and parameter form are sibling grid items sharing one Solid provider tree. Keep them in one hydrated island so that model and playback context remain shared. The colocated full-sketch stories demonstrate the desktop and mobile layout.
+
+The `sketch` package provides the rendering runtime and reusable form components. Individual simulations belong here. Declare each imported workspace or external dependency in this package. Additional sketches can add subpath exports without becoming separate workspace packages.

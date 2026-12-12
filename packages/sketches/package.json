@@ -1,0 +1,30 @@
+{
+	"author": "Eric Rovell",
+	"description": "Interactive SolidJS sketches",
+	"dependencies": {
+		"@ericrovell/vector": "^0.15.0",
+		"quadtree": "workspace:*",
+		"sketch": "workspace:*",
+		"ui": "workspace:*",
+		"utils": "workspace:*"
+	},
+	"devDependencies": {
+		"@escapist/storybook": "workspace:*",
+		"storybook-solidjs-vite": "catalog:default",
+		"typescript": "catalog:default"
+	},
+	"exports": {
+		"./flocking": {
+			"import": "./flocking/index.ts"
+		}
+	},
+	"name": "sketches",
+	"peerDependencies": {
+		"solid-js": "^1.9.3"
+	},
+	"private": true,
+	"scripts": {
+		"tsc": "tsc --noEmit"
+	},
+	"type": "module"
+}

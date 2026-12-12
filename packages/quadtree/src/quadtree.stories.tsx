@@ -1,15 +1,14 @@
+import { createRandom } from "@escapist/storybook";
+import { Canvas } from "sketch";
 import { createMemo, createSignal } from "solid-js";
+import { Button } from "ui";
 
+import type { Renderer } from "sketch";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Circle, Point, QuadTree, Rectangle } from "../../packages/quadtree/src";
-import { Canvas } from "../../packages/sketch/src";
-import { Button } from "../../packages/ui/src/components";
-import { createRandom } from "./random";
+import { Circle, Point, QuadTree, Rectangle } from "./index";
 
-import type { Renderer } from "../../packages/sketch/src";
-
-import styles from "./exploration.module.css";
+import styles from "@escapist/storybook/exploration.module.css";
 
 interface QueryProps {
 	capacity: number;

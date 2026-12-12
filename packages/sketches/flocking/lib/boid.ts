@@ -2,22 +2,7 @@ import { vector, type Vector } from "@ericrovell/vector";
 
 import type { RenderArguments } from "sketch";
 
-interface BoidOptions {
-	forceLimit: number;
-	mass: number;
-	scale: number;
-	separation: number;
-	speedLimit: number;
-	x: number;
-	y: number;
-}
-
-interface BehaviorCoef {
-	align: number;
-	cohesion: number;
-	perception: number;
-	separate: number;
-}
+import type { BehaviorCoef, BoidOptions } from "../types";
 
 export class Boid {
 	acceleration: Vector;

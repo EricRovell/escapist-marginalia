@@ -1,15 +1,14 @@
+import { createRandom } from "@escapist/storybook";
+import { Circle, Point, QuadTree, Rectangle } from "quadtree";
+import { Sketch } from "sketch";
 import { createMemo, createSignal } from "solid-js";
 
+import type { CreateSketch } from "sketch";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Boid } from "../../packages/escapist-marginalia/src/content/sketches/flocking/src/boid";
-import { Circle, Point, QuadTree, Rectangle } from "../../packages/quadtree/src";
-import { Sketch } from "../../packages/sketch/src";
-import { createRandom } from "./random";
+import { Boid } from "./lib";
 
-import type { CreateSketch } from "../../packages/sketch/src";
-
-import styles from "./exploration.module.css";
+import styles from "@escapist/storybook/exploration.module.css";
 
 interface BoidProps {
 	align: number;
@@ -169,7 +168,7 @@ const meta = {
 	},
 	component: BoidPlayground,
 	id: "boid-behavior",
-	parameters: { docs: { description: { component: "Boid movement, perception, alignment, cohesion, and separation using the blog's actual Boid class. A fixed 60 Hz update uses Sketch timing, so stepping advances the same simulation tick as playback." } } },
+	parameters: { docs: { description: { component: "Boid movement, perception, alignment, cohesion, and separation using the flocking sketch's Boid class. A fixed 60 Hz update uses Sketch timing, so stepping advances the same simulation tick as playback." } } },
 	tags: [ "autodocs" ],
 	title: "Simulations/Boid"
 } satisfies Meta<typeof BoidPlayground>;

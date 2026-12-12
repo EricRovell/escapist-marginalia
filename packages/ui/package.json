@@ -21,10 +21,15 @@
 	"name": "ui",
 	"license": "MIT",
 	"peerDependencies": {
-		"solid-js": "catalog:default"
+		"solid-js": "^1.9.3"
 	},
 	"dependencies": {
 		"utils": "workspace:*"
+	},
+	"devDependencies": {
+		"storybook": "catalog:default",
+		"storybook-solidjs-vite": "catalog:default",
+		"typescript": "catalog:default"
 	},
 	"private": true,
 	"scripts": {

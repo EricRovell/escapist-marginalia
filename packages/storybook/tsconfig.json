@@ -1,0 +1,16 @@
+{
+	"extends": "../../tsconfig.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"jsx": "preserve",
+		"jsxImportSource": "solid-js"
+	},
+	"include": [
+		"config/**/*.ts",
+		"src/**/*.ts",
+		"../../global.d.ts",
+		"../**/*.stories.ts",
+		"../**/*.stories.tsx"
+	],
+	"exclude": [ "../**/node_modules" ]
+}

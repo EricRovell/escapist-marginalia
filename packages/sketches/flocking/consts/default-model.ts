@@ -1,21 +1,4 @@
-import { createModelContext } from "sketch";
-
-import type { ColorStringHSL } from "ui/types";
-
-export interface Model {
-	align: number;
-	boids: number;
-	bound: boolean;
-	capacity: number;
-	cohesion: number;
-	color: ColorStringHSL;
-	perception: number;
-	qtree: boolean;
-	scale: number;
-	separate: number;
-	show_perception: boolean;
-	show_qtree: boolean;
-}
+import type { Model } from "../types";
 
 export const DEFAULT_MODEL: Model = {
 	align: 1,
@@ -31,8 +14,6 @@ export const DEFAULT_MODEL: Model = {
 	show_perception: false,
 	show_qtree: false
 };
-
-export const { ModelProvider, useModel } = createModelContext(DEFAULT_MODEL);
 
 export const MODEL_RESTRICTIONS = {
 	align: {

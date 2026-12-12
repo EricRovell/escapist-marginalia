@@ -3,8 +3,7 @@ import { randInt } from "utils/random";
 
 import type { Renderer, SketchConstructor } from "sketch";
 
-import { Boid } from "./boid";
-import { useModel } from "./flocking.model";
+import { Boid, useModel } from "../lib";
 
 export const sketch: SketchConstructor = () => () => {
 	const { model } = useModel();

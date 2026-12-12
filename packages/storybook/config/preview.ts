@@ -2,9 +2,9 @@ import { themes } from "storybook/theming";
 
 import type { Preview } from "storybook-solidjs-vite";
 
-import "../packages/escapist-marginalia/src/styles/normalize.css";
-import "../packages/escapist-marginalia/src/styles/tokens.css";
-import "../packages/escapist-marginalia/src/styles/theme-dark-palette.css";
+import "../../escapist-marginalia/src/styles/normalize.css";
+import "../../escapist-marginalia/src/styles/tokens.css";
+import "../../escapist-marginalia/src/styles/theme-dark-palette.css";
 import "./preview.css";
 
 const preview: Preview = {

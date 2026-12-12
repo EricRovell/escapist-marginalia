@@ -1,0 +1,27 @@
+{
+	"author": "Eric Rovell",
+	"description": "Storybook configuration and shared story helpers",
+	"devDependencies": {
+		"@storybook/addon-docs": "10.6.5",
+		"solid-js": "catalog:default",
+		"storybook": "catalog:default",
+		"storybook-solidjs-vite": "catalog:default",
+		"typescript": "catalog:default",
+		"vite": "^6.0.7",
+		"vite-plugin-solid": "^2.11.0"
+	},
+	"exports": {
+		".": {
+			"import": "./src/index.ts"
+		},
+		"./exploration.module.css": "./src/exploration.module.css"
+	},
+	"name": "@escapist/storybook",
+	"private": true,
+	"scripts": {
+		"build": "storybook build -c config -o ../../storybook-static",
+		"dev": "storybook dev -c config -p 6006 --no-open",
+		"tsc": "tsc --noEmit"
+	},
+	"type": "module"
+}

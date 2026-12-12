@@ -2,8 +2,9 @@
 slug: flocking
 ---
 
-import Sketch from "./src";
+import { Flocking } from "sketches/flocking";
+import { LANG } from "~/consts";
 
 <article style={{ width: "100%", display: "contents" }}>
-	<Sketch client:load />
+	<Flocking lang={LANG} client:load />
 </article>
