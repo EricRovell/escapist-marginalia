@@ -1,6 +1,7 @@
-import { type JSX, splitProps } from "solid-js";
+import { omit } from "solid-js";
 import { Button } from "ui";
-import { classnames } from "utils";
+
+import type { JSX } from "@solidjs/web";
 
 import styles from "./form.module.css";
 
@@ -8,11 +9,14 @@ interface FieldsetProps extends JSX.FieldsetHTMLAttributes<HTMLFieldSetElement> 
 	legend: string;
 }
 
-export function Fieldset(allProps: FieldsetProps) {
-	const [ props, rest ] = splitProps(allProps, [ "children", "class", "legend" ]);
+export function Fieldset(props: FieldsetProps) {
+	const rest = omit(props, "children", "class", "legend");
 
 	return (
-		<fieldset class={classnames(styles.fieldset, props.class)} {...rest}>
+		<fieldset
+			class={[ styles.fieldset, props.class ]}
+			{...rest}
+		>
 			<legend class={styles.legend}>
 				{props.legend}
 			</legend>
@@ -26,13 +30,18 @@ interface FormProps extends JSX.FormHTMLAttributes<HTMLFormElement> {
 	resetLabel?: string;
 }
 
-export function Form(allProps: FormProps) {
-	const [ props, rest ] = splitProps(allProps, [ "children", "class", "onReset", "resetLabel" ]);
+export function Form(props: FormProps) {
+	const rest = omit(props, "children", "class", "onReset", "resetLabel");
 
 	return (
-		<form class={classnames(styles.form, props.class)} {...rest}>
+		<form class={[ styles.form, props.class ]} {...rest}>
 			{props.children}
-			<Button appearance="outline" onClick={props.onReset} variant="neutral" wide>
+			<Button
+				appearance="outline"
+				onClick={props.onReset}
+				variant="neutral"
+				wide
+			>
 				{props.resetLabel ?? "Reset"}
 			</Button>
 		</form>

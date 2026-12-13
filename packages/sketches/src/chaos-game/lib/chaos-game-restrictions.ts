@@ -17,5 +17,8 @@ export function getRestrictions(rules: VerticeRestrictionRule[], sides: number) 
 	// A full turn and zero refer to the same vertex, including for forbidden distances.
 	return rules
 		.filter(rule => rule.values.length > 0)
-		.map(rule => ({ ...rule, values: rule.values.map(value => value % sides) }));
+		.map(rule => ({
+			...rule,
+			values: rule.values.map(value => value % sides)
+		}));
 }

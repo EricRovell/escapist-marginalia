@@ -21,6 +21,7 @@ export const getSetIntersection = <T>(sets: Set<T>[]): Set<T> => {
 	}
 
 	const intersection = new Set<T>();
+
 	for (const set of sets) {
 		for (const value of set) {
 			if (sets.every(someSet => someSet.has(value))) {
@@ -37,6 +38,7 @@ export const getSetIntersection = <T>(sets: Set<T>[]): Set<T> => {
  */
 export function jump(from: Coords, to: Coords, step: number): Coords {
 	const dist = ((to.x - from.x) ** 2 + (to.y - from.y) ** 2) ** 0.5;
+
 	return {
 		x: step * (to.x - from.x) / dist + from.x,
 		y: step * (to.y - from.y) / dist + from.y
@@ -61,6 +63,7 @@ export function subsets<T>(array: T[], includeEmpty = true): T[][] {
 
 	for (const item of array) {
 		const last = subsets.length - 1;
+
 		for (let i = 0; i <= last; i++) {
 			subsets.push([ ...subsets[i], item ]);
 		}

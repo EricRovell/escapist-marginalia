@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=./node_modules/knip/schema.json
+
+rules:
+  cycles: error
+
+treatConfigHintsAsErrors: true
+treatTagHintsAsErrors: true
+
+workspaces:
+  ".":
+    project:
+      - "*.ts"
+      - "*.js"
+      - "tooling/**/*.js"
+  packages/escapist-marginalia:
+    project:
+      - "src/**/*.{astro,mdx,ts,tsx}"
+  packages/storybook:
+    storybook:
+      config: config/main.ts
+      entry: [ "config/manager.ts", "config/preview.ts" ]

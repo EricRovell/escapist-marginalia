@@ -1,11 +1,11 @@
-import { splitProps } from "solid-js";
+import { omit } from "solid-js";
 import { Button, Dialog, type DialogProps } from "ui";
 import { IconCancel } from "ui/icons";
 
 import styles from "./modal-fullscreen.module.css";
 
-export function ModalFullscreen(allprops: DialogProps) {
-	const [ props, rest ] = splitProps(allprops, [ "children" ]);
+export function ModalFullscreen(props: DialogProps) {
+	const rest = omit(props, "children");
 
 	return (
 		<Dialog {...rest}>

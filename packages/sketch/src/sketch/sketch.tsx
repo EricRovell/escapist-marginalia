@@ -1,6 +1,6 @@
-import { batch, createEffect, createMemo, createSignal, onCleanup, Show, splitProps, untrack, useContext } from "solid-js";
+import { createEffect, createMemo, createSignal, omit, onCleanup, Show, untrack, useContext } from "solid-js";
 import { Button } from "ui";
-import { classnames, setAttribute } from "utils";
+import { setAttribute } from "utils";
 
 import { Canvas, type CanvasProps } from "../canvas";
 import { ModalFullscreen } from "../modal-fullscreen/modal-fullscreen";
@@ -19,16 +19,18 @@ export interface SketchProps extends Omit<CanvasProps, "dispose" | "draw" | "hei
 
 export function Sketch(props: SketchProps) {
 	const context = useContext(SketchContext);
+
 	return <>{context ? <SketchView {...props} /> : <SketchProvider><SketchView {...props} /></SketchProvider>}</>;
 }
 
-function SketchView(allProps: SketchProps) {
-	const [ props, rest ] = splitProps(allProps, [ "class", "loop", "onReset", "onError", "onIntersect", "onResize", "pixelRatio", "ref", "createSketch", "hideControls" ]);
+function SketchView(props: SketchProps) {
+	const rest = omit(props, "class", "loop", "onReset", "onError", "onIntersect", "onResize", "pixelRatio", "ref", "createSketch", "hideControls");
 	const [ revision, setRevision ] = createSignal(0);
 	const [ resolutionScale, setResolutionScale ] = createSignal(1);
 
 	const pixelRatio = createMemo(() => {
 		const ratio = props.pixelRatio ?? (globalThis.devicePixelRatio || 1);
+
 		return (Number.isFinite(ratio) && ratio > 0 ? ratio : 1) * resolutionScale();
 	});
 
@@ -36,12 +38,19 @@ function SketchView(allProps: SketchProps) {
 		// Prepare every pixel for fullscreen before drawing; resizing a live bitmap would erase it.
 		const scale = Math.min((globalThis.innerWidth || size.width) / size.width, (globalThis.innerHeight || size.height) / size.height);
 		setResolutionScale(Math.max(1, scale));
-		props.onResize?.(size);
+		untrack(() => props.onResize?.(size));
 	};
 
 	const {
-		handleError, handleIntersect, handlePlayState, handleTogglePlay,
-		isPaused, setCanvasRef, setFullscreen, setState, state
+		handleError,
+		handleIntersect,
+		handlePlayState,
+		handleTogglePlay,
+		isPaused,
+		setCanvasRef,
+		setFullscreen,
+		setState,
+		state
 	} = useSketch();
 
 	let inlineHost!: HTMLDivElement;
@@ -49,36 +58,50 @@ function SketchView(allProps: SketchProps) {
 
 	const reportError = (error: Error) => {
 		handleError(error);
-		props.onError?.(error);
+		untrack(() => props.onError?.(error));
 	};
 
 	const definition = createMemo(() => {
 		revision();
 		const factory = props.createSketch;
 
-		return untrack(() => {
-			try {
-				return factory();
-			} catch (error) {
-				reportError(error instanceof Error ? error : new Error(String(error)));
-				return {};
-			}
-		});
+		try {
+			return {
+				renderers: untrack(factory)
+			};
+		} catch (error) {
+			return {
+				error: error instanceof Error ? error : new Error(String(error))
+			};
+		}
 	});
 
-	createEffect(() => handlePlayState(props.loop ?? !globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches));
+	createEffect(() => definition().error, error => {
+		if (error) {
+			reportError(error);
+		}
+	});
 
-	const handleReset = () => batch(() => {
-		setState({ error: null, stopped: false });
+	createEffect(() => props.loop, loop => {
+		handlePlayState(loop ?? !globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches);
+	});
+
+	const handleReset = () => {
+		setState(draft => {
+			draft.error = null;
+			draft.stopped = false;
+		});
 		props.onReset?.();
 		setRevision(value => value + 1);
-	});
+	};
 
-	const handleStop = () => batch(() => {
+	const handleStop = () => {
 		handleReset();
 		handlePlayState(false);
-		setState("stopped", true);
-	});
+		setState(draft => {
+			draft.stopped = true;
+		});
+	};
 
 	// Construct once under this owner; moving the stage never disposes its renderer.
 	const stage = (
@@ -86,10 +109,10 @@ function SketchView(allProps: SketchProps) {
 			<figure class={styles.figure}>
 				<Canvas
 					{...rest}
-					class={classnames(styles.canvas, props.class)}
+					class={[ styles.canvas, props.class ]}
 					data-paused={setAttribute(isPaused())}
 					loop={state.loop}
-					ondblclick={handleTogglePlay}
+					onDblClick={handleTogglePlay}
 					onError={reportError}
 					onIntersect={entry => {
 						handleIntersect(entry);
@@ -103,12 +126,14 @@ function SketchView(allProps: SketchProps) {
 					}}
 					resizeToContainer={!state.fullscreen}
 					step={state.step}
-					{...definition()}
+					{...definition().renderers}
 				/>
 				<Show when={state.error}>
 					<div class={styles.error} role="alert">
 						<p>Sketch failed: {state.error?.message}</p>
-						<Button appearance="outline" onClick={handleReset}>Retry sketch</Button>
+						<Button appearance="outline" onClick={handleReset}>
+							Retry sketch
+						</Button>
 					</div>
 				</Show>
 			</figure>
@@ -118,8 +143,8 @@ function SketchView(allProps: SketchProps) {
 		</div>
 	);
 
-	createEffect(() => {
-		const host = state.fullscreen ? fullscreenHost : inlineHost;
+	createEffect(() => state.fullscreen, fullscreen => {
+		const host = fullscreen ? fullscreenHost : inlineHost;
 
 		if (stage instanceof HTMLElement && stage.parentNode !== host) {
 			host.appendChild(stage);
@@ -131,7 +156,11 @@ function SketchView(allProps: SketchProps) {
 	return (
 		<article class={styles.root}>
 			<div class={styles.host} ref={inlineHost}>{stage}</div>
-			<ModalFullscreen aria-label="Fullscreen sketch" onClose={() => setFullscreen(false)} open={state.fullscreen}>
+			<ModalFullscreen
+				aria-label="Fullscreen sketch"
+				onClose={() => setFullscreen(false)}
+				open={state.fullscreen}
+			>
 				<div class={styles.host} ref={fullscreenHost} />
 			</ModalFullscreen>
 		</article>

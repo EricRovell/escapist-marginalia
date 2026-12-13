@@ -1,7 +1,7 @@
 import { range } from "utils/math";
 import { isNonNegativeInteger } from "utils/validators";
 
-import { getSetIntersection, getValidVertices, jump, move  } from "./utils";
+import { getSetIntersection, getValidVertices, jump, move } from "./utils";
 
 import type { ChaosOptions, Coords, Move, Polygon, VerticeRestrictionRule } from "./types";
 
@@ -38,6 +38,7 @@ export class Chaos {
 		const index = Math.floor(this.random() * this.polygon.vertices.length);
 		const coords = this.polygon.vertices[index];
 		this.updateHistory(index);
+
 		return coords;
 	}
 
@@ -48,7 +49,10 @@ export class Chaos {
 		this.distances = [];
 		this.history = [ 0 ];
 		this.polygon = polygon;
-		this.position = { x: 0, y: 0 };
+		this.position = {
+			x: 0,
+			y: 0
+		};
 		this.random = options.random ?? Math.random;
 		this.step = options.step ?? defaults.step;
 
@@ -80,6 +84,7 @@ export class Chaos {
 		}
 
 		this.updateHistory(index);
+
 		return this.polygon.vertices[index];
 	}
 
@@ -98,13 +103,21 @@ export class Chaos {
 
 		for (const { forbidden = false, index, values } of distances) {
 			if (!forbidden) {
-				this.distances.push({ index, values });
+				this.distances.push({
+					index,
+					values
+				});
 			} else {
 				const vertices = new Set(range(this.polygon.sides));
+
 				for (const value of values) {
 					vertices.delete(value);
 				}
-				this.distances.push({ index, values: Array.from(vertices) });
+
+				this.distances.push({
+					index,
+					values: Array.from(vertices)
+				});
 			}
 		}
 	}
@@ -116,6 +129,7 @@ export class Chaos {
 			: jump(this.position, verticeCoords, this.step.value);
 		this.position = coords;
 		this.counter += 1;
+
 		return this.moveData;
 	}
 

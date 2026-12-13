@@ -9,22 +9,36 @@ import type { InputColorProps } from "./input-color";
 import styles from "../../stories.module.css";
 
 const meta = {
-	args: { disabled: false, label: "Particle color", opaque: false, value: "hsl(237deg 50% 60% / 100%)" },
+	args: {
+		disabled: false,
+		label: "Particle color",
+		opaque: false,
+		value: "hsl(237deg 50% 60% / 100%)"
+	},
 	argTypes: {
 		disabled: { control: "boolean" },
 		label: { control: "text" },
-		lang: { control: "select", options: [ "en", "ru" ] },
 		opaque: { control: "boolean" },
-		value: { control: "text", description: "HSL string, for example hsl(237deg 50% 60% / 100%). The component also accepts an HSL model object." }
+		value: {
+			control: "text",
+			description: "HSL string, for example hsl(237deg 50% 60% / 100%). The component also accepts an HSL model object."
+		}
 	},
 	component: InputColor,
 	parameters: { docs: { description: { component: "Open the swatch to edit hue, saturation, lightness, and opacity in a native popover. Select commits the color; Cancel discards edits. Uses the browser Popover and CSS anchor positioning APIs." } } },
-	render: args => {
+	render: (args, { globals }) => {
 		const [ , updateArgs ] = useArgs<InputColorProps>();
+
 		return (
 			<div class={`${styles.field} ${styles.stack}`}>
-				<InputColor {...args} onChange={color => updateArgs({ value: color.valueAsString })} />
-				<output aria-label="Selected color" class={styles.caption}>{typeof args.value === "string" ? args.value : JSON.stringify(args.value)}</output>
+				<InputColor
+					{...args}
+					lang={globals.lang === "ru" ? "ru" : "en"}
+					onChange={color => updateArgs({ value: color.valueAsString })}
+				/>
+				<output aria-label="Selected color" class={styles.caption}>
+					{typeof args.value === "string" ? args.value : JSON.stringify(args.value)}
+				</output>
 			</div>
 		);
 	},
@@ -46,6 +60,11 @@ export const Transparent: Story = { args: { value: "hsl(237deg 50% 60% / 0%)" } 
 export const Disabled: Story = { args: { disabled: true } };
 
 export const ModelValue: Story = {
-	args: { value: { h: 122, l: 43, o: 100, s: 42 } },
+	args: { value: {
+		h: 122,
+		l: 43,
+		o: 100,
+		s: 42
+	} },
 	argTypes: { value: { control: "object" } }
 };

@@ -1,5 +1,6 @@
-import { createEffect, createSignal, type JSX, mergeProps, onCleanup, splitProps } from "solid-js";
-import { classnames } from "utils";
+import { createEffect, createSignal, merge, omit, onCleanup } from "solid-js";
+
+import type { JSX } from "@solidjs/web";
 
 import { lockPageScroll } from "./dialog.helpers";
 
@@ -15,8 +16,13 @@ export interface DialogProps extends Omit<JSX.DialogHtmlAttributes<HTMLDialogEle
 }
 
 export function Dialog(allProps: DialogProps) {
-	const mergedProps = mergeProps({ lightDismiss: true, preventPageScroll: true }, allProps);
-	const [ props, rest ] = splitProps(mergedProps, [ "classes", "lightDismiss", "children", "onClose", "open", "preventPageScroll" ]);
+	const props = merge({
+		lightDismiss: true,
+		preventPageScroll: true
+	}, allProps);
+
+	const rest = omit(props, "classes", "lightDismiss", "children", "onClose", "open", "preventPageScroll");
+
 	const [ getRef, setRef ] = createSignal<HTMLDialogElement>();
 	let unlockScroll: undefined | VoidFunction;
 	let disposed = false;
@@ -31,42 +37,61 @@ export function Dialog(allProps: DialogProps) {
 	};
 
 	const handleLightDismiss = (event: MouseEvent) => {
-		if ((event.target as HTMLElement).hasAttribute("data-backdrop") && props.lightDismiss) {
+		if (event.target instanceof Element && event.target.hasAttribute("data-backdrop") && props.lightDismiss) {
 			getRef()?.close();
 		}
 	};
 
-	createEffect(() => {
-		const dialog = getRef();
+	createEffect(() => ({
+		dialog: getRef(),
+		open: props.open,
+		preventScroll: props.preventPageScroll
+	}), ({ dialog, open, preventScroll }) => {
 
 		if (!dialog) {
 			return;
 		}
 
-		if (props.open) {
+		if (open === "" || open === true) {
 			if (!dialog.open) {
 				dialog.showModal();
 			}
 
-			if (props.preventPageScroll) {
+			if (preventScroll) {
 				const unlock = lockPageScroll();
 				unlockScroll = unlock;
-				onCleanup(unlock);
+
+				return unlock;
 			}
 		} else if (dialog.open) {
 			dialog.close();
 		}
+
+		return undefined;
 	});
 
 	onCleanup(() => {
 		disposed = true;
 		unlockScroll?.();
-		getRef()?.close();
+		const dialog = getRef();
+
+		if (dialog?.open) {
+			dialog.close();
+		}
 	});
 
 	return (
-		<dialog class={classnames(styles.dialog, props.classes?.dialog)} onClose={handleClose} ref={setRef} {...rest}>
-			<div class={classnames(styles.backdrop, props.classes?.backdrop)} data-backdrop onClick={handleLightDismiss}>
+		<dialog
+			class={[ styles.dialog, props.classes?.dialog ]}
+			onClose={handleClose}
+			ref={setRef}
+			{...rest}
+		>
+			<div
+				class={[ styles.backdrop, props.classes?.backdrop ]}
+				data-backdrop
+				onClick={handleLightDismiss}
+			>
 				{props.children}
 			</div>
 		</dialog>

@@ -1,4 +1,4 @@
-/* stylelint-disable custom-property-empty-line-before */
+/* stylelint-disable custom-property-empty-line-before -- Group related design tokens with blank lines. */
 
 :root {
 	--color-surface-1: #090E19;
@@ -117,13 +117,4 @@
 	--input-range-color: var(--color-accent);
 	--input-range-color-active: hsl(from var(--color-accent) h s 65%);
 	--input-range-color-secondary: var(--color-neutral-700);
-
-	.astro-code,
-	.astro-code span {
-		color: var(--shiki-dark) !important;
-		background-color: var(--shiki-dark-bg) !important;
-		font-style: var(--shiki-dark-font-style) !important;
-		font-weight: var(--shiki-dark-font-weight) !important;
-		text-decoration: var(--shiki-dark-text-decoration) !important;
-	}
 }

@@ -17,21 +17,16 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
       - name: install-node-js
-        uses: actions/setup-node@master
+        uses: actions/setup-node@v6
         with:
-          node-version: 22.x
-      - name: install-pnpm
-        run: npm i pnpm -g
+          node-version: 24
+          cache: pnpm
       - name: install-dependencies
-        run: pnpm i -r
-      - name: eslint
-        run: pnpm lint:code
-      - name: stylelint
-        run: pnpm lint:styles
-      - name: typescript
-        run: pnpm lint:types
+        run: pnpm install --frozen-lockfile
+      - name: lint
+        run: pnpm lint
       - name: unit-testing
         run: pnpm test:unit:ci
       - name: unit-testing-coverage

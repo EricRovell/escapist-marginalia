@@ -1,7 +1,5 @@
 import { isNullable } from "./validators";
 
-export { classnames } from "./classnames";
-
 /**
  * Prevents the page scroll depending on condition.
  */
@@ -41,14 +39,17 @@ export async function share(data: ShareData): Promise<boolean> {
 
 	if (!navigator.canShare(data)) {
 		console.error("Specified data cannot be shared.");
+
 		return false;
 	}
 
 	try {
 		await navigator.share(data);
+
 		return true;
 	} catch (error) {
-		console.error(`Sharing was unsuccessful: ${error}`);
+		console.error(`Sharing was unsuccessful: ${String(error)}`);
+
 		return false;
 	}
 }

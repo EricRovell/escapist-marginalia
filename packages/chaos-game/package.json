@@ -6,10 +6,12 @@
 	},
 	"devDependencies": {
 		"@escapist/storybook": "workspace:*",
+		"@solidjs/web": "catalog:default",
 		"sketch": "workspace:*",
 		"solid-js": "catalog:default",
-		"storybook-solidjs-vite": "catalog:default",
-		"typescript": "catalog:default"
+		"storybook-solidjs-vite": "catalog:storybook",
+		"typescript": "catalog:typescript",
+		"vite-plugin-solid": "catalog:storybook"
 	},
 	"exports": {
 		".": {
@@ -24,7 +26,7 @@
 	"license": "MIT",
 	"private": true,
 	"scripts": {
-		"tsc": "tsc --noEmit"
+		"lint:types": "tsc --noEmit"
 	},
 	"type": "module"
 }

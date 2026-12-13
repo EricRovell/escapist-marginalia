@@ -24,15 +24,23 @@
 	font-display: swap;
 }
 
-/* fallbacks, regular */
-@font-face {
-	font-family: Montserrat-Medium-Regular;
-	src: url("/fonts/montserrat-medium-regular.woff2") format("woff2");
-	font-display: swap;
+/* Shiki supplies the theme variables inline on each highlighted token. */
+.astro-code,
+.astro-code span {
+	color: var(--shiki-light, inherit);
+	background-color: var(--shiki-light-bg, transparent);
+	font-style: var(--shiki-light-font-style, inherit);
+	font-weight: var(--shiki-light-font-weight, inherit);
+	text-decoration: var(--shiki-light-text-decoration, none);
 }
 
-@supports (font-variation-settings: normal) {
-	:root {
-		--font-main: "montserrat", var(--font-fallback);
+@media (prefers-color-scheme: dark) {
+	.astro-code,
+	.astro-code span {
+		color: var(--shiki-dark, inherit);
+		background-color: var(--shiki-dark-bg, transparent);
+		font-style: var(--shiki-dark-font-style, inherit);
+		font-weight: var(--shiki-dark-font-weight, inherit);
+		text-decoration: var(--shiki-dark-text-decoration, none);
 	}
 }

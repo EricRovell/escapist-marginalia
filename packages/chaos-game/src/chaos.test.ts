@@ -11,22 +11,28 @@ describe("Chaos random source", () => {
 
 		const chaos = new Chaos(createPolygon(3, 100), { random: () => 0.99 });
 
-		expect(chaos.moves(3).map(move => move.verticeIndex)).toEqual([ 2, 2, 2 ]);
+		expect(chaos.moves(3).map(move => move.verticeIndex)).toStrictEqual([ 2, 2, 2 ]);
 		expect(random).not.toHaveBeenCalled();
 	});
 
 	it("uses the supplied source for restricted choices", () => {
 		const chaos = new Chaos(createPolygon(3, 100), {
-			distances: [ { index: -1, values: [ 1 ] } ],
+			distances: [ {
+				index: -1,
+				values: [ 1 ]
+			} ],
 			random: () => 0
 		});
 
-		expect(chaos.moves(4).map(move => move.verticeIndex)).toEqual([ 1, 2, 0, 1 ]);
+		expect(chaos.moves(4).map(move => move.verticeIndex)).toStrictEqual([ 1, 2, 0, 1 ]);
 	});
 
 	it("uses the supplied source when empty restrictions fall back to any vertex", () => {
 		const chaos = new Chaos(createPolygon(3, 100), {
-			distances: [ { index: -1, values: [] } ],
+			distances: [ {
+				index: -1,
+				values: []
+			} ],
 			random: () => 0.99
 		});
 

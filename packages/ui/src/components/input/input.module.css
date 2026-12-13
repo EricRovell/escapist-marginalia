@@ -39,8 +39,6 @@
 	}
 
 	&[type="number"] {
-		/* stylelint-disable-next-line property-no-vendor-prefix */
-		-moz-appearance: textfield;
 		appearance: textfield;
 	}
 }

@@ -3,7 +3,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_MODEL } from "../consts";
 import { createHive } from "./hive";
 
-const model = { ...DEFAULT_MODEL, particle_size: 10, particle_speed_base: 0.25 };
+const model = {
+	...DEFAULT_MODEL,
+	particle_size: 10,
+	particle_speed_base: 0.25
+};
 
 describe("Geometric Hive", () => {
 	afterEach(() => vi.restoreAllMocks());
@@ -15,6 +19,7 @@ describe("Geometric Hive", () => {
 
 		hive.step();
 		expect(first.position.x).toBe(7.5);
+
 		for (let i = 0; i < 20 && first.position.x > 0; i++) {
 			hive.step();
 			expect(second.position.x).toBe(20);
@@ -36,7 +41,10 @@ describe("Geometric Hive", () => {
 
 		hive.step();
 		expect(hive.particles).toHaveLength(1);
-		expect(hive.particles[0].position).toEqual({ x: 7.5, y: 7.5 });
+		expect(hive.particles[0].position).toStrictEqual({
+			x: 7.5,
+			y: 7.5
+		});
 	});
 
 	it("keeps cell sizes and speeds independent across sketches", () => {
@@ -44,7 +52,11 @@ describe("Geometric Hive", () => {
 		random.mockReturnValueOnce(0.99);
 		const small = createHive(20, 10, model);
 		random.mockReturnValueOnce(0.99);
-		const large = createHive(40, 20, { ...model, particle_size: 20, particle_speed_base: 0.1 });
+		const large = createHive(40, 20, {
+			...model,
+			particle_size: 20,
+			particle_speed_base: 0.1
+		});
 
 		small.step();
 		large.step();

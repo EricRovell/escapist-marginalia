@@ -1,6 +1,6 @@
 import { Rectangle } from "./geometry";
 
-import type { Circle, Point} from "./geometry";
+import type { Circle, Point } from "./geometry";
 
 /**
  * Class representing a `QuadTree` Node.
@@ -82,6 +82,7 @@ export class QuadTree<Item extends Point = Point> {
 
 		if (!this.hasChildren && this.items.length < this.capacity) {
 			this.items.push(item);
+
 			return true;
 		}
 

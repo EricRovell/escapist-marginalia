@@ -19,6 +19,7 @@ export const sketch: SketchConstructor = () => () => {
 			const particle = makeParticle(width, height, model.lifetime);
 			// Stagger the initial particles so they don't all expire together.
 			particle.lifetime = randInt(0, model.lifetime);
+
 			return particle;
 		});
 	};
@@ -44,5 +45,8 @@ export const sketch: SketchConstructor = () => () => {
 		}
 	};
 
-	return { draw, setup };
+	return {
+		draw,
+		setup
+	};
 };

@@ -1,8 +1,7 @@
-import { createContext, type ParentProps, useContext } from "solid-js";
-import { createStore, reconcile } from "solid-js/store";
-import { isNullable } from "utils/validators";
+import { createContext, createStore, type ParentProps, reconcile, useContext } from "solid-js";
 
-export function createModelContext<Model extends object>(defaultModel: Model) {
+// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type -- Exclude functions to match Solid's plain createStore overload.
+export function createModelContext<Model extends object>(defaultModel: Exclude<Model, Function>) {
 	function getDefaultModel() {
 		return structuredClone(defaultModel);
 	}
@@ -27,20 +26,14 @@ export function createModelContext<Model extends object>(defaultModel: Model) {
 		const state = createState();
 
 		return (
-			<ModelContext.Provider value={state}>
+			<ModelContext value={state}>
 				{props.children}
-			</ModelContext.Provider>
+			</ModelContext>
 		);
 	}
 
 	function useModel() {
-		const value = useContext(ModelContext);
-
-		if (isNullable(value)) {
-			throw new Error("useModel must be used within a ModelContext.Provider");
-		}
-
-		return value;
+		return useContext(ModelContext);
 	}
 
 	return {

@@ -24,6 +24,7 @@ export const sketch: SketchConstructor = () => () => {
 		context.fillStyle = model.color;
 
 		const pick = picker();
+
 		for (let i = 0; i < drops.length; i++) {
 			if (model.random_colors) {
 				context.fillStyle = randColor();

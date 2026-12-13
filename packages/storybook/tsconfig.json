@@ -1,16 +1,13 @@
 {
-	"extends": "../../tsconfig.json",
+	"extends": "../../tsconfig.base.json",
 	"compilerOptions": {
-		"noEmit": true,
-		"jsx": "preserve",
-		"jsxImportSource": "solid-js"
+		"types": [ "node", "vite/client" ]
 	},
 	"include": [
-		"config/**/*.ts",
-		"src/**/*.ts",
+		"src",
 		"../../global.d.ts",
-		"../**/*.stories.ts",
-		"../**/*.stories.tsx"
-	],
-	"exclude": [ "../**/node_modules" ]
+		"config",
+		"../*/src/**/*.stories.ts",
+		"../*/src/**/*.stories.tsx"
+	]
 }

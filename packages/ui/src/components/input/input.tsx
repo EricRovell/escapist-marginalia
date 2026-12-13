@@ -1,5 +1,7 @@
-import { type JSX, splitProps  } from "solid-js";
-import { classnames, setAttribute } from "utils";
+import { omit } from "solid-js";
+import { setAttribute } from "utils";
+
+import type { JSX } from "@solidjs/web";
 
 import type { Classes } from "../../types";
 
@@ -12,16 +14,16 @@ export interface InputProps extends Omit<JSX.InputHTMLAttributes<HTMLInputElemen
 }
 
 // TODO: input hint
-export function Input(allProps: InputProps) {
-	const [ props, rest ] = splitProps(allProps, [ "classes", "error", "label" ]);
+export function Input(props: InputProps) {
+	const rest = omit(props, "classes", "error", "label");
 
 	return (
-		<label class={classnames(styles.root, props.classes?.root)}>
-			<span class={classnames(styles.label, props.classes?.label)}>
+		<label class={[ styles.root, props.classes?.root ]}>
+			<span class={[ styles.label, props.classes?.label ]}>
 				{props.label}
 			</span>
 			<input
-				class={classnames(styles.input, props.classes?.input)}
+				class={[ styles.input, props.classes?.input ]}
 				data-error={setAttribute(props.error)}
 				type="text"
 				{...rest}

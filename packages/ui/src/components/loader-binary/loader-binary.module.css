@@ -60,7 +60,7 @@
 	--time: 0.7s;
 }
 
-.binary svg:nth-of-type(4){
+.binary svg:nth-of-type(4) {
 	--animation: d;
 	--time: 0.8s;
 }

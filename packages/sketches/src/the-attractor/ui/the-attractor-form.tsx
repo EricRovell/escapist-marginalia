@@ -16,12 +16,18 @@ export function SketchForm(props: FormProps) {
 	};
 
 	return (
-		<Form aria-label={t().PARAMETERS} onReset={handleReset} resetLabel={t().RESET}>
+		<Form
+			aria-label={t().PARAMETERS}
+			onReset={handleReset}
+			resetLabel={t().RESET}
+		>
 			<Fieldset legend={t().FIELD}>
 				<InputRange
 					label={t().ATTRACTORS}
 					onChange={event => {
-						setModel("attractors", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.attractors = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output
@@ -33,7 +39,9 @@ export function SketchForm(props: FormProps) {
 				<InputRange
 					label={t().COUNT}
 					onChange={event => {
-						setModel("particles", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.particles = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output
@@ -43,7 +51,9 @@ export function SketchForm(props: FormProps) {
 				<InputRange
 					label={t().LIFETIME}
 					onChange={event => {
-						setModel("lifetime", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.lifetime = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output

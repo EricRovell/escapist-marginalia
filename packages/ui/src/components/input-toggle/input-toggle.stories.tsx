@@ -9,7 +9,11 @@ import type { InputToggleProps } from "./input-toggle";
 import styles from "../../stories.module.css";
 
 const meta = {
-	args: { checked: false, disabled: false, label: "Show particle trails" },
+	args: {
+		checked: false,
+		disabled: false,
+		label: "Show particle trails"
+	},
 	argTypes: {
 		checked: { control: "boolean" },
 		disabled: { control: "boolean" },
@@ -18,7 +22,13 @@ const meta = {
 	component: InputToggle,
 	render: args => {
 		const [ , updateArgs ] = useArgs<InputToggleProps>();
-		return <div class={styles.field}><InputToggle {...args} onChange={event => updateArgs({ checked: event.currentTarget.checked })} /></div>;
+
+		return <div class={styles.field}>
+			<InputToggle
+				{...args}
+				onChange={event => updateArgs({ checked: event.currentTarget.checked })}
+			/>
+		</div>;
 	},
 	tags: [ "autodocs" ],
 	title: "Shared UI/Input Toggle"
@@ -33,4 +43,7 @@ export const Checked: Story = { args: { checked: true } };
 
 export const Disabled: Story = { args: { disabled: true } };
 
-export const DisabledChecked: Story = { args: { checked: true, disabled: true } };
+export const DisabledChecked: Story = { args: {
+	checked: true,
+	disabled: true
+} };

@@ -1,5 +1,6 @@
-import { createMemo, type JSX } from "solid-js";
-import { classnames } from "utils";
+import { createMemo } from "solid-js";
+
+import type { JSX } from "@solidjs/web";
 
 import { setAttr } from "../../../utils";
 import { Button } from "../../button/button";
@@ -22,16 +23,19 @@ export function InputColorSwatch(props: InputProps) {
 	const colorContrast = () => getContrast(props.initialModel);
 
 	return (
-		<label class={classnames(styles.root, props.classes?.root)} style={{ "--input-color-anchor": `--anchor-${props.swatchID}`}}>
-			<span class={classnames(styles.label, props.classes?.label)}>
+		<label
+			class={[ styles.root, props.classes?.root ]}
+			style={{ "--input-color-anchor": `--anchor-${props.swatchID}` }}
+		>
+			<span class={[ styles.label, props.classes?.label ]}>
 				{props.label}
 			</span>
 			<Button
-				class={classnames(styles.swatch, props.classes?.swatch)}
+				class={[ styles.swatch, props.classes?.swatch ]}
 				data-transparent={setAttr(props.initialModel.o === 0)}
 				disabled={props.disabled}
 				id={props.swatchID}
-				popoverTarget={props.pickerID}
+				popovertarget={props.pickerID}
 				style={{
 					"--button-bg": color(),
 					"--button-bg-active": color(),

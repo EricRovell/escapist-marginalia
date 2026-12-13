@@ -2,24 +2,27 @@
 	"files.associations": {
 		"*.mdx": "markdown"
 	},
+	"eslint.workingDirectories": [
+		"."
+	],
 	"eslint.validate": [
 		"javascript",
 		"typescript",
-		"svelte"
+		"typescriptreact"
 	],
 	"cssVariables.lookupFiles": [
-		"src/**/tokens.css",
-		"src/**/theme-*.css"
+		"packages/escapist-marginalia/src/**/tokens.css",
+		"packages/escapist-marginalia/src/**/theme-*.css"
 	],
 	"search.exclude": {
-		"**/.svelte-kit": true,
+		"**/node_modules": true,
 		"**/build": true
 	},
-  "cSpell.language": "en,ru,en-US,ru-RU",
-  "cSpell.words": [
-    "astro",
-    "charcode",
-    "rehype",
-    "кроп"
-  ]
+	"cSpell.language": "en,ru,en-US,ru-RU",
+	"cSpell.words": [
+		"astro",
+		"charcode",
+		"rehype",
+		"кроп"
+	]
 }

@@ -1,40 +1,43 @@
+import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import solid from "@astrojs/solid-js";
 import { defineConfig } from "astro/config";
-import { dirname, resolve } from "node:path";
+import { resolve } from "node:path";
+import nesting from "postcss-nesting";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
-import { fileURLToPath } from "url";
+import { visualizer } from "rollup-plugin-visualizer";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const lang = process.env.LANG === "ru" ? "ru" : "en";
 
-// https://astro.build/config
 export default defineConfig({
+	// Translations share slugs, so each build needs its own content store.
+	cacheDir: `./node_modules/.astro/${lang}`,
 	integrations: [
 		solid(),
 		mdx()
 	],
 	markdown: {
-		rehypePlugins: [
-			rehypeKatex
-		],
-		remarkPlugins: [
-			remarkMath
-		],
+		processor: unified({
+			rehypePlugins: [ rehypeKatex ],
+			remarkPlugins: [ remarkMath ]
+		}),
 		shikiConfig: {
+			defaultColor: false,
 			themes: {
 				dark: "poimandres",
 				light: "catppuccin-latte"
 			}
 		}
 	},
-	outDir: process.env.LANG === "ru" ? "./dist-ru" : undefined,
+	outDir: lang === "ru" ? "./dist-ru" : undefined,
 	site: "https://example.com",
 	vite: {
+		css: { postcss: { plugins: [ nesting() ] } },
+		plugins: [ process.env.ANALYZE === "true" && visualizer() ],
 		resolve: {
 			alias: {
-				"~": resolve(__dirname, "./src")
+				"~": resolve(import.meta.dirname, "./src")
 			}
 		}
 	}

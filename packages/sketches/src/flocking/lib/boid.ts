@@ -112,12 +112,15 @@ export class Boid {
 			if (this.position.x < -this.scale) {
 				this.position.x = width + this.scale;
 			}
+
 			if (this.position.y < -this.scale) {
 				this.position.y = height + this.scale;
 			}
+
 			if (this.position.x > width + this.scale) {
 				this.position.x = -this.scale;
 			}
+
 			if (this.position.y > height + this.scale) {
 				this.position.y = -this.scale;
 			}

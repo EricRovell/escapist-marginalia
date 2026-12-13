@@ -12,20 +12,24 @@
 	"name": "sketch",
 	"license": "MIT",
 	"peerDependencies": {
-		"solid-js": "^1.9.3"
+		"@solidjs/web": "^2.0.3",
+		"solid-js": "^2.0.3"
 	},
 	"dependencies": {
-		"utils": "workspace:*",
-		"ui": "workspace:*"
+		"ui": "workspace:*",
+		"utils": "workspace:*"
 	},
 	"devDependencies": {
-		"storybook": "catalog:default",
-		"storybook-solidjs-vite": "catalog:default",
-		"typescript": "catalog:default"
+		"@solidjs/web": "catalog:default",
+		"solid-js": "catalog:default",
+		"storybook": "catalog:storybook",
+		"storybook-solidjs-vite": "catalog:storybook",
+		"typescript": "catalog:typescript",
+		"vite-plugin-solid": "catalog:storybook"
 	},
 	"private": true,
 	"scripts": {
-		"tsc": "tsc --noEmit"
+		"lint:types": "tsc --noEmit"
 	},
 	"type": "module"
 }

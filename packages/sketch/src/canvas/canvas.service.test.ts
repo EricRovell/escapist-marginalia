@@ -14,6 +14,7 @@ describe("canvas render service", () => {
 		vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
 			const id = nextFrame++;
 			frames.set(id, callback);
+
 			return id;
 		});
 		vi.stubGlobal("cancelAnimationFrame", (id: number) => frames.delete(id));
@@ -24,6 +25,7 @@ describe("canvas render service", () => {
 	function flushFrame(timestamp = 0) {
 		const pending = [ ...frames.values() ];
 		frames.clear();
+
 		for (const callback of pending) {
 			callback(timestamp);
 		}
@@ -45,17 +47,27 @@ describe("canvas render service", () => {
 			pixelRatio: 2,
 			width: 400
 		});
-		return { context, service };
+
+		return {
+			context,
+			service
+		};
 	}
 
 	it("runs setup once and draws in logical pixels", () => {
 		const { service } = createFixture();
 		const setup = vi.fn();
 		const draw = vi.fn();
-		service.register({ draw, setup });
+		service.register({
+			draw,
+			setup
+		});
 		flushFrame();
 		expect(setup).toHaveBeenCalledOnce();
-		expect(draw).toHaveBeenCalledWith(expect.objectContaining({ height: 200, width: 400 }));
+		expect(draw).toHaveBeenCalledWith(expect.objectContaining({
+			height: 200,
+			width: 400
+		}));
 		expect(frames.size).toBe(0);
 	});
 
@@ -85,7 +97,10 @@ describe("canvas render service", () => {
 		const { service } = createFixture(true);
 		const draw = vi.fn();
 		const oldSetup = vi.fn();
-		service.register({ draw, setup: oldSetup });
+		service.register({
+			draw,
+			setup: oldSetup
+		});
 		flushFrame();
 		service.register({ setup: vi.fn() });
 		flushFrame();
@@ -98,11 +113,20 @@ describe("canvas render service", () => {
 		const { service } = createFixture();
 		const draw = vi.fn();
 		const setup = vi.fn();
-		service.register({ draw, setup });
+		service.register({
+			draw,
+			setup
+		});
 		flushFrame();
-		service.updateParams({ height: 300, width: 600 } satisfies Partial<CanvasRender>);
+		service.updateParams({
+			height: 300,
+			width: 600
+		} satisfies Partial<CanvasRender>);
 		flushFrame();
-		expect(draw).toHaveBeenLastCalledWith(expect.objectContaining({ height: 300, width: 600 }));
+		expect(draw).toHaveBeenLastCalledWith(expect.objectContaining({
+			height: 300,
+			width: 600
+		}));
 		expect(setup).toHaveBeenCalledTimes(2);
 	});
 
@@ -112,15 +136,30 @@ describe("canvas render service", () => {
 		service.register({ draw });
 		flushFrame(100);
 		flushFrame(116);
-		expect(draw.mock.calls[0][0]).toMatchObject({ deltaTime: 0, elapsedTime: 0, frame: 0 });
-		expect(draw.mock.calls[1][0]).toMatchObject({ deltaTime: 16, elapsedTime: 16, frame: 1 });
+		expect(draw.mock.calls[0][0]).toMatchObject({
+			deltaTime: 0,
+			elapsedTime: 0,
+			frame: 0
+		});
+		expect(draw.mock.calls[1][0]).toMatchObject({
+			deltaTime: 16,
+			elapsedTime: 16,
+			frame: 1
+		});
 		service.setLoop(false);
 		expect(frames.size).toBe(0);
 		service.setLoop(true);
 		flushFrame(5000);
-		expect(draw.mock.calls[2][0]).toMatchObject({ deltaTime: 0, elapsedTime: 16, frame: 2 });
+		expect(draw.mock.calls[2][0]).toMatchObject({
+			deltaTime: 0,
+			elapsedTime: 16,
+			frame: 2
+		});
 		flushFrame(5500);
-		expect(draw.mock.calls[3][0]).toMatchObject({ deltaTime: 100, elapsedTime: 116 });
+		expect(draw.mock.calls[3][0]).toMatchObject({
+			deltaTime: 100,
+			elapsedTime: 116
+		});
 	});
 
 	it("advances exactly one fixed frame per step without starting a loop", () => {
@@ -142,16 +181,22 @@ describe("canvas render service", () => {
 		const cleanup = vi.fn();
 		const dispose = vi.fn();
 		const setup = vi.fn(() => cleanup);
-		service.register({ dispose, setup });
+		service.register({
+			dispose,
+			setup
+		});
 		flushFrame();
 		service.updateParams({ width: 600 });
 		flushFrame();
-		expect(cleanup).toHaveBeenCalledTimes(1);
+		expect(cleanup).toHaveBeenCalledOnce();
 		expect(dispose).not.toHaveBeenCalled();
-		service.register({ dispose, setup });
+		service.register({
+			dispose,
+			setup
+		});
 		flushFrame();
 		expect(cleanup).toHaveBeenCalledTimes(2);
-		expect(dispose).toHaveBeenCalledTimes(1);
+		expect(dispose).toHaveBeenCalledOnce();
 		service.unregister();
 		service.unregister();
 		expect(cleanup).toHaveBeenCalledTimes(3);
@@ -163,7 +208,10 @@ describe("canvas render service", () => {
 		const cleanup = vi.fn();
 		const setup = vi.fn(() => cleanup);
 		const resize = vi.fn<Renderer>();
-		service.register({ resize, setup });
+		service.register({
+			resize,
+			setup
+		});
 		flushFrame();
 		service.updateParams({ width: 600 });
 		flushFrame();
@@ -176,12 +224,20 @@ describe("canvas render service", () => {
 		const onError = vi.fn();
 		const service = createRenderService(onError);
 		const { context } = createFixture();
-		service.updateParams({ context: context as unknown as CanvasRenderingContext2D, height: 200, width: 400 });
+		service.updateParams({
+			context: context as unknown as CanvasRenderingContext2D,
+			height: 200,
+			width: 400
+		});
 		service.setLoop(true);
 		const error = new Error("Drawing failed");
 		const cleanup = vi.fn();
 		const dispose = vi.fn();
-		service.register({ dispose, draw: () => { throw error; }, setup: () => cleanup });
+		service.register({
+			dispose,
+			draw: () => { throw error; },
+			setup: () => cleanup
+		});
 		flushFrame();
 		expect(onError).toHaveBeenCalledWith(error);
 		expect(cleanup).toHaveBeenCalledOnce();
@@ -193,6 +249,7 @@ describe("canvas render service", () => {
 		expect(draw).toHaveBeenCalledOnce();
 		service.unregister();
 	});
+
 	it.each([
 		[ 12, 60 ],
 		[ 24, 60 ],
@@ -207,9 +264,11 @@ describe("canvas render service", () => {
 		service.updateParams({ fps });
 		service.register({ draw });
 		flushFrame(0);
+
 		for (let frame = 1; frame <= refreshRate * 2; frame++) {
 			flushFrame(frame * 1000 / refreshRate);
 		}
+
 		const expected = Math.min(fps, refreshRate) * 2;
 		expect(Math.abs(draw.mock.calls.length - 1 - expected)).toBeLessThanOrEqual(1);
 		expect(draw.mock.calls.at(-1)?.[0].frame).toBe(draw.mock.calls.length - 1);
@@ -228,7 +287,11 @@ describe("canvas render service", () => {
 		expect(context.clearRect).toHaveBeenCalledOnce();
 		flushFrame(50);
 		expect(draw).toHaveBeenCalledTimes(2);
-		expect(draw.mock.calls[1][0]).toMatchObject({ deltaTime: 50, elapsedTime: 50, frame: 1 });
+		expect(draw.mock.calls[1][0]).toMatchObject({
+			deltaTime: 50,
+			elapsedTime: 50,
+			frame: 1
+		});
 		expect(context.clearRect).toHaveBeenCalledTimes(2);
 	});
 
@@ -265,13 +328,20 @@ describe("canvas render service", () => {
 		const draw = vi.fn<Renderer>();
 		const setup = vi.fn();
 		service.updateParams({ fps: 10 });
-		service.register({ draw, setup });
+		service.register({
+			draw,
+			setup
+		});
 		flushFrame(0);
 		flushFrame(50);
 		expect(draw).toHaveBeenCalledOnce();
 		service.updateParams({ fps: 20 });
 		flushFrame(60);
-		expect(draw.mock.calls[1][0]).toMatchObject({ deltaTime: 60, elapsedTime: 60, frame: 1 });
+		expect(draw.mock.calls[1][0]).toMatchObject({
+			deltaTime: 60,
+			elapsedTime: 60,
+			frame: 1
+		});
 		flushFrame(100);
 		expect(draw).toHaveBeenCalledTimes(2);
 		flushFrame(110);
@@ -288,7 +358,10 @@ describe("canvas render service", () => {
 		const draw = vi.fn();
 		const resize = vi.fn();
 		service.updateParams({ fps: 1 });
-		service.register({ draw, resize });
+		service.register({
+			draw,
+			resize
+		});
 		flushFrame(0);
 		service.updateParams({ width: 600 });
 		flushFrame(16);
@@ -320,7 +393,11 @@ describe("canvas render service", () => {
 		service.setLoop(true);
 		flushFrame(16);
 		expect(draw).toHaveBeenCalledTimes(2);
-		expect(draw.mock.calls[1][0]).toMatchObject({ deltaTime: 0, elapsedTime: 0, frame: 1 });
+		expect(draw.mock.calls[1][0]).toMatchObject({
+			deltaTime: 0,
+			elapsedTime: 0,
+			frame: 1
+		});
 	});
 
 });

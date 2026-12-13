@@ -63,7 +63,11 @@ export const sketch: SketchConstructor = () => () => {
 					separate: model.separate
 				});
 				boids[i].move();
-				boids[i].render({ context, height, width }, model.show_perception, model.perception);
+				boids[i].render({
+					context,
+					height,
+					width
+				}, model.show_perception, model.perception);
 			} else {
 				boids[i].handleBorders(width, height, model.bound);
 				boids[i].applyBehaviors(boids, {
@@ -73,7 +77,11 @@ export const sketch: SketchConstructor = () => () => {
 					separate: model.separate
 				});
 				boids[i].move();
-				boids[i].render({ context, height, width });
+				boids[i].render({
+					context,
+					height,
+					width
+				});
 			}
 		}
 	};

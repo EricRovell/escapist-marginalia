@@ -2,13 +2,15 @@
 	"author": "Eric Rovell",
 	"description": "Storybook configuration and shared story helpers",
 	"devDependencies": {
-		"@storybook/addon-docs": "10.6.5",
+		"@solidjs/web": "catalog:default",
+		"@storybook/addon-a11y": "catalog:storybook",
+		"@storybook/addon-docs": "catalog:storybook",
 		"solid-js": "catalog:default",
-		"storybook": "catalog:default",
-		"storybook-solidjs-vite": "catalog:default",
-		"typescript": "catalog:default",
-		"vite": "^6.0.7",
-		"vite-plugin-solid": "^2.11.0"
+		"storybook": "catalog:storybook",
+		"storybook-solidjs-vite": "catalog:storybook",
+		"typescript": "catalog:typescript",
+		"vite": "catalog:build",
+		"vite-plugin-solid": "catalog:storybook"
 	},
 	"exports": {
 		".": {
@@ -22,7 +24,7 @@
 	"scripts": {
 		"build": "storybook build -c config -o ../../storybook-static",
 		"dev": "storybook dev -c config -p 6006 --no-open",
-		"tsc": "tsc --noEmit"
+		"lint:types": "tsc --noEmit"
 	},
 	"type": "module"
 }

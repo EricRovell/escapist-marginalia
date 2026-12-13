@@ -1,6 +1,6 @@
 # Sketch
 
-A small SolidJS playground for canvas experiments: generative drawings, particle systems, and simulations. You own the drawing code and model; the package owns canvas sizing, animation scheduling, playback, fullscreen, and PNG export.
+A small SolidJS playground for generative drawings, particle systems, and simulations. You provide the drawing code and model. The package handles canvas sizing, gestures, animation scheduling, playback, fullscreen, and PNG export.
 
 ## Quick start
 
@@ -58,6 +58,51 @@ Pass the optional `fps` prop to `Sketch` or `Canvas` to target an approximate pl
 The scheduler follows browser animation frames and skips draws to stay near the requested rate. The display refresh rate and rendering workload limit the achievable FPS. Late frames are skipped without drawing catch-up bursts. Without a finite positive value, playback follows the display refresh rate.
 
 Changing `fps` updates pacing without recreating the renderer. Setup and resize paints happen immediately. Manual stepping still draws once and advances time by `1000 / 60` ms. The prop adds no toolbar or form control. Digital Rain uses `fps={12}` in place of its old every-fifth-frame workaround, keeping its pace consistent across display refresh rates.
+
+## Canvas gestures
+
+Return `gestures` from your sketch factory or pass it to `Canvas` to opt in. Each callback updates your own state. The runtime redraws on the next playback frame or schedules one draw with `deltaTime` zero while paused. Use `autoclear` or paint the background on every draw when moving a view.
+
+```tsx
+import { Sketch, type CreateSketch } from "sketch";
+
+const createSketch: CreateSketch = () => {
+	let x = 0;
+	let y = 0;
+	let scale = 1;
+
+	return {
+		draw: ({ context, height, width }) => {
+			context.fillStyle = "#7864d9";
+			context.beginPath();
+			context.arc(width / 2 + x, height / 2 + y, 24 * scale, 0, Math.PI * 2);
+			context.fill();
+		},
+		gestures: {
+			pan: ({ dx, dy }) => {
+				x += dx;
+				y += dy;
+			},
+			zoom: ({ factor }) => {
+				scale = Math.min(4, Math.max(0.25, scale * factor));
+			}
+		}
+	};
+};
+
+<Sketch aria-label="Draggable circle" autoclear createSketch={createSketch} loop={false} />;
+```
+
+| Callback | Input | Values |
+| --- | --- | --- |
+| `drag` | Primary drag, single touch or arrow keys | `dx`, `dy` since the previous position |
+| `pan` | Right drag, Shift-drag or Shift + arrows. Also handles primary input when `drag` is omitted | Same as `drag` |
+| `zoom` | Wheel, pinch or +/− keys | Multiply the current scale by `factor` |
+| `reset` | Home | Restore the view without resetting playback or model state |
+
+Movement and zoom also include `x`, `y`, `width` and `height` in the same logical pixels as `draw`. Zoom uses the pointer, pinch midpoint or canvas center for keyboard input. The canvas handles pointer capture and cleanup, accounts for fullscreen letterboxing, and accepts keyboard focus unless you override `tabindex`. Without gestures the canvas keeps its usual input behavior.
+
+Try **Canvas / Rendering / Gestures** for pointer-centered zoom on a 2D grid. [Parallax](../sketches/src/parallax/ui/parallax-render.ts) uses `drag` to orbit and `pan` to move the stack.
 
 ## Fullscreen
 
@@ -130,7 +175,7 @@ Open the URL printed by Storybook (port 6006 by default). If occupied, use `pnpm
 
 The Sketch and Canvas stories cover animation, accumulating trails, initial pause, hidden controls, playback interactions, lifecycle and stepping, reduced motion, error recovery, model controls, responsive sizing, high DPI, frozen dimensions, setup-only rendering, fullscreen sharpness, and frame-rate limiting.
 
-Explore [all five sketches](../sketches/README.md) with English and Russian controls. The [Boid](../sketches/src/flocking/boid.stories.tsx), [Quadtree](../quadtree/src/quadtree.stories.tsx) and [Chaos Game generator](../chaos-game/src/chaos-game.stories.tsx) stories demonstrate individual behaviors and algorithms.
+Explore [all sketches](../sketches/README.md) and switch between English and Russian using the globe menu. The [Boid](../sketches/src/flocking/boid.stories.tsx), [Quadtree](../quadtree/src/quadtree.stories.tsx) and [Chaos Game generator](../chaos-game/src/chaos-game.stories.tsx) stories demonstrate individual behaviors and algorithms.
 
 ```sh
 pnpm storybook:build     # static output in storybook-static/

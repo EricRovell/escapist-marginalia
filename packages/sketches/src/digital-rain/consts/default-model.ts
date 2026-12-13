@@ -1,10 +1,26 @@
 import type { Model } from "../types";
 
 export const CHARACTER_SETS = [
-	{ label: "DIGITS", range: [ 48, 57 ], type: "digits" },
-	{ label: "KATAKANA", range: [ 12449, 12538 ], type: "katakana" },
-	{ label: "MATH", range: [ 8704, 8959 ], type: "math" },
-	{ label: "UPPERCASE", range: [ 65, 90 ], type: "uppercase_letters" }
+	{
+		label: "DIGITS",
+		range: [ 48, 57 ],
+		type: "digits"
+	},
+	{
+		label: "KATAKANA",
+		range: [ 12449, 12538 ],
+		type: "katakana"
+	},
+	{
+		label: "MATH",
+		range: [ 8704, 8959 ],
+		type: "math"
+	},
+	{
+		label: "UPPERCASE",
+		range: [ 65, 90 ],
+		type: "uppercase_letters"
+	}
 ] as const;
 
 export const DEFAULT_MODEL: Model = {

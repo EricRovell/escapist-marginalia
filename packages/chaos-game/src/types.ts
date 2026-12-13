@@ -3,7 +3,7 @@ export interface Coords {
 	y: number;
 }
 
-export interface CoordsPolar {
+interface CoordsPolar {
 	phi: number;
 	r: number;
 }
@@ -33,7 +33,7 @@ export interface Polygon {
 	verticesPolar: CoordsPolar[];
 }
 
-export type PolygonConstructor = (sides: number, scale: number, origin?: Partial<PolygonOrigin>) => Polygon;
+export type PolygonConstructor = (sides?: number, scale?: number, origin?: Partial<PolygonOrigin>) => Polygon;
 
 /**
  * Polygon vertice randomness restriction rule.
@@ -41,7 +41,7 @@ export type PolygonConstructor = (sides: number, scale: number, origin?: Partial
 export interface VerticeRestrictionRule {
 	forbidden?: boolean;
 	index: number;
-	values: number[]
+	values: number[];
 }
 
 export interface ChaosOptions {
@@ -53,14 +53,14 @@ export interface ChaosOptions {
 	step: {
 		factor: boolean;
 		value: number;
-	}
+	};
 }
 
 /**
  * Chaos Game move data.
  */
 export interface Move {
-	position: Coords,
+	position: Coords;
 	verticeCoords: Coords;
 	verticeIndex: number;
 }

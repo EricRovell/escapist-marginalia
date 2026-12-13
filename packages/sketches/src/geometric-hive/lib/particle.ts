@@ -15,7 +15,7 @@ export class Particle {
 	}
 
 	canMoveTo(hole: Position) {
-		return !this.target && (!this.previous || this.previous.x !== hole.x || this.previous.y !== hole.y);
+		return !this.target && (this.previous?.x !== hole.x || this.previous.y !== hole.y);
 	}
 
 	moveTo(hole: Position) {
@@ -36,7 +36,10 @@ export class Particle {
 			this.position.x = x;
 			this.position.y = y;
 			this.target = undefined;
+
 			return this.previous;
 		}
+
+		return undefined;
 	}
 }

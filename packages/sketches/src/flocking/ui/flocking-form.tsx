@@ -23,12 +23,18 @@ export function SketchForm(props: Props) {
 	};
 
 	return (
-		<Form aria-label={t().PARAMETERS} onReset={handleReset} resetLabel={t().RESET}>
+		<Form
+			aria-label={t().PARAMETERS}
+			onReset={handleReset}
+			resetLabel={t().RESET}
+		>
 			<Fieldset legend={t().BEHAVIOR}>
 				<InputRange
 					label={t().BOIDS}
 					onChange={event => {
-						setModel("boids", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.boids = event.target.valueAsNumber;
+						});
 						props.onReset?.();
 					}}
 					output
@@ -38,25 +44,33 @@ export function SketchForm(props: Props) {
 				<InputToggle
 					checked={model.bound}
 					label={t().BOUND}
-					onChange={event => setModel("bound", event.target.checked)}
+					onChange={event => setModel(draft => {
+						draft.bound = event.target.checked;
+					})}
 				/>
 				<InputRange
 					label={t().ALIGNMENT}
-					onChange={event => setModel("align", event.target.valueAsNumber)}
+					onChange={event => setModel(draft => {
+						draft.align = event.target.valueAsNumber;
+					})}
 					output
 					value={model.align}
 					{...MODEL_RESTRICTIONS.align}
 				/>
 				<InputRange
 					label={t().COHESION}
-					onChange={event => setModel("cohesion", event.target.valueAsNumber)}
+					onChange={event => setModel(draft => {
+						draft.cohesion = event.target.valueAsNumber;
+					})}
 					output
 					value={model.cohesion}
 					{...MODEL_RESTRICTIONS.cohesion}
 				/>
 				<InputRange
 					label={t().SEPARATION}
-					onChange={event => setModel("separate", event.target.valueAsNumber)}
+					onChange={event => setModel(draft => {
+						draft.separate = event.target.valueAsNumber;
+					})}
 					output
 					value={model.separate}
 					{...MODEL_RESTRICTIONS.separate}
@@ -66,7 +80,9 @@ export function SketchForm(props: Props) {
 				<InputRange
 					label={t().SCALE}
 					onChange={event => {
-						setModel("scale", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.scale = event.target.valueAsNumber;
+						});
 						props.onReset?.();
 					}}
 					output
@@ -78,23 +94,31 @@ export function SketchForm(props: Props) {
 				<InputToggle
 					checked={model.qtree}
 					label={t().QTREE_OPTIMIZATION}
-					onChange={event => setModel("qtree", event.target.checked)}
+					onChange={event => setModel(draft => {
+						draft.qtree = event.target.checked;
+					})}
 				/>
 				<InputToggle
 					checked={model.show_qtree}
 					disabled={!model.qtree}
 					label={t().QTREE_APPEARANCE}
-					onChange={event => setModel("show_qtree", event.target.checked)}
+					onChange={event => setModel(draft => {
+						draft.show_qtree = event.target.checked;
+					})}
 				/>
 				<InputToggle
 					checked={model.show_perception}
 					disabled={!model.qtree}
 					label={t().PERCEPTION_APPEARANCE}
-					onChange={event => setModel("show_perception", event.target.checked)}
+					onChange={event => setModel(draft => {
+						draft.show_perception = event.target.checked;
+					})}
 				/>
 				<InputRange
 					label={t().PERCEPTION}
-					onChange={event => setModel("perception", event.target.valueAsNumber)}
+					onChange={event => setModel(draft => {
+						draft.perception = event.target.valueAsNumber;
+					})}
 					output
 					value={model.perception}
 					{...MODEL_RESTRICTIONS.perception}

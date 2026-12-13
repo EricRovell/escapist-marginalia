@@ -16,31 +16,40 @@ export function InputChaosRestrictions(props: FormProps) {
 
 	const handleAddRule = () => {
 		const index = model.restrictions.length;
-		setModel("restrictions", index, {
-			forbidden: false,
-			index: -1 - index,
-			values: []
+		setModel(draft => {
+			draft.restrictions.push({
+				forbidden: false,
+				index: -1 - index,
+				values: []
+			});
 		});
 	};
 
 	const handleRemoveRule = (index: number) => {
-		setModel("restrictions", rules => rules.filter((_, i) => i !== index));
+		setModel(draft => {
+			draft.restrictions.splice(index, 1);
+		});
 		props.onReset();
 	};
 
 	const handleResetRules = () => {
-		setModel("restrictions", []);
+		setModel(draft => {
+			draft.restrictions = [];
+		});
 		props.onReset();
 	};
 
 	return (
 		<Fieldset legend={t().RESTRICTIONS}>
-			<For each={model.restrictions} fallback={
-				<aside class={styles.message}>
-					<p>{t().MESSAGE_RESTRICTIONS_1}</p>
-					<p>{t().MESSAGE_RESTRICTIONS_2}</p>
-				</aside>
-			}>
+			<For
+				each={model.restrictions}
+				fallback={
+					<aside class={styles.message}>
+						<p>{t().MESSAGE_RESTRICTIONS_1}</p>
+						<p>{t().MESSAGE_RESTRICTIONS_2}</p>
+					</aside>
+				}
+			>
 				{(rule, i) => (
 					<div class={styles.rule}>
 						<Input
@@ -51,7 +60,10 @@ export function InputChaosRestrictions(props: FormProps) {
 								const value = event.currentTarget.valueAsNumber;
 								const index = Number.isInteger(value) ? clamp(value, -model.polygon_sides, -1) : rule.index;
 								event.currentTarget.valueAsNumber = index;
-								setModel("restrictions", i(), "index", index);
+								const row = i();
+								setModel(draft => {
+									draft.restrictions[row].index = index;
+								});
 								props.onReset();
 							}}
 							type="number"
@@ -61,7 +73,10 @@ export function InputChaosRestrictions(props: FormProps) {
 							label={t().DISTANCES}
 							onChange={event => {
 								const values = parseDistances(event.currentTarget.value, model.polygon_sides);
-								setModel("restrictions", i(), "values", values);
+								const row = i();
+								setModel(draft => {
+									draft.restrictions[row].values = values;
+								});
 								props.onReset();
 							}}
 							placeholder={t().PLACEHOLDER_DISTANCES}
@@ -71,11 +86,18 @@ export function InputChaosRestrictions(props: FormProps) {
 							checked={rule.forbidden}
 							label={t().FORBIDDEN}
 							onChange={event => {
-								setModel("restrictions", i(), "forbidden", event.currentTarget.checked);
+								const row = i();
+								setModel(draft => {
+									draft.restrictions[row].forbidden = event.currentTarget.checked;
+								});
 								props.onReset();
 							}}
 						/>
-						<Button onClick={() => handleRemoveRule(i())} variant="danger" wide>
+						<Button
+							onClick={() => handleRemoveRule(i())}
+							variant="danger"
+							wide
+						>
 							{t().DELETE}
 						</Button>
 					</div>

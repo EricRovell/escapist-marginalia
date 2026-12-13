@@ -9,6 +9,7 @@ export function createCharacterPicker(chars: CharType[]) {
 
 	return () => {
 		const code = randomNumberFromRanges(...ranges);
+
 		return code === undefined ? "" : String.fromCharCode(code);
 	};
 }

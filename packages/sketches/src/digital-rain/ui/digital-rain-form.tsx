@@ -13,9 +13,13 @@ export function SketchForm(props: FormProps) {
 
 	const handleChars = (type: CharType, checked: boolean) => {
 		if (checked) {
-			setModel("chars", model.chars.length, type);
+			setModel(draft => {
+				draft.chars.push(type);
+			});
 		} else {
-			setModel("chars", chars => chars.filter(item => item !== type));
+			setModel(draft => {
+				draft.chars = draft.chars.filter(item => item !== type);
+			});
 		}
 	};
 
@@ -25,12 +29,18 @@ export function SketchForm(props: FormProps) {
 	};
 
 	return (
-		<Form aria-label={t().PARAMETERS} onReset={handleReset} resetLabel={t().RESET}>
+		<Form
+			aria-label={t().PARAMETERS}
+			onReset={handleReset}
+			resetLabel={t().RESET}
+		>
 			<Fieldset legend={t().GENERAL}>
 				<InputRange
 					label={t().SCALE}
 					onChange={event => {
-						setModel("scale", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.scale = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output
@@ -40,7 +50,9 @@ export function SketchForm(props: FormProps) {
 				<InputRange
 					label={t().DEPTH}
 					onChange={event => {
-						setModel("depth", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.depth = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output
@@ -51,7 +63,9 @@ export function SketchForm(props: FormProps) {
 					disabled={model.random_colors}
 					label={t().COLOR}
 					lang={props.lang}
-					onChange={({ valueAsString }) => setModel("color", valueAsString)}
+					onChange={({ valueAsString }) => setModel(draft => {
+						draft.color = valueAsString;
+					})}
 					opaque
 					value={model.color}
 				/>
@@ -59,7 +73,9 @@ export function SketchForm(props: FormProps) {
 					label={t().BACKGROUND}
 					lang={props.lang}
 					onChange={({ valueAsString }) => {
-						setModel("background", valueAsString);
+						setModel(draft => {
+							draft.background = valueAsString;
+						});
 						props.onReset();
 					}}
 					value={model.background}
@@ -69,12 +85,16 @@ export function SketchForm(props: FormProps) {
 				<InputToggle
 					checked={model.distributed}
 					label={t().DISTRIBUTED}
-					onChange={event => setModel("distributed", event.target.checked)}
+					onChange={event => setModel(draft => {
+						draft.distributed = event.target.checked;
+					})}
 				/>
 				<InputToggle
 					checked={model.random_colors}
 					label={t().RANDOM_COLORS}
-					onChange={event => setModel("random_colors", event.target.checked)}
+					onChange={event => setModel(draft => {
+						draft.random_colors = event.target.checked;
+					})}
 				/>
 			</Fieldset>
 			<Fieldset legend={t().SYMBOLS}>

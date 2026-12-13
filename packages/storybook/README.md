@@ -22,4 +22,6 @@ import styles from "@escapist/storybook/exploration.module.css";
 
 Calling `createRandom(seed)` with the same seed produces the same sequence on each reset. See the [Boid stories](../sketches/src/flocking/boid.stories.tsx) for an example.
 
-Full sketches use the `layout` class from `@escapist/storybook/sketch.module.css` to place the canvas and parameter form side by side on desktop and stack them on smaller screens.
+Use `render: renderSketch(Parallax)` in a sketch's story metadata to place the canvas and form side by side on desktop and stack them on smaller screens. Import `renderSketch` from `@escapist/storybook`.
+
+The globe menu sets `globals.lang` to `en` (default) or `ru` across stories. Each sketch has one Playground story. The shared renderer and the Input Color stories read the selected language from that global.

@@ -80,6 +80,7 @@ export class Circle {
 	 */
 	contains(coords: Point): boolean {
 		const distSq = (coords.x - this.x) ** 2 + (coords.y - this.y) ** 2;
+
 		return distSq <= this.rSq;
 	}
 

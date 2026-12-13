@@ -5,7 +5,6 @@ import { LANG, ROUTES_SOCIALS } from "~/consts";
 
 import styles from "./footer.module.css";
 import { t } from "./footer.translation";
-import { classnames } from "ui/utils";
 
 const socials = [
 	{ label: "source", href: ROUTES_SOCIALS.GITHUB, Icon: IconGithub },
@@ -35,10 +34,10 @@ const link = LANG === "en"
 			<IconLogo />
 			<p>Eric Rovell</p>
 		</div>
-		<Link appearance="text" class={classnames(styles.text, styles.link)} href={link} variant="neutral">
+		<Link appearance="text" class:list={[ styles.text, styles.link ]} href={link} variant="neutral">
 			{t.ANOTHER_LANG}
 		</Link>
-		<p class={classnames(styles.text, styles.build)}>
+		<p class:list={[ styles.text, styles.build ]}>
 			{t.BUILD}: {LANG.toUpperCase()} {BUILD_DATE}
 		</p>
 	</section>
@@ -54,7 +53,7 @@ const link = LANG === "en"
 				))}
 			</ul>
 		</nav>
-		<p class={classnames(styles.text, styles.ai)}>
+		<p class:list={[ styles.text, styles.ai ]}>
 			{t.NO_AI}
 		</p>
 	</section>

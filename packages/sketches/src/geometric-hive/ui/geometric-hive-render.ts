@@ -25,5 +25,8 @@ export const sketch: SketchConstructor = () => () => {
 		}
 	};
 
-	return { draw, setup };
+	return {
+		draw,
+		setup
+	};
 };

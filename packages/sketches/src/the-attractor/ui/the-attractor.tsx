@@ -13,7 +13,10 @@ export function TheAttractor(props: TheAttractorProps) {
 	return (
 		<ModelProvider>
 			<SketchProvider>
-				<Sketch aria-label={translations[props.lang ?? "en"].TITLE} createSketch={getSketch()} />
+				<Sketch
+					aria-label={translations[props.lang ?? "en"].TITLE}
+					createSketch={getSketch()}
+				/>
 				<SketchForm lang={props.lang} onReset={resetSketch} />
 			</SketchProvider>
 		</ModelProvider>

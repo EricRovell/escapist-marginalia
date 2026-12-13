@@ -1,4 +1,4 @@
-import { createSignal, Show } from "solid-js";
+import { createEffect, createSignal, Show } from "solid-js";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -22,6 +22,7 @@ function Playground(props: PlaygroundProps) {
 			draw: ({ context, elapsedTime, height, width }) => {
 				const phase = elapsedTime * props.speed * 0.0006;
 				const orbit = Math.min(width, height) * 0.32;
+
 				for (let index = 0; index < 3; index++) {
 					const angle = phase + index * Math.PI * 2 / 3;
 					context.fillStyle = props.color;
@@ -54,12 +55,28 @@ const meta = {
 		speed: 1
 	},
 	argTypes: {
-		autoclear: { control: "boolean", description: "Clear the previous frame. Disable to accumulate trails." },
+		autoclear: {
+			control: "boolean",
+			description: "Clear the previous frame. Disable to accumulate trails."
+		},
 		color: { control: "color" },
 		hideControls: { control: "boolean" },
-		loop: { control: "boolean", description: "Start playing or paused; toolbar controls can change playback." },
-		radius: { control: { max: 30, min: 1, step: 1, type: "range" } },
-		speed: { control: { max: 5, min: 0.1, step: 0.1, type: "range" } }
+		loop: {
+			control: "boolean",
+			description: "Start playing or paused; toolbar controls can change playback."
+		},
+		radius: { control: {
+			max: 30,
+			min: 1,
+			step: 1,
+			type: "range"
+		} },
+		speed: { control: {
+			max: 5,
+			min: 0.1,
+			step: 0.1,
+			type: "range"
+		} }
 	},
 	component: Playground,
 	parameters: {
@@ -79,7 +96,11 @@ type Story = StoryObj<typeof meta>;
 export const Animated: Story = {};
 
 export const AccumulatingTrails: Story = {
-	args: { autoclear: false, radius: 2, speed: 2 }
+	args: {
+		autoclear: false,
+		radius: 2,
+		speed: 2
+	}
 };
 
 export const InitiallyPaused: Story = {
@@ -137,7 +158,10 @@ function LifecycleView(props: { fps?: number; loop?: boolean }) {
 	const [ frame, setFrame ] = createSignal(0);
 	const [ elapsed, setElapsed ] = createSignal(0);
 	const createSketch: CreateSketch = () => {
-		setFactories(value => value + 1);
+		createEffect(() => undefined, () => {
+			setFactories(value => value + 1);
+		});
+
 		return {
 			dispose: () => setDisposals(value => value + 1),
 			draw: ({ context, elapsedTime, frame, height, width }) => {
@@ -149,10 +173,12 @@ function LifecycleView(props: { fps?: number; loop?: boolean }) {
 			resize: () => setResizes(value => value + 1),
 			setup: () => {
 				setSetups(value => value + 1);
+
 				return () => setCleanups(value => value + 1);
 			}
 		};
 	};
+
 	return (
 		<section>
 			<p>
@@ -164,8 +190,20 @@ function LifecycleView(props: { fps?: number; loop?: boolean }) {
 				Frame: <output aria-label="Frame">{frame()}</output>{" / "}
 				Elapsed: <output aria-label="Elapsed time">{elapsed().toFixed(3)}</output> ms
 			</p>
-			<button onClick={() => setMounted(value => !value)} type="button">{mounted() ? "Unmount sketch" : "Mount sketch"}</button>
-			<Show when={mounted()}><Sketch autoclear createSketch={createSketch} fps={props.fps} loop={props.loop} /></Show>
+			<button
+				onClick={() => setMounted(value => !value)}
+				type="button"
+			>
+				{mounted() ? "Unmount sketch" : "Mount sketch"}
+			</button>
+			<Show when={mounted()}>
+				<Sketch
+					autoclear
+					createSketch={createSketch}
+					fps={props.fps}
+					loop={props.loop}
+				/>
+			</Show>
 		</section>
 	);
 }
@@ -174,38 +212,69 @@ function RecoveryView() {
 	let attempts = 0;
 	const createSketch: CreateSketch = () => {
 		const fail = attempts++ === 0;
+
 		return {
 			draw: ({ context, height, width }) => {
 				if (fail) {
 					throw new Error("Example renderer failure");
 				}
+
 				context.fillStyle = "#7864d9";
 				context.fillRect(width / 2 - 20, height / 2 - 20, 40, 40);
 			}
 		};
 	};
+
 	return <Sketch autoclear createSketch={createSketch} loop={false} />;
 }
 
-const modelDefaults: { note?: string; radius: number; values: number[] } = { radius: 8, values: [ 1, 2 ] };
+const modelDefaults: { note?: string; radius: number; values: number[] } = {
+	radius: 8,
+	values: [ 1, 2 ]
+};
 const { ModelProvider, useModel } = createModelContext(modelDefaults);
 
 function ModelView() {
 	const { model, resetModel, setModel } = useModel();
+
 	return (
 		<section>
-			<label>Radius <input aria-label="Model radius" max="30" min="1" onInput={event => setModel("radius", event.currentTarget.valueAsNumber)} type="range" value={model.radius} /></label>
-			<button onClick={() => setModel({ note: "Added while exploring", values: [ 1, 2, 3 ] })} type="button">Extend model</button>
+			<label>
+				Radius <input
+					aria-label="Model radius"
+					max="30"
+					min="1"
+					onInput={event => setModel(draft => {
+						draft.radius = event.currentTarget.valueAsNumber;
+					})}
+					type="range"
+					value={model.radius}
+				/>
+			</label>
+			<button
+				onClick={() => setModel(draft => {
+					draft.note = "Added while exploring";
+					draft.values = [ 1, 2, 3 ];
+				})}
+				type="button"
+			>
+				Extend model
+			</button>
 			<button onClick={resetModel} type="button">Reset model</button>
-			<output aria-label="Model snapshot">{JSON.stringify(model)}</output>
-			<Sketch autoclear createSketch={() => ({
-				draw: ({ context, height, width }) => {
-					context.fillStyle = "#7864d9";
-					context.beginPath();
-					context.arc(width / 2, height / 2, model.radius, 0, Math.PI * 2);
-					context.fill();
-				}
-			})} />
+			<output aria-label="Model snapshot">
+				{JSON.stringify(model)}
+			</output>
+			<Sketch
+				autoclear
+				createSketch={() => ({
+					draw: ({ context, height, width }) => {
+						context.fillStyle = "#7864d9";
+						context.beginPath();
+						context.arc(width / 2, height / 2, model.radius, 0, Math.PI * 2);
+						context.fill();
+					}
+				})}
+			/>
 		</section>
 	);
 }
@@ -238,21 +307,32 @@ function FullscreenResolutionView() {
 			context.fillRect(0, 0, width, height);
 			context.strokeStyle = "#5eead4";
 			context.lineWidth = 1;
+
 			for (let offset = 20; offset < Math.min(width, height) / 2; offset += 12) {
 				context.beginPath();
 				context.arc(width / 2, height / 2, offset, 0, Math.PI * 2);
 				context.stroke();
 			}
+
 			context.fillStyle = "#f8fafc";
 			context.font = "16px system-ui";
 			context.fillText("Sharp in fullscreen", 16, 32);
 		}
 	});
+
 	return (
 		<section style={{ "max-width": "400px" }}>
-			<p>This drawing paints once in a narrow container. Open fullscreen to inspect the text and thin lines.</p>
-			<Sketch aria-label="Fullscreen resolution check" createSketch={createSketch} loop={false} />
-			<p>Setup runs: <output aria-label="Setup runs">{setups()}</output></p>
+			<p>
+				This drawing paints once in a narrow container. Open fullscreen to inspect the text and thin lines.
+			</p>
+			<Sketch
+				aria-label="Fullscreen resolution check"
+				createSketch={createSketch}
+				loop={false}
+			/>
+			<p>
+				Setup runs: <output aria-label="Setup runs">{setups()}</output>
+			</p>
 		</section>
 	);
 }

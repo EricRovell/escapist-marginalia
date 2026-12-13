@@ -1,5 +1,6 @@
 .git
 .gitignore
+.pnpm-store
 **/node_modules
 dist
 dist-ru

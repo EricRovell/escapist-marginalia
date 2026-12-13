@@ -1,9 +1,9 @@
-import { mergeProps, splitProps } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { dynamic } from "@solidjs/web";
+import { merge, omit } from "solid-js";
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
-import { classnames, setAttr } from "../../utils";
+import { setAttr } from "../../utils";
 
 import type { Appearance, Variant } from "../../types";
 
@@ -28,9 +28,8 @@ const DEFAULT_PROPS: ButtonSharedProps = {
 };
 
 export function Button(allProps: ButtonProps) {
-	const mergedProps = mergeProps(DEFAULT_PROPS, allProps);
-	const [ props, rest ] = splitProps(mergedProps, [
-		"appearance",
+	const props = merge(DEFAULT_PROPS, allProps);
+	const rest = omit(props, "appearance",
 		"as",
 		"children",
 		"class",
@@ -38,13 +37,14 @@ export function Button(allProps: ButtonProps) {
 		"pending",
 		"variant",
 		"wide"
-	]);
+	);
+
+	const ButtonElement = dynamic(() => props.as ?? "button");
 
 	return (
-		<Dynamic
-			aria-busy={props.pending}
-			class={classnames(styles.button, props.class)}
-			component={props.as ?? "button"}
+		<ButtonElement
+			aria-busy={props.pending ? "true" : undefined}
+			class={[ styles.button, props.class ]}
 			data-appearance={props.appearance}
 			data-icon={setAttr(props.icon)}
 			data-pending={setAttr(props.pending)}
@@ -54,6 +54,6 @@ export function Button(allProps: ButtonProps) {
 			{...rest}
 		>
 			{props.children}
-		</Dynamic>
+		</ButtonElement>
 	);
 }

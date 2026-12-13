@@ -14,10 +14,16 @@ export function createHive(width: number, height: number, model: Model) {
 
 	for (let x = 0; x < columns; x++) {
 		for (let y = 0; y < rows; y++) {
-			const position = { x: x * size, y: y * size };
+			const position = {
+				x: x * size,
+				y: y * size
+			};
 
 			if (randBool(density)) {
-				const particle = new Particle({ position, speedBase });
+				const particle = new Particle({
+					position,
+					speedBase
+				});
 				particles.push(particle);
 				grid[x][y] = particle;
 			} else {
@@ -37,6 +43,7 @@ export function createHive(width: number, height: number, model: Model) {
 			for (let x = column - 1; x <= column + 1; x++) {
 				for (let y = row - 1; y <= row + 1; y++) {
 					const particle = grid[x]?.[y];
+
 					if (particle?.canMoveTo(hole)) {
 						neighbors.push(particle);
 					}
@@ -57,11 +64,15 @@ export function createHive(width: number, height: number, model: Model) {
 
 		for (const particle of particles) {
 			const origin = particle.step();
+
 			if (origin) {
 				holes.add(origin);
 			}
 		}
 	}
 
-	return { particles, step };
+	return {
+		particles,
+		step
+	};
 }

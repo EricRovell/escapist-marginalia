@@ -1,14 +1,7 @@
 {
 	"extends": "../../tsconfig.base.json",
-	"compilerOptions": {
-		"jsx": "preserve",
-		"jsxImportSource": "solid-js",
-		"lib": [ "ESNext", "DOM", "DOM.Iterable" ],
-		"skipLibCheck": true
-	},
 	"include": [
-		"src/**/*.ts",
-		"src/**/*.tsx",
+		"src",
 		"../../global.d.ts"
 	]
 }

@@ -11,7 +11,11 @@ import type { DialogProps } from "./dialog";
 import styles from "../../stories.module.css";
 
 const meta = {
-	args: { lightDismiss: true, open: false, preventPageScroll: true },
+	args: {
+		lightDismiss: true,
+		open: false,
+		preventPageScroll: true
+	},
 	argTypes: {
 		lightDismiss: { control: "boolean" },
 		open: { control: "boolean" },
@@ -22,15 +26,28 @@ const meta = {
 	render: args => {
 		const [ , updateArgs ] = useArgs<DialogProps>();
 		const titleId = createUniqueId();
+
 		return (
 			<div class={styles.stack}>
-				<Button onClick={() => updateArgs({ open: true })}>Open dialog</Button>
-				<p class={styles.caption}>Light dismiss: {args.lightDismiss ? "enabled" : "disabled"}. Page scroll lock: {args.preventPageScroll ? "enabled" : "disabled"}.</p>
-				<Dialog {...args} aria-labelledby={titleId} onClose={() => updateArgs({ open: false })}>
+				<Button onClick={() => updateArgs({ open: true })}>
+					Open dialog
+				</Button>
+				<p class={styles.caption}>
+					Light dismiss: {args.lightDismiss ? "enabled" : "disabled"}. Page scroll lock: {args.preventPageScroll ? "enabled" : "disabled"}.
+				</p>
+				<Dialog
+					{...args}
+					aria-labelledby={titleId}
+					onClose={() => updateArgs({ open: false })}
+				>
 					<section class={styles.card}>
 						<h2 id={titleId}>Sketch settings</h2>
-						<p>Adjust the dialog controls, or close this panel to return to the playground.</p>
-						<Button onClick={() => updateArgs({ open: false })}>Close dialog</Button>
+						<p>
+							Adjust the dialog controls, or close this panel to return to the playground.
+						</p>
+						<Button onClick={() => updateArgs({ open: false })}>
+							Close dialog
+						</Button>
 					</section>
 				</Dialog>
 			</div>

@@ -17,20 +17,28 @@ export function SketchForm(props: FormProps) {
 	};
 
 	return (
-		<Form aria-label={t().PARAMETERS} onReset={handleReset} resetLabel={t().RESET}>
+		<Form
+			aria-label={t().PARAMETERS}
+			onReset={handleReset}
+			resetLabel={t().RESET}
+		>
 			<Fieldset legend={t().POLYGON}>
 				<InputToggle
 					checked={model.polygon_visible}
 					label={t().POLYGON_VISIBLE}
 					onChange={event => {
-						setModel("polygon_visible", event.target.checked);
+						setModel(draft => {
+							draft.polygon_visible = event.target.checked;
+						});
 						props.onReset();
 					}}
 				/>
 				<InputRange
 					label={t().POLYGON_SIDES}
 					onChange={event => {
-						setModel("polygon_sides", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.polygon_sides = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output
@@ -40,7 +48,9 @@ export function SketchForm(props: FormProps) {
 				<InputRange
 					label={t().POLYGON_SCALE}
 					onChange={event => {
-						setModel("polygon_scale", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.polygon_scale = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output
@@ -50,7 +60,9 @@ export function SketchForm(props: FormProps) {
 				<InputRange
 					label={t().POLYGON_ORIGIN_THETA}
 					onChange={event => {
-						setModel("polygon_origin_theta", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.polygon_origin_theta = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output
@@ -61,7 +73,9 @@ export function SketchForm(props: FormProps) {
 					disabled={!model.polygon_visible}
 					label={t().POLYGON_LINE_WIDTH}
 					onChange={event => {
-						setModel("polygon_line_width", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.polygon_line_width = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output
@@ -73,7 +87,9 @@ export function SketchForm(props: FormProps) {
 					label={t().POLYGON_COLOR}
 					lang={props.lang}
 					onChange={({ valueAsString }) => {
-						setModel("polygon_color", valueAsString);
+						setModel(draft => {
+							draft.polygon_color = valueAsString;
+						});
 						props.onReset();
 					}}
 					value={model.polygon_color}
@@ -83,7 +99,9 @@ export function SketchForm(props: FormProps) {
 				<InputRange
 					label={t().POINTS_LIMIT}
 					onChange={event => {
-						setModel("points_limit", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.points_limit = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output
@@ -92,14 +110,18 @@ export function SketchForm(props: FormProps) {
 				/>
 				<InputRange
 					label={t().POINT_SCALE}
-					onChange={event => setModel("point_scale", event.target.valueAsNumber)}
+					onChange={event => setModel(draft => {
+						draft.point_scale = event.target.valueAsNumber;
+					})}
 					output
 					value={model.point_scale}
 					{...MODEL_RESTRICTIONS.point_scale}
 				/>
 				<InputRange
 					label={t().SPEED}
-					onChange={event => setModel("speed", event.target.valueAsNumber)}
+					onChange={event => setModel(draft => {
+						draft.speed = event.target.valueAsNumber;
+					})}
 					output
 					value={model.speed}
 					{...MODEL_RESTRICTIONS.speed}
@@ -108,7 +130,9 @@ export function SketchForm(props: FormProps) {
 					checked={model.points_color_wheel}
 					label={t().POINTS_COLOR_WHEEL}
 					onChange={event => {
-						setModel("points_color_wheel", event.target.checked);
+						setModel(draft => {
+							draft.points_color_wheel = event.target.checked;
+						});
 						props.onReset();
 					}}
 				/>
@@ -116,7 +140,9 @@ export function SketchForm(props: FormProps) {
 					disabled={model.points_color_wheel}
 					label={t().POINTS_COLOR}
 					lang={props.lang}
-					onChange={({ valueAsString }) => setModel("points_color", valueAsString)}
+					onChange={({ valueAsString }) => setModel(draft => {
+						draft.points_color = valueAsString;
+					})}
 					value={model.points_color}
 				/>
 			</Fieldset>
@@ -125,7 +151,9 @@ export function SketchForm(props: FormProps) {
 					checked={model.step_factor}
 					label={t().STEP_FACTOR}
 					onChange={event => {
-						setModel("step_factor", event.target.checked);
+						setModel(draft => {
+							draft.step_factor = event.target.checked;
+						});
 						props.onReset();
 					}}
 				/>
@@ -133,7 +161,9 @@ export function SketchForm(props: FormProps) {
 					disabled={!model.step_factor}
 					label={t().STEP_COEF}
 					onChange={event => {
-						setModel("step_coef", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.step_coef = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output
@@ -144,7 +174,9 @@ export function SketchForm(props: FormProps) {
 					disabled={model.step_factor}
 					label={t().STEP_DISTANCE}
 					onChange={event => {
-						setModel("step_distance", event.target.valueAsNumber);
+						setModel(draft => {
+							draft.step_distance = event.target.valueAsNumber;
+						});
 						props.onReset();
 					}}
 					output

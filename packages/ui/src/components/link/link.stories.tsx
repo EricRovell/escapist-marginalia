@@ -11,13 +11,26 @@ const appearances = [ "text", "fill", "outline", "ghost" ] as const;
 const variants = [ "accent", "neutral", "info", "success", "warning", "danger" ] as const;
 
 const meta = {
-	args: { appearance: "text", children: "Explore sketches", href: "#sketches", icon: false, variant: "accent", wide: false },
+	args: {
+		appearance: "text",
+		children: "Explore sketches",
+		href: "#sketches",
+		icon: false,
+		variant: "accent",
+		wide: false
+	},
 	argTypes: {
-		appearance: { control: "select", options: appearances },
+		appearance: {
+			control: "select",
+			options: appearances
+		},
 		children: { control: "text" },
 		href: { control: "text" },
 		icon: { control: "boolean" },
-		variant: { control: "select", options: variants },
+		variant: {
+			control: "select",
+			options: variants
+		},
 		wide: { control: "boolean" }
 	},
 	component: Link,
@@ -39,7 +52,11 @@ export const AppearancesAndVariants: Story = {
 				<section class={styles.stack}>
 					<h3>{appearance}</h3>
 					<div class={styles.row}>
-						<For each={variants}>{variant => <Link {...args} appearance={appearance} variant={variant}>{variant}</Link>}</For>
+						<For each={variants}>
+							{variant => <Link {...args} appearance={appearance} variant={variant}>
+								{variant}
+							</Link>}
+						</For>
 					</div>
 				</section>
 			)}</For>
@@ -48,19 +65,31 @@ export const AppearancesAndVariants: Story = {
 };
 
 export const External: Story = {
-	args: { children: "View source on GitHub", href: "https://github.com/ericrovell/escapist-marginalia" }
+	args: {
+		children: "View source on GitHub",
+		href: "https://github.com/ericrovell/escapist-marginalia"
+	}
 };
 
 export const ExplicitTarget: Story = {
-	args: { ...External.args, target: "_self" }
+	args: {
+		...External.args,
+		target: "_self"
+	}
 };
 
 export const WithIcon: Story = {
-	args: { ...External.args, appearance: "outline" },
+	args: {
+		...External.args,
+		appearance: "outline"
+	},
 	render: args => <Link {...args}><IconGithub />{args.children}</Link>
 };
 
 export const Wide: Story = {
-	args: { appearance: "fill", wide: true },
+	args: {
+		appearance: "fill",
+		wide: true
+	},
 	render: args => <div class={styles.field}><Link {...args} /></div>
 };

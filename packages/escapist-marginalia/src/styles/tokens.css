@@ -1,4 +1,4 @@
-/* stylelint-disable custom-property-empty-line-before */
+/* stylelint-disable custom-property-empty-line-before -- Group related design tokens with blank lines. */
 
 :root {
 	--radius: 0.5rem;

@@ -1,0 +1,21 @@
+globs:
+  - "**/*.{md,markdown}"
+gitignore: true
+
+customRules:
+  - ./tooling/markdownlint/code-block-tab-indentation.js
+
+config:
+  code-block-style:
+    style: fenced
+  code-fence-style:
+    style: backtick
+  emphasis-style:
+    style: asterisk
+  no-hard-tabs:
+    code_blocks: false
+  line-length: false
+  strong-style:
+    style: asterisk
+  table-column-style:
+    style: compact

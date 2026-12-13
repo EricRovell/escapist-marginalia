@@ -1,5 +1,5 @@
 export { Canvas } from "./canvas";
-export type { CanvasProps, FrameInfo, RenderArguments, Renderer, SetupRenderer, SketchDefinition } from "./canvas";
+export type { CanvasDrag, CanvasGestures, CanvasProps, CanvasZoom, FrameInfo, RenderArguments, Renderer, SetupRenderer, SketchDefinition } from "./canvas";
 
 export { Fieldset, Form } from "./form";
 

@@ -13,7 +13,11 @@ export function DigitalRain(props: DigitalRainProps) {
 	return (
 		<ModelProvider>
 			<SketchProvider>
-				<Sketch aria-label={translations[props.lang ?? "en"].TITLE} createSketch={getSketch()} fps={12} />
+				<Sketch
+					aria-label={translations[props.lang ?? "en"].TITLE}
+					createSketch={getSketch()}
+					fps={12}
+				/>
 				<SketchForm lang={props.lang} onReset={resetSketch} />
 			</SketchProvider>
 		</ModelProvider>

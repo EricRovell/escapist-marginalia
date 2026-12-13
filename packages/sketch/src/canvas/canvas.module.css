@@ -6,4 +6,17 @@
 
 	/* prevent zoom on double click */
 	touch-action: manipulation;
+
+	&[data-gestures="zoom"] {
+		touch-action: pan-x pan-y;
+	}
+
+	&[data-gestures="drag"] {
+		touch-action: none;
+		cursor: grab;
+
+		&:active {
+			cursor: grabbing;
+		}
+	}
 }

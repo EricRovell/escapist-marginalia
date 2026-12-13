@@ -24,7 +24,7 @@
 	"license": "MIT",
 	"private": true,
 	"scripts": {
-		"tsc": "tsc --noEmit"
+		"lint:types": "tsc --noEmit"
 	},
 	"type": "module"
 }

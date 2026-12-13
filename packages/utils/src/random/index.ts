@@ -15,6 +15,7 @@ export function randFloat(min: number, max?: number) {
 export function randInt(min: number, max: number) {
 	const a = Math.ceil(min);
 	const b = Math.floor(max);
+
 	return Math.floor(Math.random() * (b - a + 1)) + a;
 }
 
@@ -30,6 +31,7 @@ export function randBool(chance = 0.5) {
  */
 export function randItem<T>(items: T[]): [T, number] {
 	const randIndex = randInt(0, items.length - 1);
+
 	return [ items[randIndex], randIndex ];
 }
 
@@ -48,6 +50,8 @@ export const randomNumberFromRanges = (...items: (readonly number[])[]) => {
 
 		randomInt -= max - min + 1;
 	}
+
+	return undefined;
 };
 
 /**

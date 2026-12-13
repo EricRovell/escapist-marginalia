@@ -22,7 +22,7 @@
 	transition:
 		color 0.125s linear,
 		background-color 0.125s linear,
-		transform 0.150s cubic-bezier(0.3, 0.7, 0.4, 1),
+		transform 0.15s cubic-bezier(0.3, 0.7, 0.4, 1),
 		outline-offset 0.25s ease;
 
 	&:focus-visible {

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { LayoutBaseTitle } from '~/layouts';
-import Card from '~/components/card/card.astro';
+import { Card } from '~/components';
 import { ROUTES } from '~/consts';
 
 const collection = await getCollection("projects");

@@ -10,19 +10,24 @@
 		"declaration": true,
 		"noEmit": true,
 		"strict": true,
-		"esModuleInterop": true,
+		"noImplicitReturns": true,
 		"strictNullChecks": true,
-		"types": []
+		"esModuleInterop": true,
+		"noUncheckedSideEffectImports": true,
+		"jsx": "preserve",
+		"jsxImportSource": "@solidjs/web",
+		"skipLibCheck": true
 	},
 	"include": [
-		"./src/**/*.ts",
-		"./src/**/*.js",
-		"./*.js",
-		"./*.ts",
-		"**/*.d.ts",
-		"../../global.d.ts"
+		"./packages/**/*.ts",
+		"./packages/**/*.tsx",
+		"./packages/**/*.js",
+		"./global.d.ts"
 	],
 	"exclude": [
-		"node_modules"
+		"node_modules",
+		"**/dist",
+		"**/dist-ru",
+		"**/.astro"
 	]
 }

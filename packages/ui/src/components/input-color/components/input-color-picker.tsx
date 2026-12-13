@@ -1,6 +1,6 @@
-import { createSignal, type JSX, Show } from "solid-js";
-import { createStore, unwrap } from "solid-js/store";
-import { classnames } from "utils";
+import { createSignal, createStore, Show, snapshot } from "solid-js";
+
+import type { JSX } from "@solidjs/web";
 
 import { Button } from "../../button/button";
 import { InputRange } from "../../input-range";
@@ -23,12 +23,12 @@ interface Props extends JSX.HTMLAttributes<HTMLFieldSetElement> {
 export function InputColorPicker(props: Props) {
 	const t = () => translations[props.lang ?? "en"];
 	const [ getRef, setRef ] = createSignal<HTMLFieldSetElement>();
-	const [ color, setColor ] = createStore<ColorModelHSL>({ ...unwrap(props.initialModel) });
+	const [ color, setColor ] = createStore<ColorModelHSL>({ ...snapshot(props.initialModel) });
 
 	const handleClose = () => getRef()?.hidePopover();
 
 	const handleSubmit = () => {
-		const value = { ...unwrap(color) };
+		const value = { ...snapshot(color) };
 		props.onColorChange?.({
 			value,
 			valueAsString: toColorString(value)
@@ -41,7 +41,7 @@ export function InputColorPicker(props: Props) {
 	};
 
 	const handleBeforeToggle = () => {
-		setColor({ ...unwrap(props.initialModel) });
+		setColor(() => ({ ...snapshot(props.initialModel) }));
 	};
 
 	const getColor = () => toColorString(color);
@@ -49,7 +49,7 @@ export function InputColorPicker(props: Props) {
 
 	return (
 		<fieldset
-			class={classnames(styles.picker)}
+			class={styles.picker}
 			id={props.pickerID}
 			onBeforeToggle={handleBeforeToggle}
 			popover="auto"
@@ -69,7 +69,9 @@ export function InputColorPicker(props: Props) {
 				label={t().HUE}
 				max={360}
 				min={0}
-				onInput={event => setColor("h", event.target.valueAsNumber)}
+				onInput={event => setColor(draft => {
+					draft.h = event.target.valueAsNumber;
+				})}
 				output
 				step={1}
 				value={color.h}
@@ -78,7 +80,9 @@ export function InputColorPicker(props: Props) {
 				label={t().SATURATION}
 				max={100}
 				min={0}
-				onInput={event => setColor("s", event.target.valueAsNumber)}
+				onInput={event => setColor(draft => {
+					draft.s = event.target.valueAsNumber;
+				})}
 				output
 				step={1}
 				value={color.s}
@@ -87,7 +91,9 @@ export function InputColorPicker(props: Props) {
 				label={t().LIGHTNESS}
 				max={100}
 				min={0}
-				onInput={event => setColor("l", event.target.valueAsNumber)}
+				onInput={event => setColor(draft => {
+					draft.l = event.target.valueAsNumber;
+				})}
 				step={1}
 				value={color.l}
 			/>
@@ -96,7 +102,9 @@ export function InputColorPicker(props: Props) {
 					label={t().OPACITY}
 					max={100}
 					min={0}
-					onInput={event => setColor("o", event.target.valueAsNumber)}
+					onInput={event => setColor(draft => {
+						draft.o = event.target.valueAsNumber;
+					})}
 					output
 					step={1}
 					value={color.o}

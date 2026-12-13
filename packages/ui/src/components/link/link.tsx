@@ -9,7 +9,7 @@ export function Link(props: LinkProps) {
 		<Button
 			appearance="text"
 			as="a"
-			target={props.href?.includes("://") ? "_blank" : undefined}
+			target={typeof props.href === "string" && props.href.includes("://") ? "_blank" : undefined}
 			{...props}
 		/>
 	);

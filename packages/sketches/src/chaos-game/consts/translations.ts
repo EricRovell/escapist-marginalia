@@ -64,4 +64,7 @@ const tRu = {
 	VERTEX: "Предыдущая вершина"
 } as const satisfies Record<keyof typeof tEn, string>;
 
-export const translations = { en: tEn, ru: tRu };
+export const translations = {
+	en: tEn,
+	ru: tRu
+};

@@ -46,12 +46,12 @@
 	}
 
 	&:focus-visible,
-	&:hover{
+	&:hover {
 		--input-range-color: var(--input-range-color-active);
 	}
 
 	&:active,
-	&:focus-visible{
+	&:focus-visible {
 		--input-range-thumb-offset: var(--input-range-thumb-size);
 		--input-range-color: var(--input-range-color-active);
 	}
@@ -64,7 +64,7 @@
 		border-radius: 50%;
 		box-shadow: 0 0 0 var(--input-range-thumb-offset, var(--input-range-thickness)) inset var(--input-range-color);
 		appearance: none;
-		transition: .3s;
+		transition: 0.3s;
 		border-image: linear-gradient(
 			90deg,
 			var(--input-range-color) 50%,  var(--input-range-color-secondary) 0)
@@ -94,9 +94,9 @@
 		width: var(--input-range-thumb-size);
 		background: none;
 		border-radius: 50%;
-		box-shadow: 0 0 0 var(--input-range-thumb-offset ,var(--input-range-thickness)) inset var(--input-range-color);
+		box-shadow: 0 0 0 var(--input-range-thumb-offset , var(--input-range-thickness)) inset var(--input-range-color);
 		appearance: none;
-		transition: .3s;
+		transition: 0.3s;
 		border-image: linear-gradient(
 			90deg,
 			var(--input-range-color) 50%, var(--input-range-color-secondary) 0)

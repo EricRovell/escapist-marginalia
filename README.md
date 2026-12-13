@@ -1,14 +1,12 @@
-<div align="center" height="50px">
-	<img
-		src="/media/logo-compound.svg"
-		alt="Personal Logo"
-		height="50px"
-	/>
-</div>
-
-# Hi!
+# Hi
 
 This is my personal blog repository. It will be mostly about programming and photography.
+
+## Development
+
+Use Node.js 24 and run `pnpm install` at the repository root. Start the site with `pnpm dev`.
+
+Run `pnpm lint` for ESLint, TypeScript, Astro, Stylelint, ls-lint, Markdownlint and Knip. Use `pnpm lint:code:fix` or `pnpm lint:markdown:fix` to apply automatic fixes. Run `pnpm test:unit` for the workspace and tooling tests.
 
 ## Component playground
 

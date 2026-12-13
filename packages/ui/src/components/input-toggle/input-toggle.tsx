@@ -1,5 +1,6 @@
-import { type JSX, splitProps  } from "solid-js";
-import { classnames } from "utils";
+import { omit } from "solid-js";
+
+import type { JSX } from "@solidjs/web";
 
 import type { Classes } from "../../types";
 
@@ -11,16 +12,16 @@ export interface InputToggleProps extends Omit<JSX.InputHTMLAttributes<HTMLInput
 	label?: string;
 }
 
-export function InputToggle(allProps: InputToggleProps) {
-	const [ props, rest ] = splitProps(allProps, [ "classes", "label", "error" ]);
+export function InputToggle(props: InputToggleProps) {
+	const rest = omit(props, "classes", "label", "error");
 
 	return (
-		<label class={classnames(styles.root, props.classes?.root)}>
-			<span class={classnames(styles.label, props.classes?.label)}>
+		<label class={[ styles.root, props.classes?.root ]}>
+			<span class={[ styles.label, props.classes?.label ]}>
 				{props.label}
 			</span>
 			<input
-				class={classnames(styles.input, props.classes?.input)}
+				class={[ styles.input, props.classes?.input ]}
 				role="switch"
 				type="checkbox"
 				{...rest}

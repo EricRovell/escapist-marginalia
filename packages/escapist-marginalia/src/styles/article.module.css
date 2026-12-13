@@ -69,8 +69,7 @@
 
 	& > pre {
 		height: fit-content;
-		overflow-x: unset !important;
-		overflow-y: auto;
+		overflow: auto;
 		padding: 1em 1.5em;
 		border-radius: var(--radius);
 		margin-block: 2rem;

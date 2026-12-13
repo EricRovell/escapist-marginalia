@@ -1,3 +1,5 @@
+import { bindCanvasGestures } from "./canvas.gestures";
+
 import type { CanvasRender, RenderArguments, SetupRenderer, SketchDefinition } from "./canvas.types";
 
 const STEP_DURATION = 1000 / 60;
@@ -6,13 +8,20 @@ const FRAME_TOLERANCE = 0.1;
 
 function getFrameInterval(fps?: number) {
 	const interval = fps !== undefined && Number.isFinite(fps) && fps > 0 ? 1000 / fps : 0;
+
 	return Number.isFinite(interval) ? interval : 0;
 }
 
 export function createRenderService(onError: (error: Error) => void = console.error) {
 	let frameId: null | number = null;
-	let params: Partial<CanvasRender> = { autoclear: false, loop: false, pixelRatio: 1 };
+	let params: Partial<CanvasRender> = {
+		autoclear: false,
+		loop: false,
+		pixelRatio: 1
+	};
+
 	let renderers: SketchDefinition = {};
+	let gestureCleanup: undefined | VoidFunction;
 	let setupCleanup: ReturnType<SetupRenderer>;
 	let needsSetup = false;
 	let needsResize = false;
@@ -51,6 +60,9 @@ export function createRenderService(onError: (error: Error) => void = console.er
 		const dispose = renderers.dispose;
 		renderers = {};
 
+		gestureCleanup?.();
+		gestureCleanup = undefined;
+
 		try {
 			cleanSetup();
 		} catch (error) {
@@ -65,7 +77,7 @@ export function createRenderService(onError: (error: Error) => void = console.er
 	}
 
 	function schedule() {
-		if (frameId !== null || failed || !params.context || !params.width || !params.height) {
+		if (frameId !== null || failed || !params.context || !(params.width ?? 0) || !(params.height ?? 0)) {
 			return;
 		}
 
@@ -79,10 +91,25 @@ export function createRenderService(onError: (error: Error) => void = console.er
 		});
 	}
 
+	function handleGesture(apply: VoidFunction) {
+		try {
+			apply();
+
+			// Active sketches already have a scheduled draw. Paused ones need a zero-time paint.
+			if (!params.loop && renderers.draw) {
+				needsDraw = true;
+				schedule();
+			}
+		} catch (error) {
+			release();
+			reportError(error);
+		}
+	}
+
 	function render(timestamp: number) {
 		const { autoclear, context, height, loop, pixelRatio = 1, width } = params;
 
-		if (!context || !width || !height || failed) {
+		if (!context || width === undefined || height === undefined || !width || !height || failed) {
 			return;
 		}
 
@@ -92,6 +119,7 @@ export function createRenderService(onError: (error: Error) => void = console.er
 
 			if (loop && interval > 0 && !needsDraw && nextFrameTime !== null && timestamp + FRAME_TOLERANCE < nextFrameTime) {
 				schedule();
+
 				return;
 			}
 
@@ -107,7 +135,14 @@ export function createRenderService(onError: (error: Error) => void = console.er
 			const deltaTime = stepping ? STEP_DURATION : loop && lastTimestamp !== null ? Math.min(Math.max(timestamp - lastTimestamp, 0), MAX_DELTA) : 0;
 			lastTimestamp = loop ? timestamp : null;
 			elapsedTime += deltaTime;
-			const args: RenderArguments = { context, deltaTime, elapsedTime, frame, height, width };
+			const args: RenderArguments = {
+				context,
+				deltaTime,
+				elapsedTime,
+				frame,
+				height,
+				width
+			};
 
 			if (needsSetup || needsResize) {
 				context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
@@ -118,6 +153,17 @@ export function createRenderService(onError: (error: Error) => void = console.er
 					setupCleanup = renderers.setup?.(args);
 				} else {
 					renderers.resize(args);
+				}
+
+				if (renderers.gestures) {
+					gestureCleanup?.();
+					gestureCleanup = bindCanvasGestures({
+						canvas: context.canvas,
+						dispatch: handleGesture,
+						gestures: renderers.gestures,
+						height,
+						width
+					});
 				}
 
 				needsSetup = false;
@@ -173,7 +219,10 @@ export function createRenderService(onError: (error: Error) => void = console.er
 		const changed = Object.entries(nextParams).some(([ key, value ]) => key !== "fps" && value !== params[key as keyof CanvasRender]);
 		const previousInterval = getFrameInterval(params.fps);
 
-		params = { ...params, ...nextParams };
+		params = {
+			...params,
+			...nextParams
+		};
 
 		if (getFrameInterval(params.fps) !== previousInterval) {
 			nextFrameTime = null;
@@ -219,5 +268,11 @@ export function createRenderService(onError: (error: Error) => void = console.er
 		schedule();
 	}
 
-	return { register, setLoop, step, unregister, updateParams };
+	return {
+		register,
+		setLoop,
+		step,
+		unregister,
+		updateParams
+	};
 }

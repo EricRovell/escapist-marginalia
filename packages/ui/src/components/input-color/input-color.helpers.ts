@@ -16,7 +16,7 @@ export const toColorString = (value = DEFAULT_MODEL, opaque = false): ColorStrin
 };
 
 export const getContrast = (value = DEFAULT_MODEL): ColorStringHSL => {
-	let lightness = 0;
+	let lightness: number;
 
 	if (value.l === 0) {
 		lightness = 50;
@@ -38,13 +38,9 @@ export const getContrast = (value = DEFAULT_MODEL): ColorStringHSL => {
  *
  * `hsl(<hue> <percentage> <percentage> [/ <alpha-value>])`
  */
-export const colorMatcher = /^hsl\(\s*([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s+([+-]?\d*\.?\d+)%\s+([+-]?\d*\.?\d+)%\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+const colorMatcher = /^hsl\(\s*([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s+([+-]?\d*\.?\d+)%\s+([+-]?\d*\.?\d+)%\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
 
 export const parseColorString = (input: ColorStringHSL): ColorModelHSL => {
-	if (!colorMatcher.test(input)) {
-		return DEFAULT_MODEL;
-	}
-
 	const match = colorMatcher.exec(input);
 
 	if (!match) {

@@ -1,4 +1,4 @@
-/* stylelint-disable custom-property-empty-line-before */
+/* stylelint-disable custom-property-empty-line-before -- Group related design tokens with blank lines. */
 
 @media (prefers-color-scheme: light) {
 	:root {
@@ -102,16 +102,16 @@
 		--button-color-warning-ghost: hsl(from var(--color-warning) h 100% 35%);
 		--button-color-active-warning-text: hsl(from var(--color-warning) h 100% 25%);
 
-		--color-info-bg: var(--color-info-100);
-		--color-info-text: var(--color-info-700);
-		--color-info-border: var(--color-info-300);
+		--color-info-bg: hsl(from var(--color-info) h s 95%);
+		--color-info-text: var(--color-text-info);
+		--color-info-border: hsl(from var(--color-info) h s 75%);
 
-		--color-border: var(--color-info-200);
+		--color-border: hsl(from var(--color-info) h s 85%);
 
-		--color-border-accent: var(--color-blue-600);
+		--color-border-accent: var(--color-accent);
 		--color-border-50: #B4B8F180;
 
-		--focus-ring-color: var(--color-blue-300);
+		--focus-ring-color: var(--color-info);
 
 		--scroll-track-color: var(--color-surface-2);
 		--scroll-thumb-color: rgb(76 101 146);

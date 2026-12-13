@@ -28,11 +28,11 @@ Each sketch groups its code into four layers. A small layer can be a single file
 
 ```text
 src/flocking/
-  index.ts     # Public entry point for sketches/flocking
-  lib/         # Boid simulation, model provider, and hooks
-  consts/      # Default model, input limits, and translations
-  types.ts     # Shared model and component types
-  ui/          # Component, parameter form, and canvas renderer
+	index.ts     # Public entry point for sketches/flocking
+	lib/         # Boid simulation, model provider, and hooks
+	consts/      # Default model, input limits, and translations
+	types.ts     # Shared model and component types
+	ui/          # Component, parameter form, and canvas renderer
 ```
 
 The canvas renderer lives in `ui` because it connects the simulation to the sketch runtime and model context. Each layer directory exposes named exports through `index.ts`. Import other layers through these entry points and sibling files directly. The sketch's public `index.ts` exports the component and its props by name. Keep stories out of the public API.

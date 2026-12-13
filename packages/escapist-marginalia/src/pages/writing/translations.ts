@@ -10,7 +10,7 @@ export const tEn = {
 export const tRu = {
 	DESCRIPTION: "Образовательные статьи на различные темы, заметки и разбор интересных мне задач.",
 	KEYWORDS: "блог, веб разработка, фотография",
-	SUBJECT:"личный блог",
+	SUBJECT: "личный блог",
 	TITLE: "Маргиналии"
 } as const satisfies Record<keyof typeof tEn, string>;
 

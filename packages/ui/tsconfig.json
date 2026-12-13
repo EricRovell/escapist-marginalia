@@ -1,23 +1,7 @@
 {
-	"compilerOptions": {
-		"target": "ESNext",
-		"useDefineForClassFields": true,
-		"module": "ESNext",
-		"allowJs": true,
-		"checkJs": true,
-		"isolatedModules": true,
-		"lib": [ "ESNext", "DOM", "DOM.Iterable" ],
-		"moduleResolution": "bundler",
-		"jsx": "preserve",
-		"jsxImportSource": "solid-js",
-		"strictNullChecks": true,
-		"skipLibCheck": true,
-		"types": []
-	},
+	"extends": "../../tsconfig.base.json",
 	"include": [
-		"src/**/*.tsx",
-		"src/**/*.ts",
-		"test/**/*.js",
+		"src",
 		"../../global.d.ts"
 	]
 }
