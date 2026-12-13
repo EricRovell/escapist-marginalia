@@ -7,21 +7,24 @@ import { ChaosGame } from "sketches/chaos-game";
 import { DigitalRain } from "sketches/digital-rain";
 import { Flocking } from "sketches/flocking";
 import { GeometricHive } from "sketches/geometric-hive";
+import { Parallax } from "sketches/parallax";
 import { TheAttractor } from "sketches/the-attractor";
 
 <ChaosGame lang="ru" />;
 <DigitalRain />;
 <Flocking lang="en" />;
 <GeometricHive />;
+<Parallax />;
 <TheAttractor />;
 ```
 
-All sketches default to English and accept `lang="ru"`. Run `pnpm storybook` from the repository root to explore them.
+All sketches default to English and accept `lang="ru"`. Run `pnpm storybook` from the repository root to explore them. Use the globe menu in the toolbar to switch all sketch playgrounds between English and Russian.
 
 - [Chaos Game](./src/chaos-game/ui/chaos-game.stories.tsx) combines the [point generator](../chaos-game) with a canvas and a vertex rule editor. The [generator stories](../chaos-game/src/chaos-game.stories.tsx) demonstrate individual patterns.
 - [Digital Rain](./src/digital-rain/ui/digital-rain.stories.tsx) draws falling characters at 12 FPS. Combine digits, katakana, math symbols and uppercase letters, then adjust the colors and trail depth.
 - [Flocking](./src/flocking/ui/flocking.stories.tsx) simulates a flock with adjustable steering and spatial queries. The [Boid playground](./src/flocking/boid.stories.tsx) demonstrates the individual behaviors.
 - [Geometric Hive](./src/geometric-hive/ui/geometric-hive.stories.tsx) moves colored squares into neighboring empty cells. Adjust the spacing, size, speed, and background as the grid evolves.
+- [Parallax](./src/parallax/ui/parallax.stories.tsx) sends dots bouncing across translucent squares. Drag to orbit the stack and scroll to zoom. Adjust the layers, dots and colors as it plays.
 - [The Attractor](./src/the-attractor/ui/the-attractor.stories.tsx) traces particles as they move through a field of attractors. Adjust the number of attractors, particle count, and lifetime.
 
 Each sketch groups its code into four layers. A small layer can be a single file such as `types.ts` or `consts.ts`. Split it into a directory when it grows.

@@ -30,6 +30,9 @@
 		"./geometric-hive": {
 			"import": "./src/geometric-hive/index.ts"
 		},
+		"./parallax": {
+			"import": "./src/parallax/index.ts"
+		},
 		"./the-attractor": {
 			"import": "./src/the-attractor/index.ts"
 		}
