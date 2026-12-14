@@ -95,12 +95,13 @@ const createSketch: CreateSketch = () => {
 
 | Callback | Input | Values |
 | --- | --- | --- |
+| `press` | First finger down, pen tip or primary mouse button, Enter or Space | Contact position, or canvas center for keyboard input |
 | `drag` | Primary drag, single touch or arrow keys | `dx`, `dy` since the previous position |
 | `pan` | Right drag, Shift-drag or Shift + arrows. Also handles primary input when `drag` is omitted | Same as `drag` |
 | `zoom` | Wheel, pinch or +/− keys | Multiply the current scale by `factor` |
 | `reset` | Home | Restore the view without resetting playback or model state |
 
-Movement and zoom also include `x`, `y`, `width` and `height` in the same logical pixels as `draw`. Zoom uses the pointer, pinch midpoint or canvas center for keyboard input. The canvas handles pointer capture and cleanup, accounts for fullscreen letterboxing, and accepts keyboard focus unless you override `tabindex`. Without gestures the canvas keeps its usual input behavior.
+Press, movement and zoom include `x`, `y`, `width` and `height` in the same logical pixels as `draw`. Use `press` for an immediate mark and `drag` for the rest of the stroke, as in [Perlin Paint](../sketches/src/perlin-paint/ui/perlin-paint-render.ts). The second finger of a pinch and dedicated pan input skip `press`. Zoom uses the pointer, pinch midpoint or canvas center for keyboard input. The canvas handles pointer capture and cleanup, accounts for fullscreen letterboxing, and accepts keyboard focus unless you override `tabindex`. Without gestures the canvas keeps its usual input behavior.
 
 Try **Canvas / Rendering / Gestures** for pointer-centered zoom on a 2D grid. [Parallax](../sketches/src/parallax/ui/parallax-render.ts) uses `drag` to orbit and `pan` to move the stack.
 

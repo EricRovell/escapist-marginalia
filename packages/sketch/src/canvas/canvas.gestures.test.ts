@@ -74,7 +74,61 @@ describe("canvas gestures", () => {
 		expect(canvas.dispatchEvent(new MouseEvent("contextmenu", { cancelable: true }))).toBe(true);
 		expect(key("+")).toBe(true);
 		expect(key("Home")).toBe(true);
+		expect(key(" ")).toBe(true);
 		expect(key("ArrowUp", { ctrlKey: true })).toBe(true);
+	});
+
+	it("presses on first contact, even without movement, and redraws while paused", () => {
+		const press = vi.fn();
+		const { canvas, draw, key, pointer, service } = createFixture({ press });
+		canvas.style.objectFit = "contain";
+		canvas.getBoundingClientRect = () => new DOMRect(0, 0, 800, 800);
+		pointer("pointerdown", 120, 240, { pointerType: "touch" });
+		pointer("pointerup", 120, 240, { pointerType: "touch" });
+		expect(press).toHaveBeenCalledExactlyOnceWith({
+			height: 200,
+			width: 400,
+			x: 60,
+			y: 20
+		});
+		vi.advanceTimersToNextFrame();
+		expect(draw).toHaveBeenCalledTimes(2);
+		expect(draw.mock.calls[1][0].deltaTime).toBe(0);
+
+		expect(key(" ")).toBe(false);
+		expect(key("Enter")).toBe(false);
+		expect(press).toHaveBeenLastCalledWith(expect.objectContaining({
+			x: 200,
+			y: 100
+		}));
+		service.unregister();
+		pointer("pointerdown", 70, 60);
+		expect(press).toHaveBeenCalledTimes(3);
+	});
+
+	it("combines a press with dragging and skips pan and secondary pinch contacts", () => {
+		const press = vi.fn();
+		const drag = vi.fn();
+		const { pointer } = createFixture({
+			drag,
+			pan: vi.fn(),
+			press,
+			zoom: vi.fn()
+		});
+		pointer("pointerdown", 50, 80, { button: 2 });
+		pointer("pointerup", 50, 80);
+		pointer("pointerdown", 50, 80, { shiftKey: true });
+		pointer("pointerup", 50, 80);
+		expect(press).not.toHaveBeenCalled();
+
+		pointer("pointerdown", 50, 80, { pointerType: "touch" });
+		pointer("pointermove", 90, 60, { pointerType: "touch" });
+		pointer("pointerdown", 120, 90, {
+			pointerId: 2,
+			pointerType: "touch"
+		});
+		expect(press).toHaveBeenCalledOnce();
+		expect(drag).toHaveBeenCalledOnce();
 	});
 
 	it("maps scaled pointer positions to logical pixels and combines paused redraws", () => {

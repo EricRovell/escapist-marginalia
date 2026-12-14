@@ -1,6 +1,6 @@
-import type { CanvasDrag, CanvasGestures } from "./canvas.types";
+import type { CanvasGestures, CanvasPosition } from "./canvas.types";
 
-type Point = Pick<CanvasDrag, "x" | "y">;
+type Point = Pick<CanvasPosition, "x" | "y">;
 
 interface BindCanvasGesturesOptions {
 	canvas: HTMLCanvasElement;
@@ -47,19 +47,19 @@ function getMoveHandler({ drag, pan }: CanvasGestures, requestPan: boolean) {
 	return requestPan ? pan ?? drag : drag ?? pan;
 }
 
-function supportsPointer({ drag, pan, zoom }: CanvasGestures, event: PointerEvent) {
+function supportsPointer({ drag, pan, press, zoom }: CanvasGestures, event: PointerEvent) {
 	if (event.button === 2) {
 		return Boolean(pan);
 	}
 
 	const canPinch = Boolean(zoom) && event.pointerType === "touch";
 
-	return event.button === 0 && (Boolean(drag ?? pan) || canPinch);
+	return event.button === 0 && (Boolean(drag ?? pan ?? press) || canPinch);
 }
 
 function bindPointerGestures(options: BindCanvasGesturesOptions, signal: AbortSignal) {
 	const { canvas, dispatch, gestures, height, width } = options;
-	const { pan, zoom } = gestures;
+	const { pan, press, zoom } = gestures;
 	const pointers = new Map<number, Point>();
 
 	function startPointer(event: PointerEvent) {
@@ -68,7 +68,16 @@ function bindPointerGestures(options: BindCanvasGesturesOptions, signal: AbortSi
 		}
 
 		canvas.setPointerCapture(event.pointerId);
-		pointers.set(event.pointerId, getCanvasPosition(options, event));
+		const position = getCanvasPosition(options, event);
+		pointers.set(event.pointerId, position);
+
+		if (press && pointers.size === 1 && event.button === 0 && !(event.shiftKey && pan)) {
+			dispatch(() => press({
+				...position,
+				height,
+				width
+			}));
+		}
 	}
 
 	function movePointer(event: PointerEvent) {
@@ -186,7 +195,7 @@ function handleKeyDown({ dispatch, gestures, height, width }: BindCanvasGestures
 		return;
 	}
 
-	const { reset, zoom } = gestures;
+	const { press, reset, zoom } = gestures;
 	const move = getMoveHandler(gestures, event.shiftKey);
 	const { dx, dy } = getArrowDelta(event.key, Math.min(width, height) / 32);
 	const center = {
@@ -202,6 +211,8 @@ function handleKeyDown({ dispatch, gestures, height, width }: BindCanvasGestures
 			dx,
 			dy
 		}));
+	} else if (press && (event.key === "Enter" || event.key === " ")) {
+		dispatch(() => press(center));
 	} else if (zoom && [ "-", "+", "=" ].includes(event.key)) {
 		dispatch(() => zoom({
 			...center,

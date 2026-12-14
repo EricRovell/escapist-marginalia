@@ -26,19 +26,19 @@ export type SetupRenderer = ((args: RenderArguments) => VoidFunction) | Renderer
 /**
  * Position and dimensions in the same logical pixels as draw().
 */
-interface GesturePosition {
+export interface CanvasPosition {
 	height: number;
 	width: number;
 	x: number;
 	y: number;
 }
 
-export interface CanvasDrag extends GesturePosition {
+export interface CanvasDrag extends CanvasPosition {
 	dx: number;
 	dy: number;
 }
 
-export interface CanvasZoom extends GesturePosition {
+export interface CanvasZoom extends CanvasPosition {
 	/**
 	 * Multiply the current zoom by this value. Values above one zoom in.
 	*/
@@ -54,6 +54,10 @@ export interface CanvasGestures {
 	 * Right or Shift drag and Shift + arrows. Also handles primary input without drag.
 	*/
 	pan?: (movement: CanvasDrag) => void;
+	/**
+	 * First contact from a primary pointer, or Enter/Space at the center.
+	*/
+	press?: (position: CanvasPosition) => void;
 	/**
 	 * Home key.
 	*/
