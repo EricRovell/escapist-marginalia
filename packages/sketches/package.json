@@ -5,6 +5,7 @@
 		"@ericrovell/vector": "^0.15.0",
 		"chaos-game": "workspace:*",
 		"quadtree": "workspace:*",
+		"simplex-noise": "^4.0.3",
 		"sketch": "workspace:*",
 		"ui": "workspace:*",
 		"utils": "workspace:*"
@@ -32,6 +33,9 @@
 		},
 		"./parallax": {
 			"import": "./src/parallax/index.ts"
+		},
+		"./perlin-paint": {
+			"import": "./src/perlin-paint/index.ts"
 		},
 		"./the-attractor": {
 			"import": "./src/the-attractor/index.ts"
