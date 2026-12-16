@@ -1,0 +1,13 @@
+.preview {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	color: var(--color-text-secondary);
+}
+
+.swatch {
+	border-radius: var(--radius);
+	background:
+		linear-gradient(var(--color), var(--color)),
+		var(--checkerboard);
+}

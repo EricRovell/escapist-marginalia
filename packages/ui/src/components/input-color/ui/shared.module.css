@@ -1,0 +1,24 @@
+.square,
+.control {
+	--checkerboard: conic-gradient(#CCC 25%, #FFF 0 50%, #CCC 0 75%, #FFF 0) 0 0 / 1.2rem 1.2rem;
+}
+
+.square {
+	flex: none;
+	width: 2.4rem;
+	height: 2.4rem;
+	box-shadow: inset 0 0 0 1px rgb(128 128 128 / 50%);
+}
+
+.control {
+	--shadow: 0 0 0 1px rgb(0 0 0 / 20%), 0 1px 5px rgb(0 0 0 / 40%);
+
+	border-radius: var(--radius);
+	touch-action: none;
+	user-select: none;
+
+	&:focus-visible {
+		outline: 2px solid var(--color-info);
+		outline-offset: 4px;
+	}
+}

@@ -1,0 +1,23 @@
+.root {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1ch;
+}
+
+.label {
+	width: fit-content;
+}
+
+.swatch {
+	padding: 0;
+	border: 0;
+	background:
+		linear-gradient(90deg, var(--solid-color) 50%, var(--color) 50%),
+		var(--checkerboard);
+
+	&:hover:enabled {
+		outline: 1px solid var(--color-text-secondary);
+		outline-offset: 2px;
+	}
+}

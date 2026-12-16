@@ -1,0 +1,24 @@
+.area {
+	position: relative;
+	background:
+		linear-gradient(to top, #000, transparent),
+		linear-gradient(to right, #FFF, transparent),
+		var(--hue);
+	cursor: grab;
+
+	&:active {
+		cursor: grabbing;
+	}
+}
+
+.marker {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	width: 2rem;
+	height: 2rem;
+	border: 3px solid #FFF;
+	border-radius: 50%;
+	background: var(--solid-color);
+	box-shadow: var(--shadow);
+	pointer-events: none;
+}

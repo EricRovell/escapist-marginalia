@@ -1,0 +1,75 @@
+.picker {
+	position: fixed;
+	inset: 0;
+	margin: auto;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto minmax(7.5rem, 17rem);
+	gap: 1.6rem;
+	width: min(33rem, 100vw - 2rem);
+	min-width: 0;
+	height: fit-content;
+	max-height: calc(100dvh - 2rem);
+	overflow: auto;
+	overscroll-behavior: contain;
+	background: linear-gradient(var(--color-surface-2), var(--color-surface-2)), var(--color-surface-1);
+	color: var(--color-text);
+	padding: 1.8rem;
+	border: 1px solid var(--color-surface-4);
+	border-radius: 1.2rem;
+	box-shadow: 0 1rem 4rem rgb(0 0 0 / 30%);
+	font-size: 1.4rem;
+
+	&:popover-open {
+		display: grid;
+	}
+
+	&::backdrop {
+		background: rgb(0 0 0 / 20%);
+	}
+
+	@media (height <= 440px) {
+		gap: 1.1rem;
+		padding-block: 1.2rem;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition: opacity 0.15s ease;
+
+		@starting-style {
+			&:popover-open {
+				opacity: 0;
+			}
+		}
+	}
+}
+
+/* The popover trigger is the implicit anchor. Center the picker if neither side fits. */
+@supports (position-try-fallbacks: flip-block) {
+	.picker {
+		position-area: bottom span-left;
+		position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --center-picker;
+		inset: auto;
+		margin: 0.8rem 0;
+	}
+}
+
+@position-try --center-picker {
+	position-area: none;
+	inset: 0;
+	margin: auto;
+}
+
+.picker-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.8rem;
+	font-size: 1.6rem;
+	font-weight: 550;
+}
+
+.picker-footer {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.8rem;
+}

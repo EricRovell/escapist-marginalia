@@ -1,1 +1,1 @@
-export { InputColor } from "./input-color";
+export { InputColor } from "./ui";

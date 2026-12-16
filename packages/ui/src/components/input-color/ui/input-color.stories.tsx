@@ -2,11 +2,11 @@ import { useArgs } from "storybook/preview-api";
 
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { InputColor } from "./input-color";
+import { InputColor } from "./input-color/input-color";
 
-import type { InputColorProps } from "./input-color";
+import type { InputColorProps } from "../types";
 
-import styles from "../../stories.module.css";
+import styles from "../../../stories.module.css";
 
 const meta = {
 	args: {
@@ -25,20 +25,17 @@ const meta = {
 		}
 	},
 	component: InputColor,
-	parameters: { docs: { description: { component: "Open the swatch to edit hue, saturation, lightness, and opacity in a native popover. Select commits the color; Cancel discards edits. Uses the browser Popover and CSS anchor positioning APIs." } } },
+	parameters: { docs: { description: { component: "Open the swatch and drag in the color area or use the arrow keys. Hold Shift for larger steps. Adjust hue and opacity with the strips below. The preview compares the original color on the left with your edits on the right. Choose Select or press Enter to apply. Choose Cancel or press Escape to discard edits." } } },
 	render: (args, { globals }) => {
 		const [ , updateArgs ] = useArgs<InputColorProps>();
 
 		return (
-			<div class={`${styles.field} ${styles.stack}`}>
+			<div class={styles.field}>
 				<InputColor
 					{...args}
 					lang={globals.lang === "ru" ? "ru" : "en"}
 					onChange={color => updateArgs({ value: color.valueAsString })}
 				/>
-				<output aria-label="Selected color" class={styles.caption}>
-					{typeof args.value === "string" ? args.value : JSON.stringify(args.value)}
-				</output>
 			</div>
 		);
 	},
