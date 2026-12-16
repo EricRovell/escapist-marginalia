@@ -1,1 +1,1 @@
-export { createCharacterPicker } from "./digital-rain-characters";
+export { Rain } from "./rain";

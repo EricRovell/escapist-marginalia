@@ -1,1 +1,1 @@
-export { advanceParticle, makeAttractor, makeParticle } from "./attractor";
+export { AttractorField } from "./attractor-field";

@@ -29,6 +29,8 @@ src/{name}/
 	index.ts
 ```
 
+Keep simulation state and rules in `lib/` so they can be tested without Solid, Canvas or the player. For example, [Rain](./src/digital-rain/lib/rain.ts) owns the drops and advances them one tick at a time. [Digital Rain](./src/digital-rain/renderer/digital-rain.ts) creates one instance per sketch, initializes it with the measured dimensions in `setup`, and passes it to [drawRain](./src/digital-rain/renderer/draw-rain.ts) for painting.
+
 The renderer is a TypeScript factory with no Solid imports. It receives plain parameters and may use a small playback interface. Declare callbacks as named functions inside the factory and return them by shorthand, as in `return { configure, draw, setup, update }`. Advance the simulation in `update` and paint in `draw` so gestures and form edits work while paused. Let the renderer decide whether a change applies on the next tick, repaints, or restarts. See the [player API](../sketch/README.md#configurable-sketches).
 
 Each layer directory exposes named exports through `index.ts`. Import other layers through these entry points and sibling files directly. The sketch's public `index.ts` exports the component and its props by name. Keep stories out of the public API.

@@ -20,23 +20,32 @@ export interface BoidOptions {
 	y: number;
 }
 
+export interface BoidSimulationOptions extends BehaviorCoef {
+	bound: boolean;
+	capacity: number;
+	count: number;
+	forceLimit: number;
+	scale: number;
+	speedLimit: number;
+	useQuadtree: boolean;
+}
+
+export interface FlockOptions extends BehaviorCoef {
+	boids: number;
+	bound: boolean;
+	capacity: number;
+	qtree: boolean;
+	scale: number;
+}
+
 export interface FlockingProps {
 	lang?: keyof typeof translations;
 }
 
 export type FormProps = FlockingProps & SketchFormProps<Model>;
 
-export interface Model {
-	align: number;
-	boids: number;
-	bound: boolean;
-	capacity: number;
-	cohesion: number;
+export interface Model extends FlockOptions {
 	color: ColorStringHSL;
-	perception: number;
-	qtree: boolean;
-	scale: number;
-	separate: number;
 	show_perception: boolean;
 	show_qtree: boolean;
 }

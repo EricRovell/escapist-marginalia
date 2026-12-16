@@ -1,21 +1,14 @@
 import type { ConfigurableSketch, ConfigureAction, RenderArguments, UpdateArguments } from "sketch";
 
-import { Boid, createBoidTree, queryBoids } from "../lib";
+import { BoidSimulation } from "../lib";
 import { drawBoid } from "./draw-boid";
 
-import type { BehaviorCoef } from "../types";
+import type { BoidSimulationOptions } from "../types";
 
-export interface BoidParams extends BehaviorCoef {
-	bound: boolean;
-	capacity: number;
-	count: number;
-	forceLimit: number;
-	scale: number;
+export interface BoidParams extends BoidSimulationOptions {
 	seed: number;
 	showPerception: boolean;
 	showTree: boolean;
-	speedLimit: number;
-	useQuadtree: boolean;
 }
 
 interface PlaygroundOptions {
@@ -23,51 +16,16 @@ interface PlaygroundOptions {
 	report: (stats: { neighbors: number; x: number; y: number }) => void;
 }
 
-const TICK = 1000 / 60;
-
 export function createBoidPlayground(model: BoidParams, { createRandom, report }: PlaygroundOptions): ConfigurableSketch<BoidParams> {
 	const { count, seed } = model;
-	const boids: Boid[] = [];
-	let accumulator = 0;
+	const simulation = new BoidSimulation(model);
 
 	function setup({ height, width }: RenderArguments) {
-		const random = createRandom(seed);
-		boids.length = 0;
-		accumulator = 0;
-
-		for (let index = 0; index < count; index++) {
-			const boid = new Boid({
-				forceLimit: model.forceLimit,
-				scale: model.scale,
-				separation: 1500,
-				speedLimit: model.speedLimit,
-				x: index === 0 ? width / 2 : width * (0.15 + random() * 0.7),
-				y: index === 0 ? height / 2 : height * (0.15 + random() * 0.7)
-			});
-			const heading = index === 0 ? 0 : random() * Math.PI * 2;
-			boid.speed.set(Math.cos(heading) * model.speedLimit, Math.sin(heading) * model.speedLimit);
-			boids.push(boid);
-		}
+		simulation.initialize(width, height, createRandom(seed));
 	}
 
-	function update({ deltaTime, height, width }: UpdateArguments) {
-		accumulator += deltaTime;
-
-		while (accumulator + 0.00001 >= TICK) {
-			const tree = model.useQuadtree ? createBoidTree(boids, model.capacity, width, height) : undefined;
-
-			for (const boid of boids) {
-				const nearby = tree ? queryBoids(tree, boid, model.perception) : boids;
-				boid.applyBehaviors(nearby, model);
-			}
-
-			for (const boid of boids) {
-				boid.move();
-				boid.handleBorders(width, height, model.bound);
-			}
-
-			accumulator -= TICK;
-		}
+	function update({ deltaTime }: UpdateArguments) {
+		simulation.step(deltaTime);
 	}
 
 	function draw({ context, height, width }: RenderArguments) {
@@ -77,14 +35,14 @@ export function createBoidPlayground(model: BoidParams, { createRandom, report }
 		if (model.useQuadtree && model.showTree) {
 			context.save();
 			context.globalAlpha = 0.4;
-			createBoidTree(boids, model.capacity, width, height).render(context);
+			simulation.buildTree().render(context);
 			context.restore();
 		}
 
-		const first = boids[0];
-		const nearby = boids.filter(boid => boid !== first && first.position.distance(boid.position) < model.perception);
+		const [ first ] = simulation.boids;
+		const nearby = simulation.neighborsOf(first);
 
-		for (const [ index, boid ] of boids.entries()) {
+		for (const [ index, boid ] of simulation.boids.entries()) {
 			drawBoid(context, boid, model.showPerception && index === 0 ? model.perception : 0);
 		}
 
@@ -110,11 +68,7 @@ export function createBoidPlayground(model: BoidParams, { createRandom, report }
 			return "restart";
 		}
 
-		for (const boid of boids) {
-			boid.forceLimit = model.forceLimit;
-			boid.scale = model.scale;
-			boid.speedLimit = model.speedLimit;
-		}
+		simulation.refresh();
 
 		return "repaint";
 	}

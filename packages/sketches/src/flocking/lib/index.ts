@@ -1,2 +1,3 @@
 export { Boid } from "./boid";
-export { createBoidTree, queryBoids } from "./boid-tree";
+export { BoidSimulation } from "./boid-simulation";
+export { Flock } from "./flock";

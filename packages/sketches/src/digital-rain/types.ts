@@ -11,8 +11,11 @@ export interface DigitalRainProps {
 
 export type FormProps = DigitalRainProps & SketchFormProps<Model>;
 
-export interface Model {
+export interface Model extends RainOptions {
 	background: ColorStringHSL;
+}
+
+export interface RainOptions {
 	chars: CharType[];
 	color: ColorStringHSL;
 	depth: number;
