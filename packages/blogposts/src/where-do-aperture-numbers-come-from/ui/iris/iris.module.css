@@ -1,0 +1,31 @@
+.iris {
+	display: block;
+	width: min(100%, 32rem);
+	aspect-ratio: 1;
+}
+
+.rim {
+	fill: #0F1E34;
+	stroke: #2A4867;
+	stroke-width: 0.5;
+}
+
+.blade {
+	fill: #193357;
+	stroke: #73BDE4;
+	stroke-width: 0.16;
+}
+
+.pin {
+	fill: #9ED9F8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.animated .leaf {
+		transition: transform 0.35s ease-in-out;
+	}
+
+	.animated .opening {
+		transition: r 0.35s ease-in-out;
+	}
+}

@@ -1,4 +1,4 @@
-import { isNullable } from "./validators";
+import { isNullable } from "utils/validators";
 
 /**
  * Prevents the page scroll depending on condition.

@@ -1,0 +1,34 @@
+{
+	"author": "Eric Rovell",
+	"description": "Localized MDX articles and their SolidJS widgets",
+	"dependencies": {
+		"katex": "^0.16.47",
+		"ui": "workspace:*",
+		"utils": "workspace:*"
+	},
+	"devDependencies": {
+		"@solidjs/web": "catalog:default",
+		"solid-js": "catalog:default",
+		"storybook-solidjs-vite": "catalog:storybook",
+		"typescript": "catalog:typescript",
+		"vite-plugin-solid": "catalog:storybook"
+	},
+	"exports": {
+		".": {
+			"import": "./src/index.ts"
+		},
+		"./where-do-aperture-numbers-come-from": {
+			"import": "./src/where-do-aperture-numbers-come-from/index.ts"
+		}
+	},
+	"name": "blogposts",
+	"peerDependencies": {
+		"@solidjs/web": "^2.0.3",
+		"solid-js": "^2.0.3"
+	},
+	"private": true,
+	"scripts": {
+		"lint:types": "tsc --noEmit"
+	},
+	"type": "module"
+}

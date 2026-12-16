@@ -1,0 +1,21 @@
+.controls {
+	width: var(--widget-controls-width);
+}
+
+.navigation {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.6em;
+	margin-block-end: 1em;
+	min-width: 0;
+
+	& button {
+		--button-padding: 0.6em;
+
+		text-wrap: balance;
+	}
+}
+
+.fraction::before {
+	content: "1 / ";
+}

@@ -12,6 +12,9 @@ workspaces:
       - "*.ts"
       - "*.js"
       - "tooling/**/*.js"
+  packages/blogposts:
+    entry:
+      - "src/*/index.*.mdx"
   packages/escapist-marginalia:
     project:
       - "src/**/*.{astro,mdx,ts,tsx}"

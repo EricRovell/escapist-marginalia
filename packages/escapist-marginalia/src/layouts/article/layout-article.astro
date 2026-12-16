@@ -7,17 +7,19 @@ import stylesArticle from "~/styles/article.module.css";
 import styles from "./layout-article.module.css";
 import { ArticleHeader } from "~/components";
 
-type Props = CollectionEntry<"pages">;
+type Props = CollectionEntry<"pages"> | CollectionEntry<"writing">;
 
 const { data } = Astro.props;
 const { title, description, date_created } = data;
+const image = "cover_src" in data ? data.cover_src : undefined;
 ---
 
-<LayoutBase title={title} description={description}>
+<LayoutBase title={title} description={description} image={image?.src}>
 	<main class={styles.main} data-full-bleed>
 		<ArticleHeader
 			title={title}
 			description={description}
+			image={image}
 			date={date_created}
 		/>
 		<article class={stylesArticle.article} data-full-bleed>

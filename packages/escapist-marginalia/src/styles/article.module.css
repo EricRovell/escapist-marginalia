@@ -8,7 +8,8 @@
 
 	& > h2 {
 		margin-block: 3.2rem 1.6rem;
-		font-size: 3.2rem;
+		font-size: clamp(2.4rem, 8vw, 3.2rem);
+		overflow-wrap: anywhere;
 
 		&:has(+ h3) {
 			margin-block-end: 0;
@@ -81,7 +82,10 @@
 		}
 	}
 
-	/* TODO: interactive blocks island issue */
+	& :global(.katex-display) {
+		font-size: min(1em, 4.25vw);
+		overflow-x: auto;
+	}
 
 	& > :where(astro-island, astro-slot) > *:first-child {
 		grid-column: 1 / -1;

@@ -1,0 +1,32 @@
+.widget {
+	--widget-controls-width: min(100%, 42rem);
+	--widget-surface: color-mix(in srgb, var(--color-surface-3) 50%, var(--color-surface-1));
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+	gap: 1.25em;
+	width: min(100%, 75ch);
+	margin: 1.5em auto;
+	padding: 1.5em min(4%, 2em);
+	border-radius: var(--radius);
+	color: var(--color-text);
+	background: var(--widget-surface);
+
+	& h3 {
+		font-size: 1.25em;
+		line-height: 1.4;
+		text-align: center;
+		text-wrap: balance;
+	}
+
+	& legend {
+		margin-inline: auto;
+		margin-block-end: 0.6em;
+	}
+}
+
+.widget.wide {
+	grid-column: 1 / -1;
+	width: min(100%, 116rem);
+}

@@ -1,0 +1,7 @@
+.controls {
+	width: var(--widget-controls-width);
+}
+
+.degrees::after {
+	content: "°";
+}

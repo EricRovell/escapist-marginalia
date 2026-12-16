@@ -11,7 +11,7 @@ interface Props {
 const { title, description } = Astro.props;
 ---
 
-<LayoutBase>
+<LayoutBase title={title} description={description}>
 	<Fragment slot="header">
 		<h1 class={styles.title}>{title}</h1>
 		<p class={styles.description}>{description}</p>

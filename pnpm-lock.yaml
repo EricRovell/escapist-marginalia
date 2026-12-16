@@ -124,6 +124,34 @@ importers:
         specifier: catalog:testing
         version: 5.0.5(@types/node@22.20.5)(@vitest/coverage-v8@5.0.5)(happy-dom@14.11.0)(jsdom@30.0.1)(vite@8.3.4(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
+  packages/blogposts:
+    dependencies:
+      katex:
+        specifier: ^0.16.47
+        version: 0.16.47
+      ui:
+        specifier: workspace:*
+        version: link:../ui
+      utils:
+        specifier: workspace:*
+        version: link:../utils
+    devDependencies:
+      '@solidjs/web':
+        specifier: catalog:default
+        version: 2.0.3(solid-js@2.0.3)
+      solid-js:
+        specifier: catalog:default
+        version: 2.0.3
+      storybook-solidjs-vite:
+        specifier: catalog:storybook
+        version: 10.7.4(@solidjs/vite-plugin@3.0.1(@babel/core@7.24.3)(@solidjs/web@2.0.3(solid-js@2.0.3))(@testing-library/jest-dom@7.0.0(@testing-library/dom@10.4.2))(solid-js@2.0.3)(vite@8.4.2(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@solidjs/web@2.0.3(solid-js@2.0.3))(@typescript/typescript6@6.0.2)(solid-js@2.0.3)(storybook@10.6.2(@types/react@19.3.0)(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      typescript:
+        specifier: catalog:typescript
+        version: '@typescript/typescript6@6.0.2'
+      vite-plugin-solid:
+        specifier: catalog:storybook
+        version: '@solidjs/vite-plugin@3.0.1(@babel/core@7.24.3)(@solidjs/web@2.0.3(solid-js@2.0.3))(@testing-library/jest-dom@7.0.0(@testing-library/dom@10.4.2))(solid-js@2.0.3)(vite@8.4.2(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))'
+
   packages/chaos-game:
     dependencies:
       utils:
@@ -169,6 +197,9 @@ importers:
       astro:
         specifier: ^7.5.1
         version: 7.5.1(@astrojs/markdown-remark@7.4.0)(@types/node@22.20.5)(@typescript-eslint/types@8.74.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      blogposts:
+        specifier: workspace:*
+        version: link:../blogposts
       sketches:
         specifier: workspace:*
         version: link:../sketches

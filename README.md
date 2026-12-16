@@ -10,7 +10,7 @@ Run `pnpm lint` for ESLint, TypeScript, Astro, Stylelint, ls-lint, Markdownlint 
 
 ## Component playground
 
-Run `pnpm storybook` to explore the workspace components and sketches. Use `pnpm storybook:build` for a static build. The [Storybook package](./packages/storybook) contains the configuration and shared story helpers.
+Run `pnpm storybook` to explore the workspace components, sketches and [blog post widgets](./packages/blogposts). Use `pnpm storybook:build` for a static build. The [Storybook package](./packages/storybook) contains the configuration and shared story helpers.
 
 ## License
 

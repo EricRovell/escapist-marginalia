@@ -1,8 +1,26 @@
 ---
-import { LayoutWorkInProgress } from '~/layouts';
+import { getCollection } from 'astro:content';
+import { Card } from '~/components';
+import { ROUTES } from '~/consts';
+import { LayoutBaseTitle } from '~/layouts';
+import { t } from './translations';
+
+const posts = await getCollection("writing");
+posts.sort((a, b) => b.data.date_created.valueOf() - a.data.date_created.valueOf());
 ---
 
-<LayoutWorkInProgress
-	title="Writing"
-	description="List of published articles, notes, and problem solving"
-/>
+<LayoutBaseTitle title={t.TITLE} description={t.DESCRIPTION}>
+	<div data-auto-grid>
+		{posts.map(({ id, data }) => (
+			<Card
+				cover_alt={data.cover_alt}
+				cover_src={data.cover_src.src}
+				cover_size={data.cover_src.width}
+				date_created={data.date_created}
+				description={data.description}
+				href={ROUTES.WRITING_ITEM(id)}
+				title={data.title}
+			/>
+		))}
+	</div>
+</LayoutBaseTitle>

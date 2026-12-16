@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { BLOGPOSTS_DIR } from "blogposts";
 
 import { LANG } from "./consts";
 
@@ -28,17 +29,17 @@ const pages = defineCollection({
 	})
 });
 
-/* const writing = defineCollection({
+const writing = defineCollection({
 	loader: glob({
-		pattern,
-		base: "./src/content/writing"
+		base: BLOGPOSTS_DIR,
+		pattern
 	}),
 	schema: ({ image }) => z.object({
 		cover_alt: z.string(),
 		cover_src: image(),
 		...PAGE_SCHEMA
 	})
-}); */
+});
 
 const projects = defineCollection({
 	loader: glob({
@@ -83,5 +84,6 @@ export const collections = {
 	pages,
 	projects,
 	sketch,
-	sketches
+	sketches,
+	writing
 };
