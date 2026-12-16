@@ -1,0 +1,66 @@
+.keyboard {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75em;
+	width: min(100%, 32em);
+}
+
+.answer {
+	width: 100%;
+	min-width: 0;
+	padding: 0.45em;
+	border: 2px solid var(--color-neutral-700);
+	border-radius: var(--radius);
+	background: var(--color-surface-1);
+	color: inherit;
+	font: inherit;
+	font-size: 1.25em;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.1em;
+	text-align: center;
+
+	&:focus-visible {
+		border-color: var(--color-accent);
+		outline: none;
+	}
+}
+
+.status {
+	display: grid;
+	place-items: center;
+	min-height: 2lh;
+	font-size: 0.9em;
+	text-align: center;
+	text-wrap: balance;
+	color: var(--color-text-secondary);
+}
+
+.correct {
+	color: color-mix(in srgb, var(--color-success), var(--color-text) 45%);
+}
+
+.incorrect {
+	color: color-mix(in srgb, var(--color-danger), var(--color-text) 50%);
+}
+
+.digits,
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5em;
+}
+
+.digits {
+	--button-padding: 0;
+
+	& button {
+		width: 2.5em;
+		aspect-ratio: 1;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+.actions {
+	--button-padding: 0.5em 0.9em;
+}

@@ -1,0 +1,17 @@
+.terms {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: baseline;
+	gap: 0.4em;
+	font-variant-numeric: tabular-nums;
+
+	& b {
+		color: var(--color-text-info);
+	}
+
+	& .zero,
+	& .zero b {
+		color: var(--color-text-secondary);
+	}
+}

@@ -1,9 +1,9 @@
 import { createMemo } from "solid-js";
 
+import { Widget } from "../../shared";
 import { translations } from "../consts";
 import { stopRange } from "../lib";
 import { FNumbers } from "./f-numbers/f-numbers";
-import { Widget } from "./widget/widget";
 
 import type { FNumbersScaleProps } from "../types";
 

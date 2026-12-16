@@ -1,0 +1,17 @@
+.setup {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: end;
+	gap: 1em;
+	width: var(--widget-controls-width);
+
+	& > :is(h4, span, button) {
+		grid-column: 1 / -1;
+		text-align: center;
+	}
+
+	& > h4 {
+		font-size: 1em;
+		color: var(--color-text-secondary);
+	}
+}

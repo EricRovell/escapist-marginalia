@@ -1,0 +1,16 @@
+.controls {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(7em, 2fr);
+	align-items: end;
+	gap: 1em;
+	width: var(--widget-controls-width);
+
+	& > :nth-child(3) {
+		grid-column: 1 / -1;
+	}
+}
+
+.error {
+	text-align: center;
+	text-wrap: balance;
+}

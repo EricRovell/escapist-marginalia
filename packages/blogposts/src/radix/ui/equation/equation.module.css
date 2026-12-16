@@ -1,0 +1,18 @@
+.equation {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: baseline;
+	gap: 0.3em 0.65em;
+	font-variant-numeric: tabular-nums;
+	font-size: 1.5em;
+	line-height: 1.35;
+	text-align: center;
+	overflow-wrap: anywhere;
+
+	& sub {
+		padding-inline-start: 0.1em;
+		font-size: 0.65em;
+		color: var(--color-text-info);
+	}
+}

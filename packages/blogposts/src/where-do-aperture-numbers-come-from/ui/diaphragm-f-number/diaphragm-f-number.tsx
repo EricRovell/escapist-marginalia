@@ -1,9 +1,9 @@
 import { createSignal, createUniqueId, For } from "solid-js";
 
+import { Widget } from "../../../shared";
 import { APERTURES, translations } from "../../consts";
 import { bladeAngle } from "../../lib";
 import { Iris } from "../iris/iris";
-import { Widget } from "../widget/widget";
 
 import type { WidgetProps } from "../../types";
 

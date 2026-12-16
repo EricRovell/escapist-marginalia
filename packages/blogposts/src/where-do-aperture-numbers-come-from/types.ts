@@ -1,8 +1,6 @@
-import type { translations } from "./consts";
+import type { WidgetProps } from "../shared";
 
-export interface WidgetProps {
-	lang?: keyof typeof translations;
-}
+export type { WidgetProps };
 
 export interface FNumbersScaleProps extends WidgetProps {
 	fstopFrom?: number;

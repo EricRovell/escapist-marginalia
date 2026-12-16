@@ -1,0 +1,51 @@
+.scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	scrollbar-color: var(--color-accent) var(--color-surface-3);
+
+	& table {
+		border-collapse: collapse;
+		text-align: center;
+	}
+
+	& th,
+	& td {
+		min-width: 2.5em;
+		padding: 0.25em 0.5em;
+		border: 1px solid var(--color-neutral-700);
+	}
+
+	& th {
+		font-weight: 400;
+	}
+
+	& td {
+		background: var(--color-surface-2);
+		color: var(--color-text-info);
+		font-weight: 600;
+	}
+}
+
+.stages {
+	width: min(100%, 32em);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	font-variant-numeric: tabular-nums;
+
+	& li {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(13em, 100%), 1fr));
+		gap: 0.2em 1em;
+		text-align: center;
+		padding-block: 0.35em;
+	}
+
+	& li + li {
+		border-top: 1px solid var(--color-neutral-700);
+	}
+
+	& b {
+		color: var(--color-text-info);
+	}
+}

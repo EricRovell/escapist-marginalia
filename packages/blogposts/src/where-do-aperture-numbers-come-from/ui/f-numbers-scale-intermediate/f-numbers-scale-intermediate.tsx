@@ -2,10 +2,10 @@ import { createMemo, createSignal } from "solid-js";
 import { Button, InputRange } from "ui";
 import { clamp } from "utils/math";
 
+import { Widget } from "../../../shared";
 import { MAX_STOP, translations } from "../../consts";
 import { stopRange } from "../../lib";
 import { FNumbers } from "../f-numbers/f-numbers";
-import { Widget } from "../widget/widget";
 
 import type { FNumbersScaleIntermediateProps } from "../../types";
 

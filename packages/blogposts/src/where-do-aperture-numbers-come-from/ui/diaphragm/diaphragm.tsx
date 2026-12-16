@@ -1,9 +1,9 @@
 import { createSignal } from "solid-js";
 import { InputRange } from "ui";
 
+import { Widget } from "../../../shared";
 import { CLOSED_ANGLE, OPEN_ANGLE, translations } from "../../consts";
 import { Iris } from "../iris/iris";
-import { Widget } from "../widget/widget";
 
 import type { WidgetProps } from "../../types";
 

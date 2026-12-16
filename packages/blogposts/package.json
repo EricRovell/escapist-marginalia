@@ -2,6 +2,7 @@
 	"author": "Eric Rovell",
 	"description": "Localized MDX articles and their SolidJS widgets",
 	"dependencies": {
+		"@ericrovell/radix": "^1.1.0",
 		"katex": "^0.16.47",
 		"ui": "workspace:*",
 		"utils": "workspace:*"
@@ -16,6 +17,9 @@
 	"exports": {
 		".": {
 			"import": "./src/index.ts"
+		},
+		"./radix": {
+			"import": "./src/radix/index.ts"
 		},
 		"./where-do-aperture-numbers-come-from": {
 			"import": "./src/where-do-aperture-numbers-come-from/index.ts"

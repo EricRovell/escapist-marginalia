@@ -1,13 +1,8 @@
 import * as Widgets from "blogposts/where-do-aperture-numbers-come-from";
 
-import type { Component } from "solid-js";
-import type { Meta, StoryContext, StoryObj } from "storybook-solidjs-vite";
+import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-function renderWidget<Props extends Widgets.WidgetProps>(Widget: Component<Props>) {
-	return (args: Props, { globals }: Pick<StoryContext, "globals">) => (
-		<Widget {...args} lang={globals.lang === "ru" ? "ru" : "en"} />
-	);
-}
+import { renderWidget } from "../../shared/render-widget";
 
 const meta = {
 	component: Widgets.Diaphragm,

@@ -1,0 +1,14 @@
+.roman {
+	max-width: 100%;
+	font-family: Georgia, serif;
+	font-size: 2em;
+	line-height: 1.25;
+	letter-spacing: 0.05em;
+	color: var(--color-text-info);
+	overflow-wrap: anywhere;
+	text-align: center;
+}
+
+.input {
+	width: min(100%, 16rem);
+}
