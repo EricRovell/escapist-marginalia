@@ -37,6 +37,9 @@
 		"./perlin-paint": {
 			"import": "./src/perlin-paint/index.ts"
 		},
+		"./polar-primes": {
+			"import": "./src/polar-primes/index.ts"
+		},
 		"./the-attractor": {
 			"import": "./src/the-attractor/index.ts"
 		}

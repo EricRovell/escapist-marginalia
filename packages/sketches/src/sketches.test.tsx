@@ -11,6 +11,7 @@ import boid from "./flocking/ui/boid.stories";
 import { GeometricHive } from "./geometric-hive";
 import { Parallax } from "./parallax";
 import { PerlinPaint } from "./perlin-paint";
+import { PolarPrimes } from "./polar-primes";
 import { TheAttractor } from "./the-attractor";
 
 let dispose: undefined | VoidFunction;
@@ -55,7 +56,7 @@ function mount(Example: Component) {
 		clip: vi.fn(),
 		closePath: vi.fn(),
 		fill: vi.fn(),
-		fillRect: vi.fn(),
+		fillRect: vi.fn<CanvasRenderingContext2D["fillRect"]>(),
 		fillText: vi.fn(),
 		lineTo: vi.fn(),
 		moveTo: vi.fn(),
@@ -113,6 +114,66 @@ test("reprojects the paused stack on an edit without recreating the canvas", () 
 	expect(context.fill).toHaveBeenCalledTimes(3 * (1 + 5));
 	expect(context.setTransform).toHaveBeenCalledOnce();
 	expect(context.canvas).toBe(canvas);
+});
+
+test("pans and zooms the paused prime plot around the pointer and resets it with Home", () => {
+	const { canvas, fillRect } = mount(PolarPrimes);
+	expect(fillRect).toHaveBeenCalledTimes(5001);
+	const [ x, y, side ] = fillRect.mock.calls[1];
+	fillRect.mockClear();
+
+	if (!canvas) {
+		throw new Error("Missing prime plot");
+	}
+
+	canvas.setPointerCapture = () => undefined;
+	canvas.dispatchEvent(new PointerEvent("pointerdown", {
+		clientX: 100,
+		clientY: 100
+	}));
+	canvas.dispatchEvent(new PointerEvent("pointermove", {
+		clientX: 120,
+		clientY: 90
+	}));
+	canvas.dispatchEvent(new PointerEvent("pointerup"));
+	canvas.dispatchEvent(new WheelEvent("wheel", {
+		clientX: 250,
+		clientY: 160,
+		deltaY: -1000 * Math.log(2)
+	}));
+	frame();
+
+	const [ left, top ] = fillRect.mock.calls[1];
+	expect(left + side / 2).toBeCloseTo(250 + (x + side / 2 + 20 - 250) * 2);
+	expect(top + side / 2).toBeCloseTo(160 + (y + side / 2 - 10 - 160) * 2);
+
+	change("Number of primes", "1000", "input");
+	fillRect.mockClear();
+	change("Number of primes", "5000", "input");
+	expect(fillRect.mock.calls[1]).toStrictEqual([ left, top, side, side ]);
+
+	fillRect.mockClear();
+	canvas.dispatchEvent(new KeyboardEvent("keydown", { key: "Home" }));
+	frame();
+	expect(fillRect.mock.calls[1]).toStrictEqual([ x, y, side, side ]);
+	expect(canvas.hasAttribute("data-paused")).toBe(true);
+});
+
+test("repaints a changed prime count and finishes a replay without drawing points twice", async () => {
+	const { canvas, fillRect } = mount(PolarPrimes);
+	fillRect.mockClear();
+	change("Number of primes", "1000", "input");
+	expect(fillRect).toHaveBeenCalledTimes(1001);
+	fillRect.mockClear();
+	click("Step one frame");
+	expect(fillRect.mock.calls.length).toBeGreaterThan(1);
+	expect(fillRect.mock.calls.length).toBeLessThan(1001);
+	click("Play");
+	await vi.advanceTimersByTimeAsync(6100);
+	expect(fillRect).toHaveBeenCalledTimes(1001);
+	expect(canvas?.hasAttribute("data-paused")).toBe(true);
+	click("Reset");
+	expect(document.querySelector<HTMLInputElement>("input[aria-label='Number of primes']")?.value).toBe("5000");
 });
 
 test("keeps a paused paint stroke on edits and clears it on reset", () => {
