@@ -32,7 +32,6 @@ export const ignores = {
 	name: "eslint/ignores",
 	ignores: [
 		"**/coverage/**",
-		"**/.vercel/**",
 		"**/dist/**",
 		"**/dist-ru/**",
 		"**/.astro/**",

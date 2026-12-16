@@ -16,7 +16,6 @@
 		"dev": "pnpm --filter escapist-marginalia run dev",
 		"knip": "knip --config knip.yaml --dependencies --exports --files --cycles --include nsExports,nsTypes",
 		"test:unit": "vitest run",
-		"test:unit:ci": "vitest run --coverage",
 		"lint": "pnpm lint:code && pnpm lint:types && pnpm lint:styles && pnpm lint:ls && pnpm lint:markdown && pnpm knip",
 		"lint:all": "pnpm lint",
 		"lint:code": "eslint --max-warnings 0",

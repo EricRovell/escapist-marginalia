@@ -1,5 +1,4 @@
 .env
-.vercel
 
 coverage
 storybook-static
