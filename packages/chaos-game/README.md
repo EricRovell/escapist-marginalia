@@ -26,7 +26,7 @@ For repeatable results, pass `random: () => number` in the options. It must retu
 
 Run `pnpm storybook` from the repository root and open **Simulations / Chaos Game**:
 
-The scenarios follow the article linked from the [Chaos Game page](../escapist-marginalia/src/content/sketches/chaos-game/index.en.mdx). Its archived source and interactive examples are in `deprecated/writing/chaos-game/`; the stories preserve their point limits and cyclic offset sets.
+The scenarios follow [The Chaos Game](../blogposts/src/chaos-game/index.en.mdx) and preserve its point limits and cyclic offset sets. Explore the [article widgets](../blogposts/src/chaos-game/ui/widgets.stories.tsx) under **blogposts / chaos-game / widgets**.
 
 - **Step By Step** draws the walking path, one midpoint move at a time.
 - **Sierpinski Triangle** and **Colored Triangle** compare the article's 7,500-point monochrome and vertex-colored results.

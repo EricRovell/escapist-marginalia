@@ -1,0 +1,17 @@
+.rules {
+	display: grid;
+	gap: 0.25em;
+	text-align: center;
+	text-wrap: balance;
+
+	& dd {
+		margin-inline: 0;
+		color: var(--color-text-info);
+		font-variant-numeric: tabular-nums;
+		font-weight: 600;
+	}
+
+	& dd + dt {
+		margin-block-start: 0.5em;
+	}
+}

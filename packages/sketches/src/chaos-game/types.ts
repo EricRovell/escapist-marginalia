@@ -8,6 +8,11 @@ export interface ChaosGameProps {
 	lang?: keyof typeof translations;
 }
 
+export interface ChaosGameCanvasProps {
+	label: string;
+	options?: Partial<Model>;
+}
+
 export type FormProps = ChaosGameProps & SketchFormProps<Model>;
 
 export interface Model {

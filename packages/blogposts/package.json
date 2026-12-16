@@ -3,8 +3,10 @@
 	"description": "Localized MDX articles and their SolidJS widgets",
 	"dependencies": {
 		"@ericrovell/radix": "^1.1.0",
+		"chaos-game": "workspace:*",
 		"katex": "^0.16.47",
 		"quadtree": "workspace:*",
+		"sketches": "workspace:*",
 		"ui": "workspace:*",
 		"utils": "workspace:*"
 	},
@@ -18,6 +20,9 @@
 	"exports": {
 		".": {
 			"import": "./src/index.ts"
+		},
+		"./chaos-game": {
+			"import": "./src/chaos-game/index.ts"
 		},
 		"./crop-factor": {
 			"import": "./src/crop-factor/index.ts"

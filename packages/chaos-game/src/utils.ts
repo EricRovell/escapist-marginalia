@@ -39,6 +39,13 @@ export const getSetIntersection = <T>(sets: Set<T>[]): Set<T> => {
 export function jump(from: Coords, to: Coords, step: number): Coords {
 	const dist = ((to.x - from.x) ** 2 + (to.y - from.y) ** 2) ** 0.5;
 
+	// A fixed-distance jump can land exactly on the next chosen vertex.
+	if (dist === 0) {
+		return {
+			...from
+		};
+	}
+
 	return {
 		x: step * (to.x - from.x) / dist + from.x,
 		y: step * (to.y - from.y) / dist + from.y

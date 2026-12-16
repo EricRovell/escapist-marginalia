@@ -1,7 +1,25 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, test, vi } from "vitest";
 
 import { Chaos } from "./chaos";
 import { createPolygon } from "./polygon";
+
+test("keeps a fixed-distance walk finite when the same vertex is chosen after landing on it", () => {
+	const polygon = createPolygon(4, 180, { angle: -Math.PI / 4 });
+	let choice = 0;
+	const chaos = new Chaos(polygon, {
+		random: () => choice,
+		step: {
+			factor: false,
+			value: 180
+		}
+	});
+
+	expect(chaos.move().position).toStrictEqual(polygon.vertices[0]);
+	expect(chaos.move().position).toStrictEqual(polygon.vertices[0]);
+	choice = 0.25;
+	const next = chaos.move().position;
+	expect(Math.hypot(next.x - 180, next.y)).toBeCloseTo(180);
+});
 
 describe("Chaos random source", () => {
 	afterEach(() => vi.restoreAllMocks());

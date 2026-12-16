@@ -1,0 +1,31 @@
+.figure {
+	--canvas-bg: #0C1322;
+	--canvas-height: auto;
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.6em;
+	width: min(100%, 45rem);
+	margin: 0 auto;
+	text-align: center;
+
+	&:only-child {
+		margin-block: 1.5em;
+	}
+
+	& canvas {
+		aspect-ratio: 1;
+		border-radius: var(--radius);
+		outline: 1px solid rgb(148 180 216 / 25%);
+		outline-offset: -1px;
+	}
+
+	& figcaption {
+		color: var(--color-text-secondary);
+		font-size: 0.9em;
+		font-style: italic;
+		font-variant-numeric: tabular-nums;
+		line-height: 1.4;
+		text-wrap: balance;
+	}
+}

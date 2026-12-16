@@ -1,0 +1,43 @@
+.count strong {
+	color: var(--color-text-info);
+	font-variant-numeric: tabular-nums;
+}
+
+.triangle {
+	width: min(100%, 42rem);
+	fill: var(--color-text-info);
+
+	& polygon {
+		fill: none;
+		stroke: currentcolor;
+		stroke-opacity: 0.6;
+	}
+
+	& text {
+		fill: currentcolor;
+		font-size: 13px;
+		text-anchor: middle;
+		dominant-baseline: middle;
+	}
+}
+
+.path {
+	stroke: var(--color-text-info);
+
+	& polyline {
+		fill: none;
+		stroke-width: 0.5;
+		opacity: 0.25;
+	}
+
+	& circle {
+		fill: var(--color-text);
+	}
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1em;
+}

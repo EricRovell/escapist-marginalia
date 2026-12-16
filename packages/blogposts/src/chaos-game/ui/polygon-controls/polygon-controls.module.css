@@ -1,0 +1,6 @@
+.controls {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1em;
+	width: var(--widget-controls-width);
+}

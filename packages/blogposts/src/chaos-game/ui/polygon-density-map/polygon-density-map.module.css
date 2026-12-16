@@ -1,0 +1,13 @@
+.map {
+	width: min(100%, 46rem);
+	fill: none;
+	stroke: var(--color-text-info);
+	stroke-opacity: 0.65;
+	stroke-width: 1.5;
+
+	& polygon[transform] {
+		fill: var(--color-text-info);
+		fill-opacity: 0.5;
+		stroke: none;
+	}
+}

@@ -6,7 +6,11 @@ import { getRestrictions } from "../lib";
 
 import type { Model } from "../types";
 
-export function createChaosGame(model: Model, { pause }: Pick<SketchPlayback, "pause">): ConfigurableSketch<Model> {
+interface RendererOptions extends Pick<SketchPlayback, "pause"> {
+	centerPolygon?: boolean;
+}
+
+export function createChaosGame(model: Model, { centerPolygon, pause }: RendererOptions): ConfigurableSketch<Model> {
 	const distances = getRestrictions(model.restrictions, model.polygon_sides);
 	let chaos: Chaos;
 	let points: Move[] = [];
@@ -21,6 +25,13 @@ export function createChaosGame(model: Model, { pause }: Pick<SketchPlayback, "p
 			model.polygon_scale * Math.min(height, width),
 			{ angle: model.polygon_origin_theta / 180 * Math.PI }
 		);
+
+		// Odd-sided polygons need an offset to center their bounds on the canvas.
+		if (centerPolygon) {
+			const xs = polygon.vertices.map(vertex => vertex.x);
+			const ys = polygon.vertices.map(vertex => vertex.y);
+			context.translate(-(Math.min(...xs) + Math.max(...xs)) / 2, -(Math.min(...ys) + Math.max(...ys)) / 2);
+		}
 
 		chaos = new Chaos(polygon, {
 			distances,

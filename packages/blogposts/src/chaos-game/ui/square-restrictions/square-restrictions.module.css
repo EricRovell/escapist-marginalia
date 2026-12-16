@@ -1,0 +1,14 @@
+.examples {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: start;
+	gap: 1em;
+	width: 100%;
+}
+
+@media (width <= 40em) {
+	.examples {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 32rem;
+	}
+}
