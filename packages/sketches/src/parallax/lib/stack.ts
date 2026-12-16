@@ -38,11 +38,11 @@ export class Stack {
 
 	constructor(model: Model) {
 		this.model = model;
+		this.refresh();
 	}
 
-	step(deltaTime: number) {
-		const { dots, layers, speed } = this.model;
-		const distance = speed * FPS * deltaTime / 1000 / this.limit;
+	refresh() {
+		const { dots, layers } = this.model;
 		this.layers.length = layers;
 
 		for (let i = 0; i < layers; i++) {
@@ -50,7 +50,16 @@ export class Stack {
 			layer.length = dots;
 
 			for (let j = 0; j < dots; j++) {
-				const dot = layer[j] ??= new Dot();
+				layer[j] ??= new Dot();
+			}
+		}
+	}
+
+	step(deltaTime: number) {
+		const distance = this.model.speed * FPS * deltaTime / 1000 / this.limit;
+
+		for (const layer of this.layers) {
+			for (const dot of layer) {
 				dot.step(distance);
 			}
 		}

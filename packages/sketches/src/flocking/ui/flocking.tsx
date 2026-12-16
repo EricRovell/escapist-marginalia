@@ -1,20 +1,26 @@
-import { createRenderSignal, Sketch, SketchProvider } from "sketch";
+import { createSketchPlayer, Sketch } from "sketch";
 
-import { ModelProvider } from "../lib";
+import { DEFAULT_MODEL } from "../consts";
+import { createFlocking } from "../renderer";
 import { SketchForm } from "./flocking-form";
-import { sketch } from "./flocking-render";
 
 import type { FlockingProps } from "../types";
 
 export function Flocking(props: FlockingProps) {
-	const { getSketch, resetSketch } = createRenderSignal(sketch);
+	const player = createSketchPlayer({
+		create: createFlocking,
+		defaults: DEFAULT_MODEL
+	});
 
 	return (
-		<ModelProvider>
-			<SketchProvider>
-				<Sketch autoclear createSketch={getSketch()} />
-				<SketchForm lang={props.lang} onReset={resetSketch} />
-			</SketchProvider>
-		</ModelProvider>
+		<>
+			<Sketch autoclear player={player} />
+			<SketchForm
+				lang={props.lang}
+				onChange={player.configure}
+				onReset={player.restoreDefaults}
+				params={player.params}
+			/>
+		</>
 	);
 }

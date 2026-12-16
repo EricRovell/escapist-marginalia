@@ -5,6 +5,12 @@ import type { JSX } from "@solidjs/web";
 
 import styles from "./form.module.css";
 
+export interface SketchFormProps<Params> {
+	onChange: (changes: Partial<Params>) => void;
+	onReset: VoidFunction;
+	params: Readonly<Params>;
+}
+
 interface FieldsetProps extends JSX.FieldsetHTMLAttributes<HTMLFieldSetElement> {
 	legend: string;
 }

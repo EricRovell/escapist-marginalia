@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+	<defs>
+		<path id="layer" d="M-183 0 0-84 183 0 0 84Z" fill-opacity=".72"/>
+		<ellipse id="dot" rx="15" ry="7" fill="#f3fafb"/>
+	</defs>
+	<g transform="translate(250 357)">
+		<use href="#layer" fill="#003b63"/>
+		<use href="#dot" x="48" y="33"/>
+		<use href="#dot" x="-60" y="36"/>
+		<use href="#dot" x="-116" y="-2"/>
+	</g>
+	<g transform="translate(250 286)">
+		<use href="#layer" fill="#005681"/>
+		<use href="#dot" x="-85" y="17"/>
+		<use href="#dot" x="-5" y="55"/>
+		<use href="#dot" x="105" y="5"/>
+	</g>
+	<g transform="translate(250 214)">
+		<use href="#layer" fill="#008ca6"/>
+		<use href="#dot" x="-121" y="2"/>
+		<use href="#dot" x="-28" y="29"/>
+		<use href="#dot" x="66" y="30"/>
+	</g>
+	<g transform="translate(250 143)">
+		<use href="#layer" fill="#37c0c6"/>
+		<use href="#dot" x="-82" y="2"/>
+		<use href="#dot" x="9" y="47"/>
+		<use href="#dot" x="92" y="-17"/>
+		<use href="#dot" x="-14" y="-41"/>
+	</g>
+</svg>

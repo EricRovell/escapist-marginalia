@@ -1,3 +1,4 @@
+import type { SketchFormProps } from "sketch";
 import type { ColorStringHSL } from "ui/types";
 
 import type { CHARACTER_SETS, translations } from "./consts";
@@ -8,9 +9,7 @@ export interface DigitalRainProps {
 	lang?: keyof typeof translations;
 }
 
-export interface FormProps extends DigitalRainProps {
-	onReset: VoidFunction;
-}
+export type FormProps = DigitalRainProps & SketchFormProps<Model>;
 
 export interface Model {
 	background: ColorStringHSL;

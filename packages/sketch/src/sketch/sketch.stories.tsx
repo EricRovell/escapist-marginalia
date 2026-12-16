@@ -3,9 +3,10 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { createModelContext, Sketch } from "./index";
+import { createSketchPlayer } from "../solid";
+import { Sketch } from "./sketch";
 
-import type { CreateSketch } from "./index";
+import type { ConfigurableSketch, ConfigureAction, RenderArguments, SketchDefinition, UpdateArguments } from "../runtime";
 
 interface PlaygroundProps {
 	autoclear: boolean;
@@ -16,31 +17,58 @@ interface PlaygroundProps {
 	speed: number;
 }
 
-function Playground(props: PlaygroundProps) {
-	const createSketch: CreateSketch = () => {
-		return {
-			draw: ({ context, elapsedTime, height, width }) => {
-				const phase = elapsedTime * props.speed * 0.0006;
-				const orbit = Math.min(width, height) * 0.32;
+type OrbitParams = Pick<PlaygroundProps, "color" | "radius" | "speed">;
 
-				for (let index = 0; index < 3; index++) {
-					const angle = phase + index * Math.PI * 2 / 3;
-					context.fillStyle = props.color;
-					context.beginPath();
-					context.arc(width / 2 + Math.cos(angle) * orbit, height / 2 + Math.sin(angle * 2) * orbit, props.radius, 0, Math.PI * 2);
-					context.fill();
-				}
-			}
-		};
+function createOrbit(model: OrbitParams): ConfigurableSketch<OrbitParams> {
+	let phase = 0;
+
+	function update({ deltaTime }: UpdateArguments) {
+		phase += deltaTime * model.speed * 0.0006;
+	}
+
+	function draw({ context, height, width }: RenderArguments) {
+		const orbit = Math.min(width, height) * 0.32;
+		context.fillStyle = model.color;
+
+		for (let index = 0; index < 3; index++) {
+			const angle = phase + index * Math.PI * 2 / 3;
+			context.beginPath();
+			context.arc(width / 2 + Math.cos(angle) * orbit, height / 2 + Math.sin(angle * 2) * orbit, model.radius, 0, Math.PI * 2);
+			context.fill();
+		}
+	}
+
+	function configure(): ConfigureAction {
+		return "repaint";
+	}
+
+	return {
+		configure,
+		draw,
+		update
 	};
+}
+
+function Playground(props: PlaygroundProps) {
+	const settings = () => ({
+		color: props.color,
+		radius: props.radius,
+		speed: props.speed
+	});
+	const player = createSketchPlayer({
+		create: createOrbit,
+		defaults: settings()
+	});
+
+	createEffect(settings, player.configure, { defer: true });
 
 	return (
 		<Sketch
 			aria-label="Orbit sketch"
 			autoclear={props.autoclear}
-			createSketch={createSketch}
 			hideControls={props.hideControls}
 			loop={props.loop}
+			player={player}
 		/>
 	);
 }
@@ -157,27 +185,44 @@ function LifecycleView(props: { fps?: number; loop?: boolean }) {
 	const [ disposals, setDisposals ] = createSignal(0);
 	const [ frame, setFrame ] = createSignal(0);
 	const [ elapsed, setElapsed ] = createSignal(0);
-	const createSketch: CreateSketch = () => {
-		createEffect(() => undefined, () => {
-			setFactories(value => value + 1);
-		});
+	let factoryCount = 0;
+
+	function createSketch(): SketchDefinition {
+		const instance = ++factoryCount;
+
+		function cleanup() {
+			setCleanups(value => value + 1);
+		}
+
+		function setup() {
+			setFactories(instance);
+			setSetups(value => value + 1);
+
+			return cleanup;
+		}
+
+		function resize() {
+			setResizes(value => value + 1);
+		}
+
+		function draw({ context, elapsedTime, frame, height, width }: RenderArguments) {
+			setFrame(frame);
+			setElapsed(elapsedTime);
+			context.fillStyle = "#7864d9";
+			context.fillRect(width / 2 - 20 + frame % 100, height / 2 - 20, 40, 40);
+		}
+
+		function dispose() {
+			setDisposals(value => value + 1);
+		}
 
 		return {
-			dispose: () => setDisposals(value => value + 1),
-			draw: ({ context, elapsedTime, frame, height, width }) => {
-				setFrame(frame);
-				setElapsed(elapsedTime);
-				context.fillStyle = "#7864d9";
-				context.fillRect(width / 2 - 20 + frame % 100, height / 2 - 20, 40, 40);
-			},
-			resize: () => setResizes(value => value + 1),
-			setup: () => {
-				setSetups(value => value + 1);
-
-				return () => setCleanups(value => value + 1);
-			}
+			dispose,
+			draw,
+			resize,
+			setup
 		};
-	};
+	}
 
 	return (
 		<section>
@@ -210,20 +255,23 @@ function LifecycleView(props: { fps?: number; loop?: boolean }) {
 
 function RecoveryView() {
 	let attempts = 0;
-	const createSketch: CreateSketch = () => {
+
+	function createSketch(): SketchDefinition {
 		const fail = attempts++ === 0;
 
-		return {
-			draw: ({ context, height, width }) => {
-				if (fail) {
-					throw new Error("Example renderer failure");
-				}
-
-				context.fillStyle = "#7864d9";
-				context.fillRect(width / 2 - 20, height / 2 - 20, 40, 40);
+		function draw({ context, height, width }: RenderArguments) {
+			if (fail) {
+				throw new Error("Example renderer failure");
 			}
+
+			context.fillStyle = "#7864d9";
+			context.fillRect(width / 2 - 20, height / 2 - 20, 40, 40);
+		}
+
+		return {
+			draw
 		};
-	};
+	}
 
 	return <Sketch autoclear createSketch={createSketch} loop={false} />;
 }
@@ -232,10 +280,30 @@ const modelDefaults: { note?: string; radius: number; values: number[] } = {
 	radius: 8,
 	values: [ 1, 2 ]
 };
-const { ModelProvider, useModel } = createModelContext(modelDefaults);
+
+function createCircle(model: typeof modelDefaults): ConfigurableSketch<typeof modelDefaults> {
+	function draw({ context, height, width }: RenderArguments) {
+		context.fillStyle = "#7864d9";
+		context.beginPath();
+		context.arc(width / 2, height / 2, model.radius, 0, Math.PI * 2);
+		context.fill();
+	}
+
+	function configure(): ConfigureAction {
+		return "repaint";
+	}
+
+	return {
+		configure,
+		draw
+	};
+}
 
 function ModelView() {
-	const { model, resetModel, setModel } = useModel();
+	const player = createSketchPlayer({
+		create: createCircle,
+		defaults: modelDefaults
+	});
 
 	return (
 		<section>
@@ -244,37 +312,27 @@ function ModelView() {
 					aria-label="Model radius"
 					max="30"
 					min="1"
-					onInput={event => setModel(draft => {
-						draft.radius = event.currentTarget.valueAsNumber;
-					})}
+					onInput={event => player.configure({ radius: event.currentTarget.valueAsNumber })}
 					type="range"
-					value={model.radius}
+					value={player.params.radius}
 				/>
 			</label>
 			<button
-				onClick={() => setModel(draft => {
-					draft.note = "Added while exploring";
-					draft.values = [ 1, 2, 3 ];
+				onClick={() => player.configure({
+					note: "Added while exploring",
+					values: [ 1, 2, 3 ]
 				})}
 				type="button"
 			>
 				Extend model
 			</button>
-			<button onClick={resetModel} type="button">Reset model</button>
+			<button onClick={player.restoreDefaults} type="button">
+				Reset model
+			</button>
 			<output aria-label="Model snapshot">
-				{JSON.stringify(model)}
+				{JSON.stringify(player.params)}
 			</output>
-			<Sketch
-				autoclear
-				createSketch={() => ({
-					draw: ({ context, height, width }) => {
-						context.fillStyle = "#7864d9";
-						context.beginPath();
-						context.arc(width / 2, height / 2, model.radius, 0, Math.PI * 2);
-						context.fill();
-					}
-				})}
-			/>
+			<Sketch autoclear loop={false} player={player} />
 		</section>
 	);
 }
@@ -296,12 +354,14 @@ export const ErrorRecovery: Story = {
 
 export const ModelControls: Story = {
 	parameters: { controls: { disable: true } },
-	render: () => <ModelProvider><ModelView /></ModelProvider>
+	render: () => <ModelView />
 };
+
 function FullscreenResolutionView() {
 	const [ setups, setSetups ] = createSignal(0);
-	const createSketch: CreateSketch = () => ({
-		setup: ({ context, height, width }) => {
+
+	function createSketch(): SketchDefinition {
+		function setup({ context, height, width }: RenderArguments) {
 			setSetups(value => value + 1);
 			context.fillStyle = "#0f172a";
 			context.fillRect(0, 0, width, height);
@@ -318,7 +378,11 @@ function FullscreenResolutionView() {
 			context.font = "16px system-ui";
 			context.fillText("Sharp in fullscreen", 16, 32);
 		}
-	});
+
+		return {
+			setup
+		};
+	}
 
 	return (
 		<section style={{ "max-width": "400px" }}>

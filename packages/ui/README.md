@@ -2,6 +2,8 @@
 
 Shared Solid UI components used by the blog and sketch controls.
 
+Import `useDocumentVisibility` from `ui/primitives` inside a Solid component. It returns a boolean accessor that tracks whether the tab is visible and removes its listener when the component unmounts.
+
 `Button` renders a native button by default. Pass `as="a"` and anchor props to use the same styles for navigation:
 
 ```tsx

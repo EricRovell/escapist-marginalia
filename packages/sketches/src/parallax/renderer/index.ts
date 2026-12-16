@@ -1,0 +1,1 @@
+export { createParallax } from "./parallax";

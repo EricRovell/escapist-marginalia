@@ -1,12 +1,12 @@
+import type { SketchFormProps } from "sketch";
+
 import type { translations } from "./consts";
 
 export interface PerlinPaintProps {
 	lang?: keyof typeof translations;
 }
 
-export interface FormProps extends PerlinPaintProps {
-	onReset: VoidFunction;
-}
+export type FormProps = PerlinPaintProps & SketchFormProps<Model>;
 
 export interface Model {
 	growth: number;

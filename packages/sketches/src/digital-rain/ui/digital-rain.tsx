@@ -1,25 +1,30 @@
-import { createRenderSignal, Sketch, SketchProvider } from "sketch";
+import { createSketchPlayer, Sketch } from "sketch";
 
-import { translations } from "../consts";
-import { ModelProvider } from "../lib";
+import { DEFAULT_MODEL, translations } from "../consts";
+import { createDigitalRain } from "../renderer";
 import { SketchForm } from "./digital-rain-form";
-import { sketch } from "./digital-rain-render";
 
 import type { DigitalRainProps } from "../types";
 
 export function DigitalRain(props: DigitalRainProps) {
-	const { getSketch, resetSketch } = createRenderSignal(sketch);
+	const player = createSketchPlayer({
+		create: createDigitalRain,
+		defaults: DEFAULT_MODEL
+	});
 
 	return (
-		<ModelProvider>
-			<SketchProvider>
-				<Sketch
-					aria-label={translations[props.lang ?? "en"].TITLE}
-					createSketch={getSketch()}
-					fps={12}
-				/>
-				<SketchForm lang={props.lang} onReset={resetSketch} />
-			</SketchProvider>
-		</ModelProvider>
+		<>
+			<Sketch
+				aria-label={translations[props.lang ?? "en"].TITLE}
+				fps={12}
+				player={player}
+			/>
+			<SketchForm
+				lang={props.lang}
+				onChange={player.configure}
+				onReset={player.restoreDefaults}
+				params={player.params}
+			/>
+		</>
 	);
 }

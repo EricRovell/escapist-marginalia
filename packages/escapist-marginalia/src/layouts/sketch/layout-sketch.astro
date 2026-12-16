@@ -7,12 +7,13 @@ import styles from "./layout-sketch.module.css";
 interface Props {
 	title: string;
 	description: string;
+	image: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, image } = Astro.props;
 ---
 
-<LayoutBase maxWidth={1800}>
+<LayoutBase maxWidth={1800} title={title} description={description} image={image}>
 	<div data-full-bleed style={{ "--full-bleed-width": "1800px" }}>
 		<main class={styles.layout}>
 			<slot name="sketch" />

@@ -1,24 +1,29 @@
-import { createRenderSignal, Sketch, SketchProvider } from "sketch";
+import { createSketchPlayer, Sketch } from "sketch";
 
-import { translations } from "../consts";
-import { ModelProvider } from "../lib";
+import { DEFAULT_MODEL, translations } from "../consts";
+import { createTheAttractor } from "../renderer";
 import { SketchForm } from "./the-attractor-form";
-import { sketch } from "./the-attractor-render";
 
 import type { TheAttractorProps } from "../types";
 
 export function TheAttractor(props: TheAttractorProps) {
-	const { getSketch, resetSketch } = createRenderSignal(sketch);
+	const player = createSketchPlayer({
+		create: createTheAttractor,
+		defaults: DEFAULT_MODEL
+	});
 
 	return (
-		<ModelProvider>
-			<SketchProvider>
-				<Sketch
-					aria-label={translations[props.lang ?? "en"].TITLE}
-					createSketch={getSketch()}
-				/>
-				<SketchForm lang={props.lang} onReset={resetSketch} />
-			</SketchProvider>
-		</ModelProvider>
+		<>
+			<Sketch
+				aria-label={translations[props.lang ?? "en"].TITLE}
+				player={player}
+			/>
+			<SketchForm
+				lang={props.lang}
+				onChange={player.configure}
+				onReset={player.restoreDefaults}
+				params={player.params}
+			/>
+		</>
 	);
 }

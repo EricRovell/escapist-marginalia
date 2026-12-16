@@ -27,7 +27,7 @@ const { Content: Page } = await render(page);
 const { Content: Sketch } = await render(sketch);
 ---
 
-<LayoutSketch title={page.data.title} description={page.data.description}>
+<LayoutSketch title={page.data.title} description={page.data.description} image={page.data.cover_src.src}>
 	<Sketch slot="sketch" />
 	<Page />
 </LayoutSketch>

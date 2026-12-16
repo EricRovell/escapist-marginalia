@@ -1,4 +1,5 @@
 import type { VerticeRestrictionRule } from "chaos-game";
+import type { SketchFormProps } from "sketch";
 import type { ColorStringHSL } from "ui/types";
 
 import type { translations } from "./consts";
@@ -7,9 +8,7 @@ export interface ChaosGameProps {
 	lang?: keyof typeof translations;
 }
 
-export interface FormProps extends ChaosGameProps {
-	onReset: VoidFunction;
-}
+export type FormProps = ChaosGameProps & SketchFormProps<Model>;
 
 export interface Model {
 	point_scale: number;

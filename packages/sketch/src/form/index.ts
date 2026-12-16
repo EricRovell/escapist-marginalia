@@ -1,1 +1,1 @@
-export { Fieldset, Form } from "./form";
+export { Fieldset, Form, type SketchFormProps } from "./form";

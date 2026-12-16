@@ -2,7 +2,6 @@ import { Fieldset, Form } from "sketch";
 import { InputColor, InputRange } from "ui";
 
 import { MODEL_RESTRICTIONS, translations } from "../consts";
-import { useModel } from "../lib";
 
 import type { FormProps } from "../types";
 
@@ -11,38 +10,25 @@ interface RangeProps {
 	label: string;
 }
 
-function Range(props: RangeProps) {
-	const { model, setModel } = useModel();
-
-	return (
-		<InputRange
-			label={props.label}
-			onInput={event => {
-				const field = props.field;
-				setModel(draft => {
-					draft[field] = event.currentTarget.valueAsNumber;
-				});
-			}}
-			output
-			value={model[props.field]}
-			{...MODEL_RESTRICTIONS[props.field]}
-		/>
-	);
-}
-
 export function SketchForm(props: FormProps) {
-	const { model, resetModel, setModel } = useModel();
 	const t = () => translations[props.lang ?? "en"];
 
-	const handleReset = () => {
-		resetModel();
-		props.onReset();
-	};
+	function Range(input: RangeProps) {
+		return (
+			<InputRange
+				label={input.label}
+				onInput={event => props.onChange({ [input.field]: event.currentTarget.valueAsNumber })}
+				output
+				value={props.params[input.field]}
+				{...MODEL_RESTRICTIONS[input.field]}
+			/>
+		);
+	}
 
 	return (
 		<Form
 			aria-label={t().PARAMETERS}
-			onReset={handleReset}
+			onReset={props.onReset}
 			resetLabel={t().RESET}
 		>
 			<Fieldset legend={t().LAYERS}>
@@ -59,19 +45,15 @@ export function SketchForm(props: FormProps) {
 				<InputColor
 					label={t().BACKGROUND}
 					lang={props.lang}
-					onChange={({ valueAsString }) => setModel(draft => {
-						draft.background = valueAsString;
-					})}
+					onChange={({ valueAsString }) => props.onChange({ background: valueAsString })}
 					opaque
-					value={model.background}
+					value={props.params.background}
 				/>
 				<InputColor
 					label={t().COLOR}
 					lang={props.lang}
-					onChange={({ valueAsString }) => setModel(draft => {
-						draft.color = valueAsString;
-					})}
-					value={model.color}
+					onChange={({ valueAsString }) => props.onChange({ color: valueAsString })}
+					value={props.params.color}
 				/>
 			</Fieldset>
 		</Form>

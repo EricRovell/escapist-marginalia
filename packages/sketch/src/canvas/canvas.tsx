@@ -2,15 +2,17 @@ import { createEffect, createSignal, createStore, merge, omit, onCleanup, untrac
 
 import type { JSX } from "@solidjs/web";
 
-import { useIntersectionObserver, useResizeObserver } from "./canvas.hooks";
-import { createRenderService } from "./canvas.service";
+import { createPlayer } from "../runtime";
+import { bindCanvasGestures } from "./canvas-gestures";
+import { useIntersectionObserver, useResizeObserver } from "./canvas-hooks";
 
-import type { SketchDefinition } from "./canvas.types";
+import type { CanvasControls, SketchDefinition } from "../runtime";
 
 import styles from "./canvas.module.css";
 
 export interface CanvasProps extends Omit<JSX.CanvasHTMLAttributes<HTMLCanvasElement>, "onError" | "onResize">, SketchDefinition {
 	autoclear?: boolean;
+	controlsRef?: (controls: CanvasControls | undefined) => void;
 	/**
 	 * Target playback frames per second; omit to follow the display refresh rate.
 	*/
@@ -40,7 +42,7 @@ export function Canvas(allProps: CanvasProps) {
 	}, allProps);
 
 	const rest = omit(props, "autoclear", "fps", "draw", "gestures", "setup", "resize", "dispose", "class", "children", "loop", "onResize", "tabindex",
-		"onIntersect", "onError", "height", "width", "pixelRatio", "ref", "style", "resizeToContainer", "step");
+		"onIntersect", "onError", "controlsRef", "height", "width", "pixelRatio", "ref", "style", "resizeToContainer", "step", "update");
 
 	const [ ref, setRef ] = createSignal<HTMLCanvasElement>();
 	const [ size, setSize ] = createStore({
@@ -48,11 +50,14 @@ export function Canvas(allProps: CanvasProps) {
 		width: 0
 	});
 
-	const service = createRenderService(error => {
-		if (props.onError) {
-			props.onError(error);
-		} else {
-			console.error(error);
+	const player = createPlayer({
+		bindGestures: bindCanvasGestures,
+		onError: error => {
+			if (props.onError) {
+				props.onError(error);
+			} else {
+				console.error(error);
+			}
 		}
 	});
 
@@ -65,21 +70,20 @@ export function Canvas(allProps: CanvasProps) {
 		const context = element?.getContext("2d");
 
 		if (context) {
-			service.updateParams({
+			player.updateParams({
 				autoclear,
 				context
 			});
 		}
 	});
 
-	createEffect(() => Boolean(props.loop), service.setLoop);
-
 	createEffect(() => ({
 		fps: props.fps,
 		height: size.height,
+		loop: Boolean(props.loop),
 		pixelRatio: pixelRatio(),
 		width: size.width
-	}), service.updateParams);
+	}), player.updateParams);
 
 	createEffect(() => ({
 		height: size.height,
@@ -99,12 +103,22 @@ export function Canvas(allProps: CanvasProps) {
 		draw: props.draw,
 		gestures: props.gestures,
 		resize: props.resize,
-		setup: props.setup
-	}), service.register);
+		setup: props.setup,
+		update: props.update
+	}), player.register);
+
+	createEffect(() => props.controlsRef, controlsRef => {
+		controlsRef?.({
+			invalidate: player.invalidate,
+			step: player.step
+		});
+
+		return () => controlsRef?.(undefined);
+	});
 
 	createEffect(() => props.step, (step, previous) => {
 		if (step !== undefined && step !== previous) {
-			service.step();
+			player.step();
 		}
 	}, { defer: true });
 
@@ -118,7 +132,7 @@ export function Canvas(allProps: CanvasProps) {
 
 	useIntersectionObserver(ref, entry => props.onIntersect?.(entry), { threshold: 0.65 });
 
-	onCleanup(() => service.unregister());
+	onCleanup(() => player.unregister());
 
 	const getStyle = (): JSX.CSSProperties | string => {
 		const dimensions: Record<string, string> = {};

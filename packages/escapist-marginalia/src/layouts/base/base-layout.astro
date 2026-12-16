@@ -6,7 +6,14 @@ import { ClientRouter  } from "astro:transitions";
 
 import styles from "./base-layout.module.css";
 
-const { maxWidth } = Astro.props;
+interface Props {
+	description?: string;
+	image?: string;
+	maxWidth?: number;
+	title?: string;
+}
+
+const { description, image, maxWidth, title = SITE_NAME } = Astro.props;
 
 const style = maxWidth
 	? { "--full-bleed-width": `${maxWidth}px` }
@@ -16,7 +23,7 @@ const style = maxWidth
 <!doctype html>
 <html lang={LANG}>
 	<head>
-		<BaseHead title={SITE_NAME} />
+		<BaseHead title={title} description={description} image={image} />
 		<ClientRouter />
 		<slot name="head" />
 	</head>

@@ -2,23 +2,35 @@
 
 A small SolidJS playground for generative drawings, particle systems, and simulations. You provide the drawing code and model. The package handles canvas sizing, gestures, animation scheduling, playback, fullscreen, and PNG export.
 
+## Package layout
+
+- [runtime/](./src/runtime/) runs without Solid. The player coordinates playback, the scheduler handles animation frames and time, and the lifecycle manages setup, resizing, drawing and cleanup.
+- [canvas/](./src/canvas/) connects a canvas element, size and visibility observers, and gesture listeners to the runtime.
+- [solid/](./src/solid/) exposes `createSketchPlayer`. It keeps reactive settings and playback controls in the component and gives each renderer plain parameters. The internal [`createCanvasResolution`](./src/solid/create-canvas-resolution.ts) calculates the pixel ratio for each canvas.
+- [sketch/](./src/sketch/) provides the stage and toolbar. Its internal [`createSketchState`](./src/sketch/sketch-state.ts) coordinates visibility, fullscreen, resolution, and playback for each mounted sketch. [`Sketch`](./src/sketch/sketch.tsx) moves the stage between hosts and handles PNG downloads.
+- [form/](./src/form/) contains the shared form components and props.
+
 ## Quick start
 
-A sketch needs one factory. The default controls and provider are included:
+Pass a factory to `Sketch` to get an isolated canvas and playback controls.
 
 ```tsx
 import { Sketch } from "sketch";
-import type { CreateSketch } from "sketch";
+import type { RenderArguments, SketchDefinition } from "sketch";
 
-const createSketch: CreateSketch = () => ({
-	draw: ({ context, elapsedTime, height, width }) => {
+function createSketch(): SketchDefinition {
+	function draw({ context, elapsedTime, height, width }: RenderArguments) {
 		const angle = elapsedTime / 1000;
 		context.fillStyle = "#7864d9";
 		context.beginPath();
 		context.arc(width / 2 + Math.cos(angle) * 60, height / 2, 8, 0, Math.PI * 2);
 		context.fill();
 	}
-});
+
+	return {
+		draw
+	};
+}
 
 export function Example() {
 	return <Sketch autoclear createSketch={createSketch} />;
@@ -29,23 +41,23 @@ Keep mutable simulation state inside the factory. Reset calls it again. All call
 
 ## Timing and playback
 
-Every renderer receives `{ context, width, height, deltaTime, elapsedTime, frame }`:
+`setup`, `resize` and `draw` receive `{ context, width, height, deltaTime, elapsedTime, frame }`. The optional `update` receives the same values except `context`.
 
 | Field | Meaning |
 | --- | --- |
 | `width`, `height` | Logical drawing dimensions in CSS pixels |
-| `deltaTime` | Milliseconds since the previous active frame, capped at 100 ms; zero on the first frame and immediately after resuming |
+| `deltaTime` | Milliseconds since the previous active frame, capped at 100 ms; zero on the first frame, on resize or paused repaint, and immediately after resuming |
 | `elapsedTime` | Accumulated active time in milliseconds, excluding pauses |
 | `frame` | Zero-based draw index; reset when the factory is recreated |
 
-Use `deltaTime / 1000` for velocity-based updates or `elapsedTime` for time-based drawings. Existing callbacks that only use context and dimensions continue to work. Existing blog simulations retain their own per-frame update rules until they adopt timing explicitly.
+Advance a simulation in `update` and paint its current state in `draw`. A playback tick or manual step runs `update` before `draw`. Initial setup, resize and paused repaints draw without advancing the simulation. `frame` counts draws, including repaints. Use `deltaTime / 1000` for velocity-based updates or `elapsedTime` for time-based drawings. A draw-only animation still works.
 
 The toolbar provides reset, play/pause, **step one frame**, stop, PNG download, and fullscreen. Stepping is available while paused and advances simulation time by `1000 / 60` ms per click. Double-clicking the canvas toggles playback.
 
 - `loop={false}` starts paused. The toolbar can still start it.
 - Without an explicit `loop`, autoplay respects the initial `prefers-reduced-motion` setting. An explicit `loop={true}` or pressing Play opts into animation.
 - Leaving the viewport or hiding the document suspends playback without losing the user's play/pause intent. Resuming does not include the hidden interval in simulation time.
-- Reset recreates the renderer and preserves playback. Stop resets and pauses. Renderer reset and model reset are separate actions.
+- Reset recreates the renderer and preserves playback. Stop resets and pauses. The toolbar restarts with current parameters. A form can restore defaults and restart in one action.
 
 ## Frame rate
 
@@ -64,31 +76,37 @@ Changing `fps` updates pacing without recreating the renderer. Setup and resize 
 Return `gestures` from your sketch factory or pass it to `Canvas` to opt in. Each callback updates your own state. The runtime redraws on the next playback frame or schedules one draw with `deltaTime` zero while paused. Use `autoclear` or paint the background on every draw when moving a view.
 
 ```tsx
-import { Sketch, type CreateSketch } from "sketch";
+import { Sketch } from "sketch";
+import type { CanvasDrag, CanvasZoom, RenderArguments, SketchDefinition } from "sketch";
 
-const createSketch: CreateSketch = () => {
+function createSketch(): SketchDefinition {
 	let x = 0;
 	let y = 0;
 	let scale = 1;
 
+	function draw({ context, height, width }: RenderArguments) {
+		context.fillStyle = "#7864d9";
+		context.beginPath();
+		context.arc(width / 2 + x, height / 2 + y, 24 * scale, 0, Math.PI * 2);
+		context.fill();
+	}
+
+	function pan({ dx, dy }: CanvasDrag) {
+		x += dx;
+		y += dy;
+	}
+
+	function zoom({ factor }: CanvasZoom) {
+		scale = Math.min(4, Math.max(0.25, scale * factor));
+	}
+
+	const gestures = { pan, zoom };
+
 	return {
-		draw: ({ context, height, width }) => {
-			context.fillStyle = "#7864d9";
-			context.beginPath();
-			context.arc(width / 2 + x, height / 2 + y, 24 * scale, 0, Math.PI * 2);
-			context.fill();
-		},
-		gestures: {
-			pan: ({ dx, dy }) => {
-				x += dx;
-				y += dy;
-			},
-			zoom: ({ factor }) => {
-				scale = Math.min(4, Math.max(0.25, scale * factor));
-			}
-		}
+		draw,
+		gestures
 	};
-};
+}
 
 <Sketch aria-label="Draggable circle" autoclear createSketch={createSketch} loop={false} />;
 ```
@@ -101,9 +119,9 @@ const createSketch: CreateSketch = () => {
 | `zoom` | Wheel, pinch or +/− keys | Multiply the current scale by `factor` |
 | `reset` | Home | Restore the view without resetting playback or model state |
 
-Press, movement and zoom include `x`, `y`, `width` and `height` in the same logical pixels as `draw`. Use `press` for an immediate mark and `drag` for the rest of the stroke, as in [Perlin Paint](../sketches/src/perlin-paint/ui/perlin-paint-render.ts). The second finger of a pinch and dedicated pan input skip `press`. Zoom uses the pointer, pinch midpoint or canvas center for keyboard input. The canvas handles pointer capture and cleanup, accounts for fullscreen letterboxing, and accepts keyboard focus unless you override `tabindex`. Without gestures the canvas keeps its usual input behavior.
+Press, movement and zoom include `x`, `y`, `width` and `height` in the same logical pixels as `draw`. Use `press` for an immediate mark and `drag` for the rest of the stroke, as in [Perlin Paint](../sketches/src/perlin-paint/renderer/perlin-paint.ts). The second finger of a pinch and dedicated pan input skip `press`. Zoom uses the pointer, pinch midpoint or canvas center for keyboard input. The canvas handles pointer capture and cleanup, accounts for fullscreen letterboxing, and accepts keyboard focus unless you override `tabindex`. Without gestures the canvas keeps its usual input behavior.
 
-Try **Canvas / Rendering / Gestures** for pointer-centered zoom on a 2D grid. [Parallax](../sketches/src/parallax/ui/parallax-render.ts) uses `drag` to orbit and `pan` to move the stack.
+Try **Canvas / Rendering / Gestures** for pointer-centered zoom on a 2D grid. [Parallax](../sketches/src/parallax/renderer/parallax.ts) uses `drag` to orbit and `pan` to move the stack.
 
 ## Fullscreen
 
@@ -116,24 +134,51 @@ Fullscreen fits that existing bitmap with its aspect ratio preserved. Logical di
 ## Resource lifecycle and resizing
 
 ```tsx
-const createSketch: CreateSketch = () => {
+import type { RenderArguments, SketchDefinition, UpdateArguments } from "sketch";
+
+function createSketch(): SketchDefinition {
 	const simulation = createSimulation();
 
+	function setup({ context, width, height }: RenderArguments) {
+		simulation.initialize(width, height);
+
+		function onPointer(event: PointerEvent) {
+			simulation.inspect(event);
+		}
+
+		function cleanup() {
+			context.canvas.removeEventListener("pointermove", onPointer);
+		}
+
+		context.canvas.addEventListener("pointermove", onPointer);
+
+		return cleanup;
+	}
+
+	function resize({ width, height }: RenderArguments) {
+		simulation.resize(width, height);
+	}
+
+	function update({ deltaTime }: UpdateArguments) {
+		simulation.update(deltaTime / 1000);
+	}
+
+	function draw({ context }: RenderArguments) {
+		simulation.draw(context);
+	}
+
+	function dispose() {
+		simulation.dispose();
+	}
+
 	return {
-		setup: ({ context, width, height }) => {
-			simulation.initialize(width, height);
-			const onPointer = (event: PointerEvent) => simulation.inspect(event);
-			context.canvas.addEventListener("pointermove", onPointer);
-			return () => context.canvas.removeEventListener("pointermove", onPointer);
-		},
-		resize: ({ width, height }) => simulation.resize(width, height),
-		draw: ({ context, deltaTime }) => {
-			simulation.update(deltaTime / 1000);
-			simulation.draw(context);
-		},
-		dispose: () => simulation.dispose()
+		dispose,
+		draw,
+		resize,
+		setup,
+		update
 	};
-};
+}
 ```
 
 `createSimulation()` above represents your own simulation code.
@@ -143,25 +188,88 @@ const createSketch: CreateSketch = () => {
 - On a normal size or pixel-ratio change, the bitmap is cleared and `resize` runs. Reapply drawing transforms/styles there if needed. Setup-owned resources remain active.
 - If there is no `resize`, the previous setup cleanup runs and setup runs again. This preserves the existing package's resize behavior.
 - Reset and unmount call the current setup cleanup and then `dispose`, once each. `dispose` is for resources allocated by the factory rather than setup.
-- Factory, setup, resize, or draw errors stop playback and show an error with a Retry action. Render failures release renderer resources. `onError` can also receive the error for logging.
+- Factory, setup, resize, update, gesture, or draw errors stop playback and show an error with a Retry action. Render failures release renderer resources. `onError` can also receive the error for logging.
 
-## Custom forms and model state
+## Configurable sketches
 
-Wrap a sketch and custom controls in an explicit `SketchProvider` when they need to share `useSketch()`. A sketch reuses the nearest provider; without one, it creates an isolated provider automatically. Use one provider for each independent sketch.
+Create a player inside the Solid component and pass its settings and callbacks to the form. Each renderer receives a private, plain copy of the current parameters. It can run without a Solid owner or context.
 
-`useSketch()` exposes playback, step, fullscreen, download, and state helpers. `createModelContext(defaultModel)` creates an independent Solid store per model provider, exposing `model`, `setModel`, and `resetModel`. Defaults must be structured-cloneable. Model reset reconciles the complete default model, including removing added keys and restoring array contents.
+```tsx
+import { createSketchPlayer, Sketch } from "sketch";
+import type { ConfigurableSketch, ConfigureAction, RenderArguments, UpdateArguments } from "sketch";
 
-`createRenderSignal(constructor)` remains available for existing forms and exposes `getSketch` and `resetSketch`. The blog sketches continue using this API. New sketches can use a single `CreateSketch` factory directly. Read context inside the factory under its provider rather than before mounting the provider.
+interface Params {
+	radius: number;
+	speed: number;
+}
+
+function createOrbit(params: Params): ConfigurableSketch<Params> {
+	let angle = 0;
+
+	function update({ deltaTime }: UpdateArguments) {
+		angle += params.speed * deltaTime / 1000;
+	}
+
+	function draw({ context, height, width }: RenderArguments) {
+		context.beginPath();
+		context.arc(width / 2 + Math.cos(angle) * 60, height / 2, params.radius, 0, Math.PI * 2);
+		context.fill();
+	}
+
+	function configure(changes: Partial<Params>): ConfigureAction {
+		return "radius" in changes ? "repaint" : "live";
+	}
+
+	return {
+		configure,
+		draw,
+		update
+	};
+}
+
+export function Orbit() {
+	const player = createSketchPlayer({
+		create: createOrbit,
+		defaults: { radius: 8, speed: 1 }
+	});
+
+	return (
+		<>
+			<Sketch autoclear player={player} />
+			<label>
+				Radius
+				<input
+					type="range"
+					min="1"
+					value={player.params.radius}
+					onInput={event => player.configure({ radius: event.currentTarget.valueAsNumber })}
+				/>
+			</label>
+			<button onClick={player.restoreDefaults}>Restore defaults</button>
+		</>
+	);
+}
+```
+
+Use one player per mounted sketch. Read `player.params` in JSX and send partial changes to `player.configure`. Parameters must be structured-cloneable. Each patch replaces the supplied top-level fields, so supply a new array when editing a list. The player applies the patch to the renderer's copy before calling its optional `configure(changes)` callback.
+
+| Return value | Result |
+| --- | --- |
+| `"live"` | Use the new settings on the next update. Preserve accumulated pixels while paused. |
+| `"repaint"` | Keep the instance and request a draw. Paused requests share one animation frame. Playback keeps its FPS limit. |
+| `"restart"` | Recreate the renderer with the current settings. This is the default when `configure` is omitted. |
+
+The player exposes `play()`, `pause()`, `step()`, `stop()`, `restart()`, `invalidate()` and `restoreDefaults()`. A factory can request the smaller playback interface through its second argument, as in `createChaosGame(model, { pause })` and `createPerlinPaint(model, { isPaused })`. For a standalone `createSketch` factory the playback interface is its only argument.
 
 `Fieldset` and `Form` forward native attributes such as `disabled` and `aria-label` and merge custom classes with the shared styles. The reset button calls `Form`'s `onReset` callback and displays `resetLabel` (default `"Reset"`). The host layout supplies a `controls` grid area alongside the canvas's `sketch` area.
 
 ## Canvas without controls
 
-`Canvas` works without a provider for static drawings or custom rendering interfaces. It accepts the same optional `setup`, `draw`, `resize`, and `dispose` callbacks. It draws once unless `loop` is true.
+`Canvas` supports static drawings and custom rendering interfaces. It accepts the same optional `setup`, `update`, `draw`, `resize`, and `dispose` callbacks. It draws once unless `loop` is true.
 
 A parent with an explicit size makes the canvas responsive. Numeric `width` and `height` specify CSS-pixel dimensions. `pixelRatio` sets backing-store resolution, defaults to the device ratio, and does not change logical coordinates. Sketch additionally reserves the resolution needed for its fullscreen presentation. `onResize` receives measured logical dimensions. `onError` handles renderer errors; without it, standalone Canvas logs the error and stops scheduling.
 
-Increment the `step` prop to request a paused frame. `resizeToContainer={false}` freezes drawing dimensions while CSS scales the bitmap; Sketch uses this during fullscreen. The initial drawing waits for a real measured size.
+Use `controlsRef` to receive `step()` and `invalidate()` for manual steps and paused repaints. It receives `undefined` when disconnected. Incrementing the `step` prop also requests a paused step. `resizeToContainer={false}` freezes drawing dimensions while CSS scales the bitmap; Sketch uses this during fullscreen. The initial drawing waits for a real measured size.
 
 ## Try it in Storybook
 
@@ -176,7 +284,7 @@ Open the URL printed by Storybook (port 6006 by default). If occupied, use `pnpm
 
 The Sketch and Canvas stories cover animation, accumulating trails, initial pause, hidden controls, playback interactions, lifecycle and stepping, reduced motion, error recovery, model controls, responsive sizing, high DPI, frozen dimensions, setup-only rendering, fullscreen sharpness, and frame-rate limiting.
 
-Explore [all sketches](../sketches/README.md) and switch between English and Russian using the globe menu. The [Boid](../sketches/src/flocking/boid.stories.tsx), [Quadtree](../quadtree/src/quadtree.stories.tsx) and [Chaos Game generator](../chaos-game/src/chaos-game.stories.tsx) stories demonstrate individual behaviors and algorithms.
+Explore [all sketches](../sketches/README.md) and switch between English and Russian using the globe menu. The [Boid](../sketches/src/flocking/ui/boid.stories.tsx), [Quadtree](../quadtree/src/quadtree.stories.tsx) and [Chaos Game generator](../chaos-game/src/chaos-game.stories.tsx) stories demonstrate individual behaviors and algorithms.
 
 ```sh
 pnpm storybook:build     # static output in storybook-static/

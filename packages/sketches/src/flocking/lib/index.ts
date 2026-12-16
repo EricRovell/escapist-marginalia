@@ -1,2 +1,2 @@
 export { Boid } from "./boid";
-export { ModelProvider, useModel } from "./flocking-model";
+export { createBoidTree, queryBoids } from "./boid-tree";

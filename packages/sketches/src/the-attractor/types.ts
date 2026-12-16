@@ -1,12 +1,12 @@
+import type { SketchFormProps } from "sketch";
+
 import type { translations } from "./consts";
 
 export interface TheAttractorProps {
 	lang?: keyof typeof translations;
 }
 
-export interface FormProps extends TheAttractorProps {
-	onReset: VoidFunction;
-}
+export type FormProps = SketchFormProps<Model> & TheAttractorProps;
 
 export interface Model {
 	attractors: number;

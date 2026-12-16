@@ -1,3 +1,4 @@
+import type { SketchFormProps } from "sketch";
 import type { ColorStringHSL } from "ui/types";
 
 import type { translations } from "./consts";
@@ -22,6 +23,8 @@ export interface BoidOptions {
 export interface FlockingProps {
 	lang?: keyof typeof translations;
 }
+
+export type FormProps = FlockingProps & SketchFormProps<Model>;
 
 export interface Model {
 	align: number;

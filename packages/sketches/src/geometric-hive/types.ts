@@ -1,3 +1,4 @@
+import type { SketchFormProps } from "sketch";
 import type { ColorStringHSL } from "ui/types";
 
 import type { translations } from "./consts";
@@ -6,9 +7,7 @@ export interface GeometricHiveProps {
 	lang?: keyof typeof translations;
 }
 
-export interface FormProps extends GeometricHiveProps {
-	onReset: VoidFunction;
-}
+export type FormProps = GeometricHiveProps & SketchFormProps<Model>;
 
 export interface Model {
 	background: ColorStringHSL;

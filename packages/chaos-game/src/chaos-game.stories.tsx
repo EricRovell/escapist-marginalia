@@ -1,141 +1,72 @@
 import { createRandom } from "@escapist/storybook";
-import { Canvas, Sketch, SketchProvider, useSketch } from "sketch";
-import { createMemo, createSignal, For } from "solid-js";
+import { Canvas, createSketchPlayer, Sketch } from "sketch";
+import { createEffect, createMemo, createSignal, For } from "solid-js";
 
-import type { CreateSketch, Renderer } from "sketch";
+import type { RenderArguments, Renderer } from "sketch";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Chaos, createPolygon, subsets } from "./index";
+import { createChaosPlayground, type PlaygroundParams } from "./chaos-game.playground";
+import { createPolygon, subsets } from "./index";
 
 import type { VerticeRestrictionRule } from "./index";
 
 import styles from "@escapist/storybook/exploration.module.css";
 
-interface ChaosGameProps {
-	coefficient: number;
-	color: string;
-	colorByVertex: boolean;
-	distance: number;
-	factor: boolean;
+interface ChaosGameProps extends PlaygroundParams {
 	loop: boolean;
-	pointLimit: number;
-	pointSize: number;
-	pointsPerFrame: number;
-	restrictions: VerticeRestrictionRule[];
-	rotation: number;
-	seed: number;
-	showPath: boolean;
-	showPolygon: boolean;
-	sides: number;
 }
 
-function ChaosGameView(props: ChaosGameProps) {
-	const { handlePlayState } = useSketch();
+function ChaosGamePlayground(props: ChaosGameProps) {
 	const [ plotted, setPlotted ] = createSignal(0);
 	const [ lastVertex, setLastVertex ] = createSignal<null | number>(null);
-	const factory = createMemo<CreateSketch>(() => {
-		const settings = {
-			coefficient: props.coefficient,
-			color: props.color,
-			colorByVertex: props.colorByVertex,
-			distance: props.distance,
-			factor: props.factor,
-			pointLimit: props.pointLimit,
-			pointSize: props.pointSize,
-			restrictions: props.restrictions,
-			rotation: props.rotation,
-			seed: props.seed,
-			showPath: props.showPath,
-			showPolygon: props.showPolygon,
-			sides: props.sides
-		};
-
-		return () => {
-			let chaos: Chaos;
-
-			return {
-				draw: ({ context, frame }) => {
-					// The initial paint shows the polygon; only playback or stepping adds points.
-					if (frame === 0) {
-						return;
-					}
-
-					const count = Math.min(props.pointsPerFrame, settings.pointLimit - chaos.counter);
-
-					for (let index = 0; index < count; index++) {
-						const previous = chaos.position;
-						const { position, verticeIndex } = chaos.move();
-
-						if (settings.showPath) {
-							context.strokeStyle = "rgb(125 211 252 / 25%)";
-							context.lineWidth = 0.75;
-							context.beginPath();
-							context.moveTo(previous.x, previous.y);
-							context.lineTo(position.x, position.y);
-							context.stroke();
-						}
-
-						context.fillStyle = settings.colorByVertex ? `hsl(${verticeIndex * 360 / settings.sides} 80% 70%)` : settings.color;
-						context.beginPath();
-						context.arc(position.x, position.y, settings.pointSize, 0, Math.PI * 2);
-						context.fill();
-					}
-
-					setPlotted(chaos.counter);
-					setLastVertex(chaos.moveData.verticeIndex + 1);
-
-					if (chaos.counter >= settings.pointLimit) {
-						handlePlayState(false);
-					}
-				},
-				setup: ({ context, height, width }) => {
-					const polygon = createPolygon(settings.sides, Math.min(width, height) * 0.43, { angle: settings.rotation * Math.PI / 180 });
-					chaos = new Chaos(polygon, {
-						distances: settings.restrictions,
-						random: createRandom(settings.seed),
-						step: {
-							factor: settings.factor,
-							value: settings.factor ? settings.coefficient : settings.distance
-						}
-					});
-					setPlotted(0);
-					setLastVertex(null);
-					context.fillStyle = "#0f172a";
-					context.fillRect(0, 0, width, height);
-					context.translate(width / 2, height / 2);
-
-					if (settings.showPolygon) {
-						context.strokeStyle = "rgb(203 213 225 / 45%)";
-						context.lineWidth = 1;
-						context.beginPath();
-
-						for (const [ index, vertex ] of polygon.vertices.entries()) {
-							if (index === 0) {
-								context.moveTo(vertex.x, vertex.y);
-							} else {
-								context.lineTo(vertex.x, vertex.y);
-							}
-						}
-
-						context.closePath();
-						context.stroke();
-					}
-				}
-			};
-		};
+	const batchSize = () => props.pointsPerFrame;
+	const pattern = () => ({
+		coefficient: props.coefficient,
+		color: props.color,
+		colorByVertex: props.colorByVertex,
+		distance: props.distance,
+		factor: props.factor,
+		pointLimit: props.pointLimit,
+		pointSize: props.pointSize,
+		restrictions: props.restrictions.map(rule => ({
+			...rule,
+			values: [ ...rule.values ]
+		})),
+		rotation: props.rotation,
+		seed: props.seed,
+		showPath: props.showPath,
+		showPolygon: props.showPolygon,
+		sides: props.sides
 	});
+	const player = createSketchPlayer<PlaygroundParams>({
+		create: (settings, { pause }) => createChaosPlayground(settings, {
+			createRandom,
+			pause,
+			report: (count, vertex) => {
+				setPlotted(count);
+				setLastVertex(vertex);
+			}
+		}),
+		defaults: {
+			...pattern(),
+			pointsPerFrame: batchSize()
+		}
+	});
+
+	createEffect(pattern, player.configure, { defer: true });
+	createEffect(batchSize, pointsPerFrame => player.configure({ pointsPerFrame }), { defer: true });
 
 	return (
 		<section class={styles.panel}>
 			<p class={styles.hint}>
-				Watch random vertex choices build a pattern. Pause and step to add one batch of points. Reset repeats the same seeded choices; playback pauses at the point limit. Changing the pattern controls starts a fresh drawing.
+				Watch random vertex choices build a pattern. Pause and step to add one batch of points. Reset repeats the same seeded choices. Playback pauses at the point limit. Changing the pattern controls starts a fresh drawing.
 			</p>
 			<div>
 				<Sketch
 					aria-label="Chaos game"
 					autoclear={false}
-					createSketch={factory()}
 					loop={props.loop}
+					player={player}
 				/>
 			</div>
 			<p class={styles.stats}>
@@ -158,10 +89,6 @@ function ChaosGameView(props: ChaosGameProps) {
 			</p>
 		</section>
 	);
-}
-
-function ChaosGamePlayground(props: ChaosGameProps) {
-	return <SketchProvider><ChaosGameView {...props} /></SketchProvider>;
 }
 
 const meta = {
@@ -321,7 +248,7 @@ function PolygonDensityMap(props: Pick<ChaosGameProps, "rotation" | "sides">) {
 		const sides = props.sides;
 		const rotation = props.rotation;
 
-		return ({ context, height, width }) => {
+		function drawDensityMap({ context, height, width }: RenderArguments) {
 			const polygon = createPolygon(sides, Math.min(width, height) * 0.43, { angle: rotation * Math.PI / 180 });
 			context.fillStyle = "#0f172a";
 			context.fillRect(0, 0, width, height);
@@ -362,7 +289,9 @@ function PolygonDensityMap(props: Pick<ChaosGameProps, "rotation" | "sides">) {
 			context.closePath();
 			context.strokeStyle = "#f8fafc";
 			context.stroke();
-		};
+		}
+
+		return drawDensityMap;
 	});
 
 	return (

@@ -6,7 +6,7 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
 import { Canvas } from "./canvas";
 
-import type { CanvasGestures, Renderer } from "./canvas.types";
+import type { CanvasGestures, Renderer } from "../runtime";
 
 interface CanvasDemoProps {
 	freezeDimensions: boolean;

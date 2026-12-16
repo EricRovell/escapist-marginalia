@@ -13,4 +13,4 @@ Run `pnpm storybook` from the repository root and open **Simulations / Quadtree*
 
 Move the pointer to position the query and click to add points. The x/y sliders and **Add point at query** button also support keyboard interaction. Mint points match the gold query region, purple points are stored, and pink crosses are rejected. Controls adjust capacity, depth, query size, distribution, and seed. **Reset points** restores the same seeded fixture at the current canvas size.
 
-See [the stories](./src/quadtree.stories.tsx). The [Boid playground](../sketches/src/flocking/boid.stories.tsx) also uses the quadtree to find nearby boids. Toggle it off to compare with a full neighbor scan.
+See [the stories](./src/quadtree.stories.tsx). The [Boid playground](../sketches/src/flocking/ui/boid.stories.tsx) also uses the quadtree to find nearby boids. Toggle it off to compare with a full neighbor scan.

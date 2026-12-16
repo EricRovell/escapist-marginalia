@@ -8,6 +8,9 @@
 		"./icons": {
 			"import": "./src/components/icon/index.tsx"
 		},
+		"./primitives": {
+			"import": "./src/primitives/index.ts"
+		},
 		"./utils": {
 			"import": "./src/utils/index.ts"
 		},

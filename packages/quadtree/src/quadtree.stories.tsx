@@ -3,7 +3,7 @@ import { Canvas } from "sketch";
 import { createMemo, createSignal } from "solid-js";
 import { Button } from "ui";
 
-import type { Renderer } from "sketch";
+import type { RenderArguments, Renderer } from "sketch";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
 import { Circle, Point, QuadTree, Rectangle } from "./index";
@@ -286,7 +286,7 @@ export const CapacityLimit: Story = { args: {
 export const EmptyTree: Story = { args: { count: 0 } };
 
 function createRenderer({ accepted, rejected, tree }: { accepted: Point[]; rejected: Point[]; tree: QuadTree }, query: Circle | Rectangle, selected: Set<Point>, showTree: boolean): Renderer {
-	return ({ context, height, width }) => {
+	function draw({ context, height, width }: RenderArguments) {
 		context.fillStyle = "#0f172a";
 		context.fillRect(0, 0, width, height);
 
@@ -328,5 +328,7 @@ function createRenderer({ accepted, rejected, tree }: { accepted: Point[]; rejec
 			context.lineTo(point.x - 3, point.y + 3);
 			context.stroke();
 		}
-	};
+	}
+
+	return draw;
 }

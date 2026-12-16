@@ -2,7 +2,6 @@ import { Fieldset, Form } from "sketch";
 import { InputRange } from "ui";
 
 import { MODEL_RESTRICTIONS, translations } from "../consts";
-import { useModel } from "../lib";
 
 import type { FormProps, Model } from "../types";
 
@@ -11,45 +10,37 @@ interface RangeProps {
 	label: string;
 }
 
-function Range(props: RangeProps) {
-	const { model, setModel } = useModel();
-
-	return (
-		<InputRange
-			label={props.label}
-			onInput={event => {
-				const field = props.field;
-				const value = event.currentTarget.valueAsNumber;
-				setModel(draft => {
-					draft[field] = value;
-
-					if (field === "minDiameter") {
-						draft.maxDiameter = Math.max(value, draft.maxDiameter);
-					} else if (field === "maxDiameter") {
-						draft.minDiameter = Math.min(value, draft.minDiameter);
-					}
-				});
-			}}
-			output
-			value={model[props.field]}
-			{...MODEL_RESTRICTIONS[props.field]}
-		/>
-	);
-}
-
 export function SketchForm(props: FormProps) {
-	const { resetModel } = useModel();
 	const t = () => translations[props.lang ?? "en"];
 
-	const handleReset = () => {
-		resetModel();
-		props.onReset();
-	};
+	function Range(input: RangeProps) {
+		return (
+			<InputRange
+				label={input.label}
+				onInput={event => {
+					const field = input.field;
+					const value = event.currentTarget.valueAsNumber;
+					const changes: Partial<Model> = { [field]: value };
+
+					if (field === "minDiameter") {
+						changes.maxDiameter = Math.max(value, props.params.maxDiameter);
+					} else if (field === "maxDiameter") {
+						changes.minDiameter = Math.min(value, props.params.minDiameter);
+					}
+
+					props.onChange(changes);
+				}}
+				output
+				value={props.params[input.field]}
+				{...MODEL_RESTRICTIONS[input.field]}
+			/>
+		);
+	}
 
 	return (
 		<Form
 			aria-label={t().PARAMETERS}
-			onReset={handleReset}
+			onReset={props.onReset}
 			resetLabel={t().RESET}
 		>
 			<Fieldset legend={t().CIRCLES}>

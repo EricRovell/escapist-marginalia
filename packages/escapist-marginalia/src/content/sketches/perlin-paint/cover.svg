@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+	<defs>
+		<clipPath id="paper">
+			<rect x="65" y="65" width="370" height="370"/>
+		</clipPath>
+	</defs>
+	<g clip-path="url(#paper)" fill-opacity=".78">
+		<rect x="65" y="65" width="370" height="370" fill="#ffd7a0"/>
+		<g fill="#ffb02e">
+			<circle cx="385" cy="112" r="115"/>
+			<circle cx="244" cy="82" r="68"/>
+			<circle cx="420" cy="236" r="74"/>
+		</g>
+		<g fill="#ff586d">
+			<circle cx="190" cy="75" r="79"/>
+			<circle cx="323" cy="180" r="92"/>
+			<circle cx="419" cy="300" r="96"/>
+			<circle cx="389" cy="410" r="71"/>
+		</g>
+		<g fill="#a24dbe">
+			<circle cx="84" cy="102" r="87"/>
+			<circle cx="211" cy="200" r="81"/>
+			<circle cx="298" cy="312" r="97"/>
+			<circle cx="299" cy="435" r="61"/>
+		</g>
+		<g fill="#4054bc">
+			<circle cx="68" cy="208" r="75"/>
+			<circle cx="175" cy="296" r="82"/>
+			<circle cx="209" cy="409" r="82"/>
+		</g>
+		<g fill="#19bdc2">
+			<circle cx="80" cy="342" r="98"/>
+			<circle cx="140" cy="429" r="75"/>
+			<circle cx="131" cy="273" r="37"/>
+		</g>
+		<circle cx="289" cy="117" r="38" fill="#ffbc3d"/>
+		<circle cx="384" cy="149" r="19" fill="#fff394"/>
+		<circle cx="362" cy="239" r="43" fill="#ff8769"/>
+		<circle cx="265" cy="234" r="24" fill="#ff99a0"/>
+		<circle cx="132" cy="159" r="48" fill="#cf5fc8"/>
+		<circle cx="213" cy="343" r="33" fill="#8180ff"/>
+		<circle cx="114" cy="360" r="50" fill="#50efcd"/>
+		<circle cx="184" cy="382" r="17" fill="#b7ffc8"/>
+	</g>
+</svg>

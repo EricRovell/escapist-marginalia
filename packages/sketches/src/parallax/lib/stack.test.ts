@@ -9,7 +9,6 @@ describe("Parallax dots", () => {
 	it("starts each dot at the center and moves at the reference frame rate", () => {
 		vi.spyOn(Math, "random").mockReturnValueOnce(0).mockReturnValue(0.75);
 		const stack = new Stack(DEFAULT_MODEL);
-		stack.step(0);
 		const dot = stack.layers[0][0];
 		expect(stack.layers).toHaveLength(10);
 		expect(stack.layers[0]).toHaveLength(5);
@@ -49,7 +48,7 @@ describe("Parallax dots", () => {
 		model.speed = MODEL_RESTRICTIONS.speed.max;
 		model.dots++;
 		model.layers--;
-		stack.step(0);
+		stack.refresh();
 		expect(stack.layers).toHaveLength(model.layers);
 		expect(stack.layers[0]).toHaveLength(model.dots);
 		expect(stack.layers[0][0]).toBe(dot);

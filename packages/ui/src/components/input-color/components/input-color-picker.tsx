@@ -1,4 +1,4 @@
-import { createSignal, createStore, Show, snapshot } from "solid-js";
+import { createSignal, createStore, Show, snapshot, untrack } from "solid-js";
 
 import type { JSX } from "@solidjs/web";
 
@@ -23,7 +23,7 @@ interface Props extends JSX.HTMLAttributes<HTMLFieldSetElement> {
 export function InputColorPicker(props: Props) {
 	const t = () => translations[props.lang ?? "en"];
 	const [ getRef, setRef ] = createSignal<HTMLFieldSetElement>();
-	const [ color, setColor ] = createStore<ColorModelHSL>({ ...snapshot(props.initialModel) });
+	const [ color, setColor ] = createStore<ColorModelHSL>(untrack(() => ({ ...snapshot(props.initialModel) })));
 
 	const handleClose = () => getRef()?.hidePopover();
 

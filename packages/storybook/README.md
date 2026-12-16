@@ -20,7 +20,7 @@ import { createRandom } from "@escapist/storybook";
 import styles from "@escapist/storybook/exploration.module.css";
 ```
 
-Calling `createRandom(seed)` with the same seed produces the same sequence on each reset. See the [Boid stories](../sketches/src/flocking/boid.stories.tsx) for an example.
+Calling `createRandom(seed)` with the same seed produces the same sequence on each reset. See the [Boid stories](../sketches/src/flocking/ui/boid.stories.tsx) for an example.
 
 Use `render: renderSketch(Parallax)` in a sketch's story metadata to place the canvas and form side by side on desktop and stack them on smaller screens. Import `renderSketch` from `@escapist/storybook`.
 
