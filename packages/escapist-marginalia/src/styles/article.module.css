@@ -68,7 +68,29 @@
 		border-radius: var(--radius);
 	}
 
-	& > pre {
+	& > figure {
+		margin-block: 1.5em;
+		text-align: center;
+
+		& figcaption {
+			margin-block-start: 0.75em;
+			font-size: 0.9em;
+			color: var(--color-text-secondary);
+		}
+	}
+
+	& > details {
+		min-width: 0;
+		margin-block: 1em;
+
+		& summary {
+			color: var(--color-text-link);
+			cursor: pointer;
+		}
+	}
+
+	& > pre,
+	& > details > pre {
 		height: fit-content;
 		overflow: auto;
 		padding: 1em 1.5em;

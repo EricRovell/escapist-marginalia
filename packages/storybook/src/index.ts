@@ -1,2 +1,2 @@
-export { createRandom } from "./random";
 export { renderSketch } from "./render-sketch";
+export { createRandom } from "utils/random";

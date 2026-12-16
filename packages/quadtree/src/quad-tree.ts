@@ -1,6 +1,6 @@
-import { Rectangle } from "./geometry";
+import { Rectangle } from "./geometry.ts";
 
-import type { Circle, Point } from "./geometry";
+import type { Circle, Point } from "./geometry.ts";
 
 /**
  * Class representing a `QuadTree` Node.

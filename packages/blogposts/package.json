@@ -4,6 +4,7 @@
 	"dependencies": {
 		"@ericrovell/radix": "^1.1.0",
 		"katex": "^0.16.47",
+		"quadtree": "workspace:*",
 		"ui": "workspace:*",
 		"utils": "workspace:*"
 	},
@@ -17,6 +18,9 @@
 	"exports": {
 		".": {
 			"import": "./src/index.ts"
+		},
+		"./quadtree": {
+			"import": "./src/quadtree/index.ts"
 		},
 		"./radix": {
 			"import": "./src/radix/index.ts"

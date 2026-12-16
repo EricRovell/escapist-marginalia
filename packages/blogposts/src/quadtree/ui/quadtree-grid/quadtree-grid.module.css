@@ -1,0 +1,103 @@
+.layout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 1.5em;
+	width: 100%;
+}
+
+.grid {
+	flex: 1.5 1 22em;
+	min-width: 0;
+	width: 100%;
+	max-width: min(100%, 46rem);
+	aspect-ratio: 1;
+	border-radius: var(--radius);
+	background: var(--color-surface-1);
+	user-select: none;
+
+	&:focus-visible {
+		outline: 2px dashed var(--color-text-info);
+		outline-offset: 3px;
+	}
+
+	&:focus-visible .cursor {
+		visibility: visible;
+	}
+}
+
+.cells {
+	fill: none;
+	stroke: color-mix(in srgb, var(--color-text-info) 42%, var(--color-surface-3));
+	stroke-width: 3;
+}
+
+.point {
+	fill: var(--color-text);
+}
+
+.match {
+	fill: var(--color-text-info);
+	stroke: var(--color-surface-1);
+	stroke-width: 2;
+}
+
+.insert {
+	cursor: crosshair;
+}
+
+.query {
+	touch-action: none;
+	cursor: grab;
+
+	&:active {
+		cursor: grabbing;
+	}
+}
+
+.region {
+	fill: var(--color-info);
+	fill-opacity: 0.15;
+	stroke: var(--color-text-info);
+	stroke-width: 5;
+}
+
+.prompt {
+	fill: var(--color-text-secondary);
+	font-size: 4.5rem;
+	dominant-baseline: middle;
+	pointer-events: none;
+}
+
+.cursor {
+	visibility: hidden;
+	fill: none;
+	stroke: var(--color-text-info);
+	stroke-width: 4;
+}
+
+.controls {
+	flex: 1 1 15em;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1em;
+	width: 100%;
+	max-width: var(--widget-controls-width);
+}
+
+.count {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.5em;
+	padding-block-end: 0.5em;
+	border-bottom: 1px solid var(--color-neutral-700);
+
+	& strong {
+		color: var(--color-text-info);
+		font-size: 1.25em;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+}

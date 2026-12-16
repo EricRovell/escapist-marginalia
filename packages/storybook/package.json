@@ -1,6 +1,9 @@
 {
 	"author": "Eric Rovell",
 	"description": "Storybook configuration and shared story helpers",
+	"dependencies": {
+		"utils": "workspace:*"
+	},
 	"devDependencies": {
 		"@solidjs/web": "catalog:default",
 		"@storybook/addon-a11y": "catalog:storybook",

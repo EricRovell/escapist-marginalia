@@ -1,0 +1,19 @@
+.structure {
+	display: block;
+	width: min(100%, 55rem);
+	margin-inline: auto;
+	color: var(--color-text-info);
+	fill: currentcolor;
+
+	& rect {
+		fill-opacity: 0.3;
+		stroke: currentcolor;
+		stroke-opacity: 0.6;
+	}
+
+	& line {
+		stroke: currentcolor;
+		stroke-opacity: 0.75;
+		stroke-width: 1.5;
+	}
+}

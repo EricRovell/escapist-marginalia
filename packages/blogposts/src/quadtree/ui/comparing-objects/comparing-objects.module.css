@@ -1,0 +1,37 @@
+.root {
+	display: grid;
+	gap: 1em;
+	width: min(100%, 38rem);
+	margin: 1.5em auto;
+	padding: 1em;
+	border-radius: var(--radius);
+	background: var(--color-surface-2);
+
+	& svg {
+		display: block;
+		width: 100%;
+		fill: var(--color-text-info);
+	}
+
+	& line,
+	& .area {
+		stroke: var(--color-text-info);
+		stroke-width: 3;
+	}
+}
+
+.area {
+	fill-opacity: 0.1;
+	stroke-dasharray: 9 6;
+}
+
+.current {
+	fill: var(--color-accent);
+	stroke: var(--color-text);
+	stroke-width: 4;
+}
+
+.distant {
+	fill: var(--color-text-secondary);
+	opacity: 0.4;
+}

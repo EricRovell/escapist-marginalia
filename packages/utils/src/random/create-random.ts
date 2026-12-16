@@ -1,4 +1,4 @@
-/** Repeatable fixtures for comparing controls and resetting exploratory stories. */
+/** Returns a repeatable sequence of numbers in [0, 1) for the given seed. */
 export function createRandom(seed: number) {
 	let state = seed >>> 0;
 

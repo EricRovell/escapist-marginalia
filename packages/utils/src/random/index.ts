@@ -1,3 +1,5 @@
+export { createRandom } from "./create-random.ts";
+
 /**
  * Generates a random float in range [ min, max ).
  */

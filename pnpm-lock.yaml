@@ -132,6 +132,9 @@ importers:
       katex:
         specifier: ^0.16.47
         version: 0.16.47
+      quadtree:
+        specifier: workspace:*
+        version: link:../quadtree
       ui:
         specifier: workspace:*
         version: link:../ui
@@ -332,6 +335,10 @@ importers:
         version: '@solidjs/vite-plugin@3.0.1(@babel/core@7.24.3)(@solidjs/web@2.0.3(solid-js@2.0.3))(@testing-library/jest-dom@7.0.0(@testing-library/dom@10.4.2))(solid-js@2.0.3)(vite@8.4.2(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))'
 
   packages/storybook:
+    dependencies:
+      utils:
+        specifier: workspace:*
+        version: link:../utils
     devDependencies:
       '@solidjs/web':
         specifier: catalog:default
