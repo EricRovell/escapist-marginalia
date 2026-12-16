@@ -1,0 +1,56 @@
+.views {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 1.5em;
+	width: 100%;
+}
+
+.camera,
+.capture {
+	flex: 1 1 15em;
+	max-width: 34rem;
+	min-width: 0;
+}
+
+.camera {
+	position: relative;
+
+	& > svg {
+		display: block;
+		width: 100%;
+		fill: var(--color-surface-4);
+		stroke: var(--color-neutral-700);
+	}
+}
+
+/* Match the opening in the original 425 × 320 camera drawing. */
+.lens {
+	position: absolute;
+	left: calc(148.6 / 425 * 100%);
+	top: calc(77.75 / 320 * 100%);
+	width: calc(205.28 / 425 * 100%);
+}
+
+.capture {
+	border-radius: var(--radius);
+	overflow: hidden;
+}
+
+.controls {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	width: var(--widget-controls-width);
+
+	& > * {
+		grid-area: 1 / 1;
+	}
+
+	& > output {
+		place-self: start end;
+		color: var(--color-text-info);
+		font-variant-numeric: tabular-nums;
+		pointer-events: none;
+	}
+}

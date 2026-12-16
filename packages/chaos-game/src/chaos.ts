@@ -1,7 +1,7 @@
 import { range } from "utils/math";
 import { isNonNegativeInteger } from "utils/validators";
 
-import { getSetIntersection, getValidVertices, jump, move } from "./utils";
+import { getSetIntersection, getValidVertices, jump, move } from "./utils.ts";
 
 import type { ChaosOptions, Coords, Move, Polygon, VerticeRestrictionRule } from "./types";
 

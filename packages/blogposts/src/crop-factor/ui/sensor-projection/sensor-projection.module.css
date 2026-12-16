@@ -1,0 +1,26 @@
+.views,
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 1.5em;
+	width: min(100%, 90rem);
+}
+
+.views > svg {
+	flex: 1.52 1 29rem;
+	min-width: 0;
+	max-width: min(100%, 54rem);
+}
+
+.lens {
+	flex: 1 1 19rem;
+	max-width: min(100%, 35rem);
+}
+
+.controls > label {
+	flex: 1 1 25rem;
+	min-width: 0;
+	max-width: var(--widget-controls-width);
+}

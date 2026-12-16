@@ -19,6 +19,9 @@
 		".": {
 			"import": "./src/index.ts"
 		},
+		"./crop-factor": {
+			"import": "./src/crop-factor/index.ts"
+		},
 		"./quadtree": {
 			"import": "./src/quadtree/index.ts"
 		},

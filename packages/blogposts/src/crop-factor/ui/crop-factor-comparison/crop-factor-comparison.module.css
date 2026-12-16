@@ -1,0 +1,18 @@
+.preview,
+.controls {
+	--reference-outline: #FFBB51;
+	--sensor-outline: #46D5F9;
+
+	width: min(100%, 64rem);
+}
+
+.preview {
+	overflow: hidden;
+	border-radius: var(--radius);
+}
+
+.controls {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+	gap: 1.25em;
+}

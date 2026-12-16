@@ -1,0 +1,48 @@
+.choice {
+	display: grid;
+	align-content: start;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.4em;
+
+	& select {
+		width: 100%;
+		padding: 0.5em;
+		border: 2px solid var(--color-neutral-700);
+		border-radius: var(--radius);
+		font: inherit;
+		color: inherit;
+		background-color: var(--color-surface-1);
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid var(--color-accent);
+			outline-offset: -2px;
+		}
+	}
+}
+
+.reference,
+.compared {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+
+	&::before {
+		content: "";
+		width: 1.5em;
+		border-block-start: 3px solid var(--sensor-outline);
+	}
+}
+
+.reference::before {
+	border-block-start: 3px dashed var(--reference-outline);
+}
+
+.dimensions {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5em;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-text-secondary);
+	font-size: 0.9em;
+}

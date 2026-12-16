@@ -1,0 +1,53 @@
+.diagram {
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	background: var(--color-surface-1);
+	border-radius: var(--radius);
+
+	& text {
+		font-size: 5px;
+		fill: var(--color-text);
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+.full,
+.cropped {
+	fill-opacity: 0.18;
+	stroke-width: 0.5;
+	stroke: currentcolor;
+	fill: currentcolor;
+}
+
+.full {
+	color: var(--color-accent);
+}
+
+.cropped {
+	color: var(--color-text-info);
+}
+
+.full-sensor {
+	fill: var(--color-accent);
+}
+
+.sensor {
+	fill: var(--color-text-info);
+}
+
+.axis,
+.measure {
+	stroke: var(--color-text-secondary);
+	stroke-width: 0.4;
+}
+
+.axis {
+	stroke-dasharray: 1.5 1.5;
+}
+
+.focus {
+	fill: var(--color-text);
+	stroke: var(--color-surface-1);
+	stroke-width: 0.4;
+}

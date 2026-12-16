@@ -1,0 +1,32 @@
+.photo {
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	background: #141721;
+}
+
+.circle {
+	border-radius: 50%;
+}
+
+.blur {
+	filter: blur(0.65px) brightness(0.62);
+}
+
+.sensor,
+.reference {
+	fill: none;
+	stroke-width: 2;
+	stroke: var(--sensor-outline, white);
+	filter: drop-shadow(0 0 0.06px #000);
+}
+
+.reference {
+	stroke: var(--reference-outline);
+	stroke-dasharray: 6 4;
+}
+
+.circle .sensor {
+	stroke-width: 1.5;
+	stroke-dasharray: 5 4;
+}

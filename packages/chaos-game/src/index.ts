@@ -1,5 +1,5 @@
-export { Chaos } from "./chaos";
-export { createPolygon } from "./polygon";
+export { Chaos } from "./chaos.ts";
+export { createPolygon } from "./polygon.ts";
 export type {
 	Coords,
 	Move,
@@ -7,6 +7,6 @@ export type {
 	PolygonOrigin,
 	Vertice,
 	VerticeRestrictionRule
-} from "./types";
+} from "./types.ts";
 
-export { subsets } from "./utils";
+export { subsets } from "./utils.ts";

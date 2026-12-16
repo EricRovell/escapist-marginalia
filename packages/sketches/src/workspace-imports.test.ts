@@ -8,6 +8,7 @@ test("loads workspace dependencies with Node's native ESM resolver", () => {
 		cwd: import.meta.dirname,
 		input: `
 			import "quadtree";
+			import "chaos-game";
 			import "utils/random";
 		`
 	});

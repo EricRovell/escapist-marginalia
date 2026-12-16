@@ -1,0 +1,82 @@
+.views {
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	align-items: start;
+	gap: 1.5em;
+	width: min(100%, 68rem);
+
+	& figure {
+		min-width: 0;
+		margin: 0;
+	}
+
+	& figure:last-child svg {
+		border-radius: var(--radius);
+	}
+
+	& figcaption {
+		margin-top: 0.6em;
+		font-size: 0.9em;
+		text-align: center;
+		color: var(--color-text-secondary);
+	}
+}
+
+.controls {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+	width: 100%;
+	gap: 0.75em;
+	align-items: stretch;
+	font-variant-numeric: tabular-nums;
+
+	& > span {
+		place-self: center;
+		color: var(--color-text-secondary);
+		font-size: 1.4em;
+	}
+
+	& fieldset {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		min-width: 0;
+		align-items: center;
+		gap: 0.75em;
+		padding: 1em;
+		border: 0;
+		border-radius: var(--radius);
+		background: var(--color-surface-1);
+	}
+
+	& legend {
+		float: left;
+		width: 100%;
+		text-align: center;
+		font-weight: 600;
+		line-height: 1.35;
+		text-wrap: balance;
+	}
+
+	& fieldset > output {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.5em;
+	}
+
+	& strong {
+		color: var(--color-text-info);
+		font-size: 1.25em;
+		white-space: nowrap;
+	}
+
+	@media (width < 64rem) {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: var(--widget-controls-width);
+		gap: 0.4em;
+
+		& > span {
+			line-height: 1;
+		}
+	}
+}
