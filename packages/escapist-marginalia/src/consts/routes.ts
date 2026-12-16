@@ -3,7 +3,7 @@ export const ROUTES = {
 	BOOKMARKS: "/bookmarks",
 	GALLERY: "/gallery",
 	HOME: "/",
-	LICENSE: "/license",
+	LICENCE: "/licence",
 	PRIVACY: "/privacy",
 	PROJECTS: "/projects",
 	PROJECTS_ITEM: (slug: string) => `/projects/${decodeURI(slug)}`,

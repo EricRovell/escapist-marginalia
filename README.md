@@ -12,19 +12,19 @@ Run `pnpm lint` for ESLint, TypeScript, Astro, Stylelint, ls-lint, Markdownlint 
 
 Run `pnpm storybook` to explore the workspace components, sketches and [blog post widgets](./packages/blogposts). Use `pnpm storybook:build` for a static build. The [Storybook package](./packages/storybook) contains the configuration and shared story helpers.
 
-## License
+## Licence
 
 ### Blogposts
 
-All my blog posts are licensed under [Creative Commons Attribution NonCommercial-ShareAlike 4.0 International License][cc-by-nc-sa].
+All my blog posts are available under the [Creative Commons Attribution NonCommercial-ShareAlike 4.0 International][cc-by-nc-sa] licence.
 
 ### Code
 
-All my code in the lab is licensed under [Apache 2.0][apache].
+All my code in the lab is available under the [Apache 2.0][apache] licence.
 
 ### Photos
 
-My photos and artworks are licensed under [Creative Commons Attribution NonCommercial-ShareAlike 4.0 International License][cc-by-nc-sa].
+My photos and artworks are available under the [Creative Commons Attribution NonCommercial-ShareAlike 4.0 International][cc-by-nc-sa] licence.
 
 [cc-by-nc-sa]: https://creativecommons.org/licenses/by-nc-sa/4.0/
 [apache]: https://www.apache.org/licenses/LICENSE-2.0
